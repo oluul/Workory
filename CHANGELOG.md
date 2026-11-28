@@ -6,6 +6,10 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ## [未发布]
 
+### 变更
+
+- 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
+
 ## [0.2.0] - 2026-11-28
 
 ### 变更（不兼容）

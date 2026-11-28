@@ -18,6 +18,14 @@
   - 不走记录流程，回复也不必使用 ✅ / 📝 等状态标识。
 - 修改时要站在使用者的角度检查：改完之后，使用者素材库里的助手读到的规则是否正确、一致、好懂。
 
+### 工作原理
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/files-dark.svg"><img src=".github/assets/files.svg" alt="文件分三类：仅上游、工作流文件、仅使用者，以及 Use this template、/bb-sync、/bb-contribute 三条路径" width="860"></picture></p>
+
+- 清单 `.bragbook/workflow-paths` 决定哪些文件属于“工作流”；同步和贡献都只处理清单里的文件。
+- `.bragbook/scripts/bragbook.py` 负责同步（以上次同步的上游提交为基线做三方合并）、贡献（只导出清单内改动并扫描隐私）和生成 README 中由 bragbook 维护的部分。
+- `.bragbook/scripts/check.py` 在使用者仓库和本仓库都会运行：检查格式、链接、导师意见编号、隐私；在本仓库还会检查 `examples/`，并确保没有个人数据。
+
 ### 文件分三类
 
 清单在 [`.bragbook/workflow-paths`](.bragbook/workflow-paths)，是唯一来源。
@@ -25,7 +33,7 @@
 | 类别 | 包含 | 说明 |
 |---|---|---|
 | 工作流 | 清单所列：`CLAUDE.md`、`AGENTS.md`、`.bragbook/` 下的版本号、脚本与模板、`.claude/skills/`、`.agents/skills`、`.github/workflows/check.yml`、`.gitignore` | 通过 `/bb-sync` 同步到每个素材库；**不得包含任何个人信息** |
-| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md` | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
+| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
 | 仅使用者 | `.bragbook/config.md`、`data/`、`inbox/`、`memory/`、`mentor/`、使用者自己的 `README.md` | **本仓库中不得出现**，检查脚本会报错 |
 
 **保持简单**：使用者的仓库根目录只放他自己的内容和工具必需的 `CLAUDE.md`、`AGENTS.md`；其他东西一律放进 `.bragbook/`，或者只留在上游。新增文件前先想想：使用者真的需要它在自己的仓库里吗？
