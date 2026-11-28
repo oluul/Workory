@@ -3,11 +3,14 @@
 CLAUDE.md
 AGENTS.md
 VERSION
-CHANGELOG.md
 .bragbook/workflow-paths
 .claude/skills/
 .agents/skills
-templates/
+templates/experience.md
+templates/project.md
+templates/inbox.md
+templates/mentor-review.md
+templates/readme/
 scripts/
 .github/workflows/check.yml
 .gitignore

@@ -1,4 +1,4 @@
-[![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](CHANGELOG.md)
+[![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
 > 📒 本仓库使用 **[bragbook ↗](https://github.com/{{upstream}})** 创建：一套用 AI 助手维护**私有职业素材库**的工作流。随口讲经历，助手整理成结构化 Markdown；导师可以阅读、提问、留意见；将来据此生成简历和个人网站。
 
@@ -108,7 +108,7 @@ Claude Code 支持最完整（斜杠命令、手动命令的硬限制）。Codex
 - 完整使用说明（架构图、角色分工、接入方式）：[与本库版本一致 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md) · [最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)
 - [bragbook 项目主页 ↗](https://github.com/{{upstream}})
 - [`CLAUDE.md`](CLAUDE.md)：全部规则
-- [`CHANGELOG.md`](CHANGELOG.md)：版本变化
+- [更新日志 ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)：bragbook 的版本变化（你当前的版本见顶部徽章）
 - [`data/timeline.md`](data/timeline.md)：我的经历与项目
 
 > 带 ↗ 的链接会打开 bragbook 仓库。

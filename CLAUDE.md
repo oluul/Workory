@@ -63,7 +63,7 @@
 
 ```
 CLAUDE.md                 本文件，规则（工作流，与上游同步）
-VERSION / CHANGELOG.md    工作流版本与更新日志（工作流）
+VERSION                   工作流版本号（工作流）；更新日志 CHANGELOG.md 只在上游，README 中以 ↗ 链接指向
 .bragbook/workflow-paths  哪些路径属于工作流的清单（单一来源）
 bragbook.config.md        个人配置：称呼、导师、上游与同步基线（仅本库，不进上游）
 AGENTS.md                 非 Claude 助手入口，指向本文件
@@ -81,7 +81,7 @@ data/open-questions.md    全库信息缺口汇总
 mentor/                   导师审阅记录与整体意见，文件名 YYYY-MM-DD-<导师名>-<主题>.md
 memory/preferences.md     偏好与习惯
 memory/conventions.md     整理约定的演进记录
-templates/                各类文件模板（也是“查缺”的检查标准）
+templates/                各类文件模板（也是“查缺”的检查标准）；初始化骨架 templates/init/ 只在上游，初始化后删除
 .claude/skills/           bb-record / bb-gaps / bb-interview / bb-mentor-* / bb-workflow / bb-setup / bb-sync / bb-contribute
 docs/superpowers/         设计与计划文档
 scripts/check.py          一致性检查脚本（只读）
@@ -342,7 +342,8 @@ scripts/check.py          一致性检查脚本（只读）
 - **工作流文件中不得出现任何个人信息**（姓名、导师名、公司、联系方式、个人数据路径的具体内容）。个人设置一律放 `bragbook.config.md`、`memory/`。
 - 贡献：`bb-contribute`。只导出清单内路径的改动，先做隐私扫描（`python3 scripts/bragbook.py privacy`），命中即中止；PR 文案由助手生成、用户确认后提交。
 - 隐私词表自动来自 `bragbook.config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
-- 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按 `CHANGELOG.md` 的迁移说明执行。
+- 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按上游 `CHANGELOG.md` 的迁移说明执行。
 - 完整使用说明 `BRAGBOOK.md` **只存在于上游**，不随工作流复制到各素材库；改动它须在上游走 PR。
 - README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 scripts/bragbook.py readme` 根据 `templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
-- 版本：`VERSION` 用语义化版本；`CHANGELOG.md` 采用 Keep a Changelog，不兼容变化必须写“迁移：”说明。
+- 版本：`VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“迁移：”说明，`bb-sync` 直接读取上游的这份。
+- 同理，初始化骨架 `templates/init/` 只在上游，`bb-setup` 用完即删。
