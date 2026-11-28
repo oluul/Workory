@@ -1,11 +1,12 @@
 ---
 name: bb-contribute
-description: 把本库对工作流的通用改进以 PR 贡献给上游 bragbook：判断改动是通用还是个人、只导出工作流文件、隐私扫描、生成 PR 文案并在用户确认后提交。当用户说“提个 PR/贡献给上游/分享这个改进”或 bb-workflow 建议贡献时使用。仅限用户模式。
+description: 把本库对工作流的通用改进以 PR 贡献给上游 bragbook：判断改动是通用还是个人、只导出工作流文件、隐私扫描、生成 PR 文案并在用户确认后提交。只在用户明确输入 /bb-contribute 时执行；仅限用户模式。
+disable-model-invocation: true
 ---
 
 # bb-contribute：贡献给上游
 
-规则来源：仓库根目录 `CLAUDE.md`（第 15、16 节）。**仅限用户模式。** 任何一步发现个人信息，立即停止。
+规则来源：仓库根目录 `CLAUDE.md`（第 15、16 节）。**只在用户明确输入 `/bb-contribute` 时执行**（第 14 节第 7 条）；**仅限用户模式。** 任何一步发现个人信息，立即停止。
 
 ## 步骤
 

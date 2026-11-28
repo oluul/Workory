@@ -16,6 +16,7 @@ ID_RE = r"M-[0-9]{8}-[0-9]{2}"
 EXP_KEYS = ["type", "company", "title", "start", "end", "location", "employment", "tags", "visibility", "sources", "updated"]
 PROJ_KEYS = ["type", "name", "experience", "role", "start", "end", "team_size", "tech", "tags", "visibility", "sources", "updated"]
 INBOX_KEYS = ["date", "topic", "processed", "routed_to"]
+MANUAL_ONLY = {"bb-workflow", "bb-sync", "bb-contribute"}  # 只能由用户手动调用的 skill
 
 
 def err(path, msg):
@@ -157,6 +158,8 @@ for d in sorted(os.listdir(skills_dir)) if os.path.isdir(skills_dir) else []:
         err(sp, "skill 名只能用小写字母、数字和单个连字符，且不超过 64 个字符")
     if not fm.get("description"):
         err(sp, "缺少 description")
+    if d in MANUAL_ONLY and fm.get("disable-model-invocation") != "true":
+        err(sp, "该 skill 只能由用户手动调用，须设置 disable-model-invocation: true（CLAUDE.md 第 14 节第 7 条）")
 agents_link = os.path.join(ROOT, ".agents/skills")
 if os.path.lexists(agents_link) and not os.path.isdir(agents_link):
     # 不支持符号链接的系统上会被检出为文本文件，内容是链接目标，视为正常

@@ -10,4 +10,4 @@
    - 导师概览：`bb-mentor-brief`；导师审阅：`bb-mentor-review`
    - 维护工作流：`bb-workflow`；贡献给上游：`bb-contribute`；同步上游：`bb-sync`；新用户初始化：`bb-setup`
 4. 会话开始先 `git pull origin main`，提交前运行 `python3 scripts/check.py`，提交后推送到 `main`（`CLAUDE.md` 第 10、12 节）。
-5. 修改规则、skill、模板等工作流本身，按 `bb-workflow` 执行（`CLAUDE.md` 第 14、15 节）。
+5. **工作流只在用户明确输入命令时修改**（`CLAUDE.md` 第 14 节第 7 条）：改规则只在用户输入 `/bb-workflow`（Codex 中为 `$bb-workflow`）时，同步只在 `/bb-sync`，贡献只在 `/bb-contribute`。普通聊天中即使用户说“以后都这样做”，也不要修改，只提示输入对应命令。不支持 `disable-model-invocation` 的工具，必须自觉遵守这一条。
