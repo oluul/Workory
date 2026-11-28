@@ -323,9 +323,11 @@ def cmd_sync(args):
             print(f"未记录同步基线，自动识别为与本地一致的上游提交 {base_ref[:7]}。")
     theirs_sha = git("rev-parse", theirs_ref).stdout.strip()
     patterns = sorted(set(patterns_at(None)) | set(patterns_at(theirs_ref)) | (set(patterns_at(base_ref)) if base_ref else set()))
-    base = workflow_files(base_ref, patterns) if base_ref else {}
+    # 每一方只看自己清单里的文件：上游从清单移除的文件（如改为“仅上游”）视为对方已删除，
+    # 本地未改动过的副本会被删除，改动过的则列为冲突
+    base = workflow_files(base_ref, patterns_at(base_ref) or patterns) if base_ref else {}
     ours = workflow_files(None, patterns)
-    theirs = workflow_files(theirs_ref, patterns)
+    theirs = workflow_files(theirs_ref, patterns_at(theirs_ref) or patterns)
     report = {"更新": [], "新增": [], "删除": [], "合并": [], "冲突": [], "保留本地": []}
 
     def write(path, mode, blob):
@@ -415,6 +417,9 @@ def cmd_apply_to(args):
         b, h = base.get(path), head.get(path)
         if b == h:
             continue
+        if h is None and not in_manifest(path, patterns_at(head_ref)):
+            report.setdefault("移出工作流（上游保留，不删除）", []).append(path)
+            continue
         full = os.path.join(dest, path)
         up = None
         if os.path.islink(full):
@@ -482,6 +487,7 @@ def render_readme(root=ROOT):
         "version": open(version_file, encoding="utf-8").read().strip() if os.path.exists(version_file) else "",
         "upstream": cfg.get("upstream") or "oluul/bragbook",
         "owner_name": cfg.get("owner_name") or "",
+        "synced": cfg.get("upstream_synced") or "main",
     }
     body = open(tpl, encoding="utf-8").read().strip()
     for k, v in values.items():

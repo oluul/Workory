@@ -2,7 +2,6 @@
 # 一行一个；以 / 结尾表示目录。
 CLAUDE.md
 AGENTS.md
-BRAGBOOK.md
 VERSION
 CHANGELOG.md
 .bragbook/workflow-paths
