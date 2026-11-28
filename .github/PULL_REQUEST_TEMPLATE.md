@@ -12,10 +12,10 @@
 
 ## 验证
 
-- [ ] `python3 scripts/check.py` 通过
+- [ ] `python3 .bragbook/scripts/check.py` 通过
 <!-- 还做了哪些测试 -->
 
 ## 隐私确认
 
 - [ ] 改动只涉及工作流文件（`.bragbook/workflow-paths` 所列）
-- [ ] 已运行 `python3 scripts/bragbook.py privacy`，不含姓名、导师名、公司、联系方式等个人信息
+- [ ] 已运行 `python3 .bragbook/scripts/bragbook.py privacy`，不含姓名、导师名、公司、联系方式等个人信息

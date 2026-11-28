@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """职业素材库一致性检查（只读，不修改任何文件）。
 
-用法：python3 scripts/check.py [仓库根目录]
+用法：python3 .bragbook/scripts/check.py [仓库根目录]
 有问题时逐条打印并以非零状态退出。只依赖 Python 标准库。
 """
 import os, re, sys
 
-ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 errors = []
 
 VISIBILITY = {"private", "public-ok", "ask"}
@@ -128,13 +128,13 @@ for p in md_files("inbox"):
             err(p, f"routed_to 中的 {dst} 不存在")
 
 # 3. 模板与 mentor/ 的注释
-for p in md_files("templates", "mentor"):
+for p in md_files(".bragbook/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
 # 4. 相对链接
-LINK_DIRS = ["data", "inbox", "memory", "mentor", "templates", "README.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "bragbook.config.md", ".claude/skills"]
+LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
-    if os.path.relpath(p, ROOT).startswith(("templates/init/", "templates/readme/")):
+    if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/readme/")):
         continue  # 初始化骨架中的链接相对于新仓库根目录，不在此处检查
     t = strip_comments(strip_code(read(p)))
     for target in re.findall(r"\]\(([^)\s]+)\)", t):
@@ -236,13 +236,15 @@ if UPSTREAM:
             err(ex, "示例未通过检查：\n" + r.stdout)
 elif patterns:
     cfg = bragbook.read_config(ROOT)
-    if not os.path.exists(os.path.join(ROOT, bragbook.CONFIG)):
+    if os.path.exists(os.path.join(ROOT, bragbook.LEGACY_CONFIG)):
+        err(os.path.join(ROOT, bragbook.LEGACY_CONFIG), "个人配置已改放在 .bragbook/config.md：运行 git mv bragbook.config.md .bragbook/config.md")
+    if not os.path.exists(os.path.join(ROOT, bragbook.config_path(ROOT))):
         err(os.path.join(ROOT, bragbook.CONFIG), "缺少个人配置文件（可运行 bb-setup 生成）")
     elif not cfg.get("owner_name"):
-        err(os.path.join(ROOT, bragbook.CONFIG), "owner_name 未填写")
+        err(os.path.join(ROOT, bragbook.config_path(ROOT)), "owner_name 未填写")
     rendered = bragbook.render_readme(ROOT)
     if rendered and rendered[0] != rendered[1]:
-        err(os.path.join(ROOT, "README.md"), "README 中自动维护的部分不是最新：运行 python3 scripts/bragbook.py readme")
+        err(os.path.join(ROOT, "README.md"), "README 中自动维护的部分不是最新：运行 python3 .bragbook/scripts/bragbook.py readme")
     terms = bragbook.privacy_terms(ROOT)
     for p in manifest_files():
         try:

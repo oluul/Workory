@@ -8,11 +8,11 @@ disable-model-invocation: true
 
 规则来源：仓库根目录 `CLAUDE.md`（第 14、15 节）。
 
-**只在用户明确输入 `/bb-workflow` 时执行**（第 14 节第 7 条）。**仅限用户模式**（第 0 节）。导师对流程本身的建议，按 `bb-mentor-review` 记为导师意见，由用户决定是否通过本流程采纳。
+**只在用户明确输入 `/bb-workflow` 时执行**（第 14 节第 7 条）。**仅限用户模式**（第 0 节）。导师对流程本身的建议，按 `bb-mentor` 记为导师意见，由用户决定是否通过本流程采纳。
 
 ## 步骤
 
-1. **收尾当前记录**：如果正在记录资料（`bb-record` / `bb-interview`），先把那条记录确认、写入或标为 ⏸️ 暂未写入，再进入本流程。两条线不混在同一次提交里。
+1. **收尾当前记录**：如果正在记录资料（`bb-record`），先把那条记录确认、写入或标为 ⏸️ 暂未写入，再进入本流程。两条线不混在同一次提交里。
 
 2. **同步与复述**：`git pull origin main`。用自己的话复述：要改什么、为什么改、期望达到什么效果。有歧义就追问。
 
@@ -20,7 +20,7 @@ disable-model-invocation: true
    - `CLAUDE.md` 各节（尤其章节编号与交叉引用）、`AGENTS.md`、`README.md`（含图、角色表、命令表）；
    - `.claude/skills/*/SKILL.md`（含 description 与步骤里的引用）；上游的 `CHANGELOG.md` 与完整使用说明 `BRAGBOOK.md`（只在上游，相关改动在 `bb-contribute` 时一并更新）；
    - 工作流文件中**不得写入个人信息**（第 16 节），示例一律用通用写法；
-   - `templates/`、`scripts/check.py`（检查规则是否需要同步）；
+   - `.bragbook/templates/`、`.bragbook/scripts/check.py`（检查规则是否需要同步）；
    - 已有数据（`data/`、`inbox/`、`mentor/`）是否需要迁移；
    - `memory/preferences.md` 中的偏好（例如涉及导师的措辞要礼貌）。
 
@@ -32,9 +32,9 @@ disable-model-invocation: true
 
 7. **迁移数据**（如需要）：单独一次提交 `refactor(data): ...`，只做格式迁移，不改事实。
 
-8. **校验**：运行 `python3 scripts/check.py`，必须通过；再人工确认改动后的规则读起来没有自相矛盾。检查规则本身需要变化时，同步修改 `scripts/check.py`，并先用一个故意改坏的副本确认它能报错。
+8. **校验**：运行 `python3 .bragbook/scripts/check.py`，必须通过；再人工确认改动后的规则读起来没有自相矛盾。检查规则本身需要变化时，同步修改 `.bragbook/scripts/check.py`，并先用一个故意改坏的副本确认它能报错。
 
-9. **记录与提交**：在 `memory/conventions.md` 追加一条带日期的变更记录；按第 10 节提交（`feat/fix/refactor(rules|skills|templates)`，不兼容的格式变化加 `!`），推送到 `main`。
+9. **提交**：按第 10 节提交（提交说明写清楚改了什么、为什么）（`feat/fix/refactor(rules|skills|templates)`，不兼容的格式变化加 `!`），推送到 `main`。
 
 10. **建议贡献给上游**（第 15、16 节）：默认建议用户把这次改动贡献给上游 bragbook。只有明显属于个人的改动才不建议（说明理由）；拿不准时按混合处理，主动提出拆出通用部分贡献。用户同意的话，请用户输入 `/bb-contribute` 进入该流程（助手不能代为调用）。
 

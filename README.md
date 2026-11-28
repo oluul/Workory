@@ -2,31 +2,37 @@
 
 > **English:** bragbook is a workflow for keeping a private, AI-maintained career record ("brag document"). You talk; an AI assistant (Claude Code, Codex, …) turns it into structured Markdown, asks follow-up questions, and keeps facts, preferences and mentor feedback apart — raw material for résumés, personal websites and interview prep. Docs are in Chinese for now.
 
-bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流。名字来自职场中的 “brag document”：平时随手记下自己做成的事，写简历、做绩效、准备面试时直接拿来用。
+bragbook 帮你用 AI 助手维护一个**私有的职业素材库**。名字来自职场里的 “brag document”：平时随手记下自己做成的事，写简历、做绩效、准备面试时直接拿来用。
 
-- 🗣️ **随口讲，助手整理**：零散、口语化地讲经历，助手过滤无关信息、复述、追问，经你确认后写成结构化 Markdown。
-- 🎓 **导师协作**：职业导师声明身份后可以阅读、提问、留意见；意见带编号与状态，由你决定是否采纳。
-- 🔒 **默认私密**：每条信息带公开性标识，生成简历和网站时再决定公开什么。
-- 🧰 **不容易被玩坏**：核心原则、工作流维护流程、一致性检查与 GitHub Actions。
-- 🔄 **持续进化**：`/bb-sync` 获取新版本，`/bb-contribute` 把你的改进贡献回来。
+- 🗣️ **随口讲就行**：零散、口语化地讲经历，AI 助手帮你整理成清楚的档案，有不清楚的会问你。
+- ✍️ **你确认了才保存**：助手不会编造，也不会记录和简历无关的内容。
+- 🎓 **可以邀请导师**：导师能阅读、提问、留建议，采纳与否由你决定。
+- 🔒 **默认私密**：仓库是私有的；将来做简历、网站时，再决定公开哪些内容。
+- 🔄 **持续改进**：bragbook 有新版本时一条命令就能更新，你的改进也可以分享回来。
 
-## 快速开始
+## 开始使用
 
-1. 点击本仓库的 **Use this template** → 创建一个**私有**仓库。
-   > ⚠️ 不要直接 fork 来存放个人资料：公开仓库的 fork 也是公开的。
-2. 用 Claude Code（网页版 <https://claude.ai/code>、桌面或命令行）或其他 AI 编程助手打开你的新仓库。
-3. 说「初始化」或运行 `/bb-setup`：填写称呼与导师，建立目录骨架，连接上游。
-4. 开始讲你的经历，或说「我有一份旧简历，帮我导入」。
+1. 点击本仓库右上角的 **Use this template**，创建一个**私有**仓库。
+   > ⚠️ 不要直接 fork：公开仓库的 fork 也是公开的。
+2. 用 AI 助手打开新仓库。推荐网页版 Claude Code（<https://claude.ai/code>），不用下载任何东西。
+3. 说「初始化」：助手会问你的称呼，建好目录。
+4. 开始讲你的经历，或者说「我有一份旧简历，帮我导入」。
 
-完整说明（架构图、角色分工、命令、导师用法、接入方式）见 [`BRAGBOOK.md`](BRAGBOOK.md)；规则见 [`CLAUDE.md`](CLAUDE.md)；示例见 [`examples/`](examples/)。
+之后你可以这样说：「采访我关于某某项目」「还差哪些？」「看看导师的意见」。完整说明见 [`BRAGBOOK.md`](BRAGBOOK.md)，示例见 [`examples/`](examples/)。
 
-## 常用命令
+<details>
+<summary><b>命令列表（可选）</b></summary>
+
+直接说话就能用；想更明确时可以输入命令。前缀 `bb` 是 bragbook 的缩写。
 
 | 命令 | 用途 |
 |---|---|
-| `/bb-record` · `/bb-interview` · `/bb-gaps` | 记录、访谈、查缺 |
-| `/bb-mentor-brief` · `/bb-mentor-review` · `/bb-mentor-feedback` | 导师概览、导师审阅、处理导师意见 |
-| `/bb-workflow` · `/bb-sync` · `/bb-contribute` · `/bb-setup` | 维护工作流、同步上游、贡献改进、初始化 |
+| `/bb-record` · `/bb-gaps` | 记录（含访谈）、查缺 |
+| `/bb-mentor` · `/bb-mentor-feedback` | 导师了解情况与审阅、处理导师意见 |
+| `/bb-setup` | 初始化 |
+| `/bb-workflow` · `/bb-sync` · `/bb-contribute` | 修改规则、获取新版本、分享改进（需单独发一条以命令开头的消息） |
+
+</details>
 
 ## 后续计划
 
@@ -57,7 +63,7 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流。名
 
 ## 参与贡献
 
-见 [`CONTRIBUTING.md`](CONTRIBUTING.md)；维护者与 AI 助手在本仓库中的开发方式见 [`DEVELOPING.md`](DEVELOPING.md)。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
+见 [`CONTRIBUTING.md`](CONTRIBUTING.md)（包括维护者与 AI 助手在本仓库中的开发方式）。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 许可证
 
