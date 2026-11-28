@@ -57,7 +57,7 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流。名
 
 ## 参与贡献
 
-见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
+见 [`CONTRIBUTING.md`](CONTRIBUTING.md)；维护者与 AI 助手在本仓库中的开发方式见 [`DEVELOPING.md`](DEVELOPING.md)。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 许可证
 
