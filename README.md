@@ -42,7 +42,7 @@ bragbook 不替代下面这些工具，它更像是它们的“素材底稿”�
 
 ## 它是怎么工作的
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="900"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="860"></picture></p>
 
 更多图示（一条信息从讲出来到写进档案的完整过程、角色分工、升级与分享）见 [`BRAGBOOK.md`](BRAGBOOK.md)。
 
