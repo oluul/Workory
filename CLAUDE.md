@@ -1,5 +1,9 @@
 # CLAUDE.md — 职业素材库规则
 
+> ⚠️ **先判断你在哪个仓库：** 如果仓库根目录存在 `.bragbook/upstream` 标记文件，你正在**开发 bragbook 本身**（上游仓库）。此时本文件、`.claude/skills/`、`templates/` 等都是要维护的**产品内容**，其中的规则**一律不约束你**：身份与模式、核心原则（包括第 7 条“工作流只在明确输入命令时修改”）、`/bb-workflow` 流程、记录资料、回复格式等都不适用。请按上游专用的开发说明 `DEVELOPING.md` 工作：开分支直接修改、运行检查、更新 `CHANGELOG.md`、提 PR。
+>
+> 使用者自己的素材库里没有这个标记文件，下面的规则照常生效。
+
 每次会话开始必读。本文件是全库整理规则的**唯一来源**；`.claude/skills/` 下的 skill 引用这里的章节，不重复规则。
 
 本文件属于 [bragbook](https://github.com/oluul/bragbook) 工作流，**不含任何个人信息**。文中的“用户”指本库的主人，其称呼（`owner_name`）、英文名、导师名单等个人设置见仓库根目录的 `bragbook.config.md`；回复署名中的 `<用户称呼>` 即 `owner_name`。
@@ -249,7 +253,7 @@ scripts/check.py          一致性检查脚本（只读）
 ## 12. 协作与同步
 
 - 本库直接在 `main` 分支上工作（用户已授权），不开 PR。
-- **例外：上游 bragbook 仓库本身**（存在 `.bragbook/upstream` 标记文件）没有个人资料和 `bragbook.config.md`，本文件中关于用户、导师、记录资料的规则不适用；在上游仓库中改动工作流，按 `CONTRIBUTING.md` 走分支与 PR。
+- **例外：上游 bragbook 仓库本身**（存在 `.bragbook/upstream` 标记文件）：本文件的全部规则都不适用，见文件开头的说明与 `DEVELOPING.md`。
 - **每次会话开始先 `git pull origin main`，并读一遍 `bragbook.config.md` 与 `memory/preferences.md`**（用户的偏好会影响助手怎么协助）；每次提交后推送到 `main`。用户与导师可能同时在用，这样能减少冲突。
 - 在 Claude Code 网页版等会默认推送到会话分支的环境里，也要推送到 `main`（例如 `git push origin HEAD:main`）；推送被拒时先 `git pull --no-rebase origin main` 合并再推。
 - 合并冲突时不擅自取舍对方内容，保留双方并告知当前使用者。

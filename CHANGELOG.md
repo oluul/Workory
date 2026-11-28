@@ -6,16 +6,6 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ## [未发布]
 
-### 变更
-
-- 完整使用说明 `BRAGBOOK.md` 改为只在上游维护，不再复制到各素材库；README 中以 ↗ 外部链接指向与本库版本一致的说明，并附“最新版”链接。
-  - 迁移：运行 `/bb-sync` 后，删除本地的 `BRAGBOOK.md`（本次同步使用的是旧版同步脚本，会把它更新为最新内容而不是删除；如果你改动过它，先确认这些改动不再需要）。然后运行 `python3 scripts/bragbook.py readme` 刷新 README 中的链接。此后同步会自动删除上游移出工作流的文件。
-
-### 修复
-
-- 同步时，上游从工作流清单中移出的文件会被正确删除（未改动时）或列为冲突（改动过时）。
-- 贡献时，本地删除的“已移出工作流”的文件不会连带删除上游的原件。
-
 ### 新增
 
 - 每个素材库的 `README.md` 新增由 bragbook 自动维护的一页上手手册：徽章、快速上手、常用命令、规则速览、给导师、常见问题；模板在 `templates/readme/managed.md`，用 `python3 scripts/bragbook.py readme` 生成，随 `/bb-sync` 升级；标记之外的内容不受影响。检查脚本会提示过时的 README。
@@ -23,12 +13,16 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 变更
 
+- 完整使用说明 `BRAGBOOK.md` 改为只在上游维护，不再复制到各素材库；README 中以 ↗ 外部链接指向与本库版本一致的说明，并附“最新版”链接。
+  - 迁移：运行 `/bb-sync` 后，删除本地的 `BRAGBOOK.md`（本次同步使用的是旧版同步脚本，会把它更新为最新内容而不是删除；如果你改动过它，先确认这些改动不再需要）。然后运行 `python3 scripts/bragbook.py readme` 刷新 README 中的链接。此后同步会自动删除上游移出工作流的文件。
 - 新增第 7 条核心原则：工作流只在用户明确输入 `/bb-workflow`、`/bb-sync`、`/bb-contribute` 时修改；这三个 skill 设置 `disable-model-invocation: true`，助手无法自行调用；检查脚本会确认该设置存在。
-
 - `bb-workflow` 改完工作流后默认建议贡献给上游；只有明显属于个人的改动才不建议，拿不准时按混合处理。
 
 ### 修复
 
+- 同步时，上游从工作流清单中移出的文件会被正确删除（未改动时）或列为冲突（改动过时）。
+- 贡献时，本地删除的“已移出工作流”的文件不会连带删除上游的原件。
+- 在上游仓库中工作的 AI 助手会把 `CLAUDE.md` 的规则当成自己的指令，因核心原则第 7 条拒绝修改工作流。`CLAUDE.md` 与 `AGENTS.md` 开头新增说明：存在 `.bragbook/upstream` 时全部规则不适用，改按上游专用的 `DEVELOPING.md` 工作；`bb-setup` 初始化时会删除 `DEVELOPING.md`。
 - 贡献时新增的文件也会被隐私扫描（`apply-to` 会暂存写入的文件）。
 - 同步冲突处理后用 `sync --resolved` 完成，不再重复合并已解决的文件；新增 `baseline` 命令，自动识别同步基线。
 - 支持中文与含空格的路径；隐私扫描对英文词不区分大小写并按词边界匹配，覆盖公司简称、学校、文件名与文件路径；新增 `privacy_extra` / `privacy_allow`。
