@@ -17,16 +17,15 @@ description: 把本库对工作流的通用改进以 PR 贡献给上游 bragbook
    - **混合**：说明哪些部分通用、哪些是个人的；只贡献通用部分（必要时在上游分支上手动去掉个人部分）。
    向用户说明判断和理由，确认后继续。
 
-3. **导出补丁**：`python3 scripts/bragbook.py export <BASE> <HEAD> > <临时目录>/contrib.diff`。它只包含工作流路径，会提示被排除的个人文件。补丁放在仓库之外的临时目录。
+3. **预览改动范围**：`python3 scripts/bragbook.py export <BASE> <HEAD>` 查看会贡献哪些工作流文件；它会提示被排除的个人文件。
 
-4. **隐私扫描**：`python3 scripts/bragbook.py privacy <临时目录>/contrib.diff`。命中即停止，向用户说明命中内容，回到本库把工作流文件中的个人信息改成通用写法（走 `bb-workflow`），再从第 3 步开始。
-
-5. **在上游最新版本上准备分支**（在仓库之外的临时目录操作，不影响本库）：
-   - 克隆上游（或用已有克隆），基于 `main` 新建分支 `contrib/<简短英文描述>`。
-   - `git apply --3way contrib.diff`；冲突时先同步上游（`bb-sync`）再重来。
+4. **在上游最新版本上准备分支**（在仓库之外的临时目录操作，不影响本库）：
+   - 克隆上游（或在已有克隆中 `git fetch` 并切到最新 `main`），新建分支 `contrib/<简短英文描述>`。
+   - 在**本库**运行 `python3 scripts/bragbook.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
    - 在 `CHANGELOG.md` 的 `## [未发布]` 下按“新增 / 变更 / 修复”加一条；不兼容的变化必须附“迁移：”说明。
-   - 在上游克隆中运行 `python3 scripts/check.py`，必须通过；再对整个分支的 diff 跑一次隐私扫描（在本库中执行 `python3 scripts/bragbook.py privacy <diff>`）。
-   - 提交：英文 Conventional Commits（第 10 节），提交说明与作者信息中不出现个人信息。
+   - 在上游克隆中运行 `python3 scripts/check.py`，必须通过。
+
+5. **隐私扫描**：`git -C <上游克隆目录> diff HEAD | python3 scripts/bragbook.py privacy -`（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容，回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
 
 6. **生成 PR 文案**（按上游 `.github/PULL_REQUEST_TEMPLATE.md`）：动机（遇到了什么问题，不涉及个人资料）/ 改动 / 对现有用户的影响（是否不兼容、如何迁移）/ 验证（检查通过、怎么测的）/ 隐私确认。📝 把标题和正文给用户确认，按用户意见修改。
 

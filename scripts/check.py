@@ -183,6 +183,7 @@ for p in md_files("data", "mentor"):
         seen[mid] = os.path.relpath(p, ROOT)
 
 # 7. 上游 / 实例模式
+sys.dont_write_bytecode = True  # 不生成 __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bragbook  # noqa: E402
 

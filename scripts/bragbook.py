@@ -6,10 +6,13 @@
   python3 scripts/bragbook.py export [BASE] [HEAD]     导出工作流路径的 diff（默认 HEAD~1..HEAD）
   python3 scripts/bragbook.py privacy [FILE|-]         扫描补丁 / 文本中的个人信息（命中则退出码 1）
   python3 scripts/bragbook.py sync [--apply] [REF]     与上游三方合并工作流文件（默认 upstream/main，仅预览）
+  python3 scripts/bragbook.py apply-to DIR [BASE] [HEAD]
+                                                       把本库 BASE..HEAD 的工作流改动三方合并到上游克隆 DIR
 """
 import os, re, subprocess, sys
 
-ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or os.getcwd()
+# 以脚本所在仓库为准（而不是当前目录），保证隐私词表总是来自本库
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = ".bragbook/workflow-paths"
 CONFIG = "bragbook.config.md"
 INSTANCE_ONLY = ["data/", "inbox/", "memory/", "mentor/", CONFIG]
@@ -287,8 +290,66 @@ def cmd_sync(args):
     print(f"\n已同步并更新 {CONFIG}。请运行 python3 scripts/check.py 后提交。")
 
 
+def cmd_apply_to(args):
+    if not args:
+        sys.exit("用法：apply-to <上游克隆目录> [BASE] [HEAD]")
+    dest = os.path.abspath(args[0])
+    base_ref = args[1] if len(args) > 1 else "HEAD~1"
+    head_ref = args[2] if len(args) > 2 else "HEAD"
+    patterns = sorted(set(patterns_at(base_ref)) | set(patterns_at(head_ref)))
+    base, head = workflow_files(base_ref, patterns), workflow_files(head_ref, patterns)
+    report = {"更新": [], "新增": [], "删除": [], "合并": [], "已存在于上游": [], "冲突": []}
+    tmp = os.path.join(ROOT, ".git", "bragbook-contrib")
+    os.makedirs(tmp, exist_ok=True)
+    for path in sorted(set(base) | set(head)):
+        b, h = base.get(path), head.get(path)
+        if b == h:
+            continue
+        full = os.path.join(dest, path)
+        up = None
+        if os.path.islink(full):
+            up = ("120000", os.readlink(full).encode())
+        elif os.path.isfile(full):
+            up = ("100644", open(full, "rb").read())
+        bdata = blob_bytes(b[1]) if b else None
+        hdata = blob_bytes(h[1]) if h else None
+        updata = up[1] if up else None
+        if updata == hdata:
+            report["已存在于上游"].append(path)
+            continue
+        if updata == bdata:
+            if h is None:
+                os.remove(full)
+                report["删除"].append(path)
+            else:
+                os.makedirs(os.path.dirname(full) or ".", exist_ok=True)
+                if os.path.lexists(full):
+                    os.remove(full)
+                if h[0] == "120000":
+                    os.symlink(hdata.decode(), full)
+                else:
+                    open(full, "wb").write(hdata)
+                report["新增" if up is None else "更新"].append(path)
+            continue
+        if b and h and up and h[0] == "100644" and up[0] == "100644":
+            fb, fh = os.path.join(tmp, "base"), os.path.join(tmp, "head")
+            open(fb, "wb").write(bdata)
+            open(fh, "wb").write(hdata)
+            r = subprocess.run(["git", "merge-file", "-L", "上游", "-L", "本库改动前", "-L", "本库改动后", full, fb, fh], capture_output=True)
+            (report["冲突"] if r.returncode else report["合并"]).append(path)
+        else:
+            report["冲突"].append(path + "（一方删除或类型不同，需人工处理）")
+    for k, v in report.items():
+        if v:
+            print(f"{k}（{len(v)}）：\n  " + "\n  ".join(v))
+    if report["冲突"]:
+        print("\n存在冲突，请在上游克隆中处理后再继续。")
+        sys.exit(2)
+    print(f"\n已应用到 {dest}。请在该目录运行检查，并用 git diff 复查后再做隐私扫描。")
+
+
 if __name__ == "__main__":
-    cmds = {"paths": cmd_paths, "export": cmd_export, "privacy": cmd_privacy, "sync": cmd_sync}
+    cmds = {"paths": cmd_paths, "export": cmd_export, "privacy": cmd_privacy, "sync": cmd_sync, "apply-to": cmd_apply_to}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     cmds[sys.argv[1]](sys.argv[2:])

@@ -11,3 +11,4 @@ CHANGELOG.md
 templates/
 scripts/
 .github/workflows/check.yml
+.gitignore
