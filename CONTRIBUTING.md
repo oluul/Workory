@@ -18,6 +18,33 @@
   - 不走记录流程，回复也不必使用 ✅ / 📝 等状态标识。
 - 修改时要站在使用者的角度检查：改完之后，使用者素材库里的助手读到的规则是否正确、一致、好懂。
 
+### 工作原理
+
+```mermaid
+flowchart LR
+    subgraph UP["🌐 bragbook 上游（本仓库）"]
+        direction TB
+        UO["仅上游<br/><sub>README · BRAGBOOK.md · CHANGELOG<br/>examples/ · .bragbook/templates/init/</sub>"]
+        WF["工作流文件<br/><sub>CLAUDE.md · AGENTS.md · .claude/skills/<br/>.bragbook/scripts · .bragbook/templates</sub>"]
+    end
+    subgraph INST["🔒 使用者的私有素材库"]
+        direction TB
+        MINE["仅使用者（永远不出私有仓库）<br/><sub>data/ · inbox/ · memory/ · mentor/<br/>.bragbook/config.md · README 自由区</sub>"]
+        WF2["工作流文件（副本）"]
+    end
+    UO -- "Use this template + /bb-setup<br/>生成骨架，用完即删" --> MINE
+    WF -- "/bb-sync<br/>三方合并，保留本地修改" --> WF2
+    WF2 -. "/bb-contribute<br/>只导出工作流文件，隐私扫描后提 PR" .-> WF
+    classDef up fill:#ecfdf5,stroke:#059669,color:#064e3b
+    classDef me fill:#eef2ff,stroke:#4f46e5,color:#312e81
+    class UO,WF up
+    class MINE,WF2 me
+```
+
+- 清单 `.bragbook/workflow-paths` 决定哪些文件属于“工作流”；同步和贡献都只处理清单里的文件。
+- `.bragbook/scripts/bragbook.py` 负责同步（以上次同步的上游提交为基线做三方合并）、贡献（只导出清单内改动并扫描隐私）和生成 README 中由 bragbook 维护的部分。
+- `.bragbook/scripts/check.py` 在使用者仓库和本仓库都会运行：检查格式、链接、导师意见编号、隐私；在本仓库还会检查 `examples/`，并确保没有个人数据。
+
 ### 文件分三类
 
 清单在 [`.bragbook/workflow-paths`](.bragbook/workflow-paths)，是唯一来源。
