@@ -10,6 +10,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 - 每个素材库的 `README.md` 新增由 bragbook 自动维护的一页上手手册：徽章、快速上手、常用命令、规则速览、给导师、常见问题；模板在 `templates/readme/managed.md`，用 `python3 scripts/bragbook.py readme` 生成，随 `/bb-sync` 升级；标记之外的内容不受影响。检查脚本会提示过时的 README。
   - 迁移：同步后在 `README.md` 中合适位置加入一对标记 `<!-- bragbook:begin 以下内容由 python3 scripts/bragbook.py readme 自动生成，请勿手动修改 -->` 与 `<!-- bragbook:end -->`，再运行 `python3 scripts/bragbook.py readme`。不加标记也不影响使用。
+- 新增 `CLAUDE.md` 第 13.2 节“主题外的问题”：与本库无关的提问不拒绝，简短回答、说明不会记录，再引导回正题；与职业相关的问题照常回答，拿不准时按相关处理。
 
 ### 变更
 
