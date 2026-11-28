@@ -12,69 +12,11 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用
 
 ### 整体架构
 
-```mermaid
-flowchart LR
-    U(["🧑‍💻 用户<br/><sub>记录事实 · 处理意见</sub>"])
-    M(["🎓 导师<br/><sub>阅读 · 提问 · 提建议</sub>"])
-    AI{{"🤖 AI 助手<br/><sub>先认身份，再按 CLAUDE.md 办事</sub>"}}
-
-    U -- "随口讲" --> AI
-    M -- "先说「我是导师 + 名字」" --> AI
-
-    subgraph REPO["📦 你的私有仓库"]
-        direction TB
-        RULES["📜 CLAUDE.md / AGENTS.md<br/><sub>规则</sub>"]
-        INBOX["📥 inbox/<br/><sub>每次记录的确认稿</sub>"]
-        DATA["🗂️ data/<br/><sub>经历 · 项目 · 技能 · 时间线</sub>"]
-        MEM["🧠 memory/<br/><sub>偏好与约定</sub>"]
-        MENTOR["💬 mentor/ + 原文旁批注<br/><sub>导师意见</sub>"]
-    end
-
-    AI -. "每次先读规则" .-> RULES
-    AI -- "用户模式：确认后写入" --> INBOX --> DATA
-    AI -- "偏好、习惯" --> MEM
-    AI -. "导师模式：只留意见" .-> MENTOR
-    MENTOR -. "用户决定采纳与否" .-> DATA
-    DATA ==> OUT(["✨ 简历 / 个人网站<br/><sub>将来的产物</sub>"])
-
-    classDef user fill:#4f46e5,stroke:#312e81,color:#fff
-    classDef mentor fill:#d97706,stroke:#78350f,color:#fff
-    classDef ai fill:#0f172a,stroke:#38bdf8,color:#e0f2fe
-    classDef store fill:#f1f5f9,stroke:#64748b,color:#0f172a
-    classDef out fill:#059669,stroke:#064e3b,color:#fff
-    class U user
-    class M mentor
-    class AI ai
-    class RULES,INBOX,DATA,MEM,MENTOR store
-    class OUT out
-```
+<p align="center"><img src=".github/assets/how-it-works.png" alt="整体架构" width="900"></p>
 
 ### 一条信息的旅程
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as 🧑‍💻 用户
-    participant AI as 🤖 助手
-    participant R as 📦 仓库
-    actor M as 🎓 导师
-
-    U->>AI: 随口讲一段经历
-    AI->>AI: 过滤无关信息
-    AI->>U: 复述 + 追问 + 列出丢弃项
-    U->>AI: 确认 ✅
-    AI->>R: 写入 inbox → data / memory，提交到 main
-
-    M->>AI: 我是导师 Alex，看看上一段经历
-    AI->>M: 概览 + 复述意见、澄清意图
-    M->>AI: 确认 ✅
-    AI->>R: 留下批注（编号 · 类型 · 待处理 · 署名）
-
-    U->>AI: 开新会话
-    AI->>U: 🔔 导师留了 N 条意见
-    U->>AI: 采纳 / 不采纳 / 回答
-    AI->>R: 更新正文、状态与回复
-```
+<p align="center"><img src=".github/assets/journey.png" alt="一条信息的旅程：你来记录、导师提建议、你来决定" width="820"></p>
 
 ### 角色分工
 
@@ -154,20 +96,7 @@ CLAUDE.md      给 AI 助手的规则；AGENTS.md 给其他 AI 工具
 
 ## 六、升级与分享改进
 
-```mermaid
-flowchart LR
-    UP[("🌐 bragbook<br/><sub>只有工作流，没有个人数据</sub>")]
-    A[("🔒 你的私有素材库")]
-    B[("🔒 其他人的私有素材库")]
-    UP -- "/bb-sync 获取新版本" --> A
-    UP -- "/bb-sync" --> B
-    A -. "/bb-contribute 分享改进（隐私扫描后提 PR）" .-> UP
-    B -. "/bb-contribute" .-> UP
-    classDef up fill:#059669,stroke:#064e3b,color:#fff
-    classDef me fill:#4f46e5,stroke:#312e81,color:#fff
-    class UP up
-    class A,B me
-```
+<p align="center"><img src=".github/assets/sync.png" alt="获取新版本与分享改进" width="720"></p>
 
 - 只有 bragbook 自己的文件会被同步或分享（清单见 `.bragbook/workflow-paths`）；你的资料、偏好、导师意见永远留在你的私有仓库里。
 - 同步会保留你对规则的本地修改，有冲突会逐个问你。

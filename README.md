@@ -42,25 +42,7 @@ bragbook 不替代下面这些工具，它更像是它们的“素材底稿”�
 
 ## 它是怎么工作的
 
-```mermaid
-flowchart LR
-    U(["🧑‍💻 你"]) -- "随口讲经历" --> AI{{"🤖 AI 助手<br/><sub>按 bragbook 的规则整理、追问</sub>"}}
-    M(["🎓 导师"]) -- "提问、提建议" --> AI
-    AI -- "你确认后才保存" --> REPO[("🔒 你的私有仓库<br/><sub>经历 · 项目 · 时间线 · 导师意见</sub>")]
-    REPO -. "将来" .-> OUT(["📄 简历 · 个人网站 · 面试准备"])
-    UP[("🌐 bragbook<br/><sub>规则与模板</sub>")] -- "获取新版本" --> REPO
-    REPO -. "分享你的改进" .-> UP
-    classDef me fill:#4f46e5,stroke:#312e81,color:#fff
-    classDef mentor fill:#d97706,stroke:#78350f,color:#fff
-    classDef ai fill:#0f172a,stroke:#38bdf8,color:#e0f2fe
-    classDef store fill:#f1f5f9,stroke:#64748b,color:#0f172a
-    classDef up fill:#059669,stroke:#064e3b,color:#fff
-    class U me
-    class M mentor
-    class AI ai
-    class REPO,OUT store
-    class UP up
-```
+<p align="center"><img src=".github/assets/how-it-works.png" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="900"></p>
 
 更多图示（一条信息从讲出来到写进档案的完整过程、角色分工、升级与分享）见 [`BRAGBOOK.md`](BRAGBOOK.md)。
 

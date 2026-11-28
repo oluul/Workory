@@ -20,26 +20,7 @@
 
 ### 工作原理
 
-```mermaid
-flowchart LR
-    subgraph UP["🌐 bragbook 上游（本仓库）"]
-        direction TB
-        UO["仅上游<br/><sub>README · BRAGBOOK.md · CHANGELOG<br/>examples/ · .bragbook/templates/init/</sub>"]
-        WF["工作流文件<br/><sub>CLAUDE.md · AGENTS.md · .claude/skills/<br/>.bragbook/scripts · .bragbook/templates</sub>"]
-    end
-    subgraph INST["🔒 使用者的私有素材库"]
-        direction TB
-        MINE["仅使用者（永远不出私有仓库）<br/><sub>data/ · inbox/ · memory/ · mentor/<br/>.bragbook/config.md · README 自由区</sub>"]
-        WF2["工作流文件（副本）"]
-    end
-    UO -- "Use this template + /bb-setup<br/>生成骨架，用完即删" --> MINE
-    WF -- "/bb-sync<br/>三方合并，保留本地修改" --> WF2
-    WF2 -. "/bb-contribute<br/>只导出工作流文件，隐私扫描后提 PR" .-> WF
-    classDef up fill:#ecfdf5,stroke:#059669,color:#064e3b
-    classDef me fill:#eef2ff,stroke:#4f46e5,color:#312e81
-    class UO,WF up
-    class MINE,WF2 me
-```
+<p align="center"><img src=".github/assets/files.png" alt="文件分三类：仅上游、工作流文件、仅使用者，以及 Use this template、/bb-sync、/bb-contribute 三条路径" width="760"></p>
 
 - 清单 `.bragbook/workflow-paths` 决定哪些文件属于“工作流”；同步和贡献都只处理清单里的文件。
 - `.bragbook/scripts/bragbook.py` 负责同步（以上次同步的上游提交为基线做三方合并）、贡献（只导出清单内改动并扫描隐私）和生成 README 中由 bragbook 维护的部分。
@@ -52,7 +33,7 @@ flowchart LR
 | 类别 | 包含 | 说明 |
 |---|---|---|
 | 工作流 | 清单所列：`CLAUDE.md`、`AGENTS.md`、`.bragbook/` 下的版本号、脚本与模板、`.claude/skills/`、`.agents/skills`、`.github/workflows/check.yml`、`.gitignore` | 通过 `/bb-sync` 同步到每个素材库；**不得包含任何个人信息** |
-| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md` | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
+| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
 | 仅使用者 | `.bragbook/config.md`、`data/`、`inbox/`、`memory/`、`mentor/`、使用者自己的 `README.md` | **本仓库中不得出现**，检查脚本会报错 |
 
 **保持简单**：使用者的仓库根目录只放他自己的内容和工具必需的 `CLAUDE.md`、`AGENTS.md`；其他东西一律放进 `.bragbook/`，或者只留在上游。新增文件前先想想：使用者真的需要它在自己的仓库里吗？

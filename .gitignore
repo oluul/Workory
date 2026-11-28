@@ -1,3 +1,6 @@
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 依赖（例如重新生成图示时安装的字体与 Playwright）
+node_modules/

@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.g{display:grid;grid-template-columns:330px 250px 330px;row-gap:16px;margin-top:26px;align-items:stretch}
+.hd{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;padding:0 4px}
+.up{background:#f3fbf5;border-color:#bfe6c9}
+.me{background:#f1f8ff;border-color:#bcdcfb}
+.chips{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px}
+.A{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 4px}
+.A .arrow{width:100%}
+.c2{display:flex;flex-direction:column;justify-content:center}
+</style></head><body><div id="d">
+<h1>文件分三类</h1><div class="sub">清单 <span class="mono">.bragbook/workflow-paths</span> 决定哪些是“工作流文件”；同步和分享只处理这一类。</div>
+<div class="g">
+ <div class="hd"><span class="dot" style="background:var(--green)"></span>bragbook 上游</div><div></div>
+ <div class="hd"><span class="dot" style="background:var(--blue)"></span>使用者的私有素材库</div>
+
+ <div class="card up"><h3>仅上游</h3><p>创建仓库时带上，初始化后删除</p><div class="chips"><span class="chip">README</span><span class="chip">BRAGBOOK.md</span><span class="chip">CHANGELOG</span><span class="chip">examples/</span><span class="chip">templates/init/</span></div></div>
+ <div class="A" style="--c:#57606a"><div class="arrow"><div class="lb"><b>Use this template + /bb-setup</b><br>生成骨架，用完即删</div><div class="line"></div></div></div>
+ <div class="card me"><h3>仅使用者</h3><p>永远不会离开私有仓库</p><div class="chips"><span class="chip">data/</span><span class="chip">inbox/</span><span class="chip">memory/</span><span class="chip">mentor/</span><span class="chip">.bragbook/config.md</span></div></div>
+
+ <div class="card up c2"><h3>工作流文件</h3><p>规则、技能、脚本与模板，不含任何个人信息</p><div class="chips"><span class="chip">CLAUDE.md</span><span class="chip">AGENTS.md</span><span class="chip">.claude/skills/</span><span class="chip">.bragbook/scripts/</span><span class="chip">.bragbook/templates/</span></div></div>
+ <div class="A"><div class="arrow" style="--c:var(--green)"><div class="lb"><b>/bb-sync</b><br>三方合并，保留本地修改</div><div class="line"></div></div>
+  <div class="arrow left dash" style="--c:var(--purple)"><div class="line"></div><div class="lb"><b>/bb-contribute</b><br>只带工作流文件，隐私扫描后提 PR</div></div></div>
+ <div class="card me c2"><h3>工作流文件（副本）</h3><p>与上游同步，也可以在本地修改</p></div>
+</div></div></body></html>
