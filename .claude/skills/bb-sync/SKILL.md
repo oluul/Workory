@@ -9,7 +9,8 @@ description: 把上游 bragbook 的新版本同步到本库：用大白话讲清
 
 ## 步骤
 
-1. **准备**：`git pull origin main`；工作区必须干净（有未提交改动先处理）。确认存在 `upstream` 远程（没有则按 `bragbook.config.md` 的 `upstream` 添加），`git fetch upstream`。
+1. **准备**：若 `bragbook.config.md` 的 `upstream_synced` 为空，`sync` 会自动识别与本地一致的上游提交作为基线；识别不到时先运行 `python3 scripts/bragbook.py baseline` 查看差异最少的候选，与用户确认后用 `baseline --write <提交>` 写入。
+   `git pull origin main`；工作区必须干净（有未提交改动先处理）。确认存在 `upstream` 远程（没有则按 `bragbook.config.md` 的 `upstream` 添加），`git fetch upstream`。
 
 2. **看有什么变化**：
    - 比较 `bragbook.config.md` 的 `workflow_version` 与 `upstream/main` 的 `VERSION`；相同且 `python3 scripts/bragbook.py sync` 显示无变化 → 告知已是最新，结束。
@@ -18,7 +19,7 @@ description: 把上游 bragbook 的新版本同步到本库：用大白话讲清
 3. **预览**：运行 `python3 scripts/bragbook.py sync`，把将要 更新 / 新增 / 删除 / 合并 / 冲突 的文件列给用户；“保留本地”表示上游没改、保留你的本地修改。📝 请用户确认。
 
 4. **执行**：`python3 scripts/bragbook.py sync --apply`。
-   - 退出码 2 表示有冲突：逐个打开冲突文件，向用户解释“本地”和“上游”分别是什么，按用户决定解决（必要时参考 `bb-workflow` 的影响检查）。解决后再运行一次 `sync --apply`，直到没有冲突。
+   - 退出码 2 表示有冲突：逐个打开冲突文件，向用户解释“本地”“上次同步”“上游”分别是什么，按用户决定解决（编辑掉冲突标记；或决定保留 / 删除整个文件）。全部处理完后运行 `python3 scripts/bragbook.py sync --resolved`，它会确认没有残留冲突标记并更新同步基线。**不要**为了“再试一次”重新运行 `sync --apply`。
 
 5. **迁移数据**（如有不兼容变化）：按 CHANGELOG 的迁移说明逐项执行，单独提交 `refactor(data): ...`，只改格式不改事实。
 

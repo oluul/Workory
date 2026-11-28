@@ -250,6 +250,7 @@ scripts/check.py          一致性检查脚本（只读）
 ## 12. 协作与同步
 
 - 本库直接在 `main` 分支上工作（用户已授权），不开 PR。
+- **例外：上游 bragbook 仓库本身**（存在 `.bragbook/upstream` 标记文件）没有个人资料和 `bragbook.config.md`，本文件中关于用户、导师、记录资料的规则不适用；在上游仓库中改动工作流，按 `CONTRIBUTING.md` 走分支与 PR。
 - **每次会话开始先 `git pull origin main`，并读一遍 `bragbook.config.md` 与 `memory/preferences.md`**（用户的偏好会影响助手怎么协助）；每次提交后推送到 `main`。用户与导师可能同时在用，这样能减少冲突。
 - 在 Claude Code 网页版等会默认推送到会话分支的环境里，也要推送到 `main`（例如 `git push origin HEAD:main`）；推送被拒时先 `git pull --no-rebase origin main` 合并再推。
 - 合并冲突时不擅自取舍对方内容，保留双方并告知当前使用者。
@@ -318,5 +319,6 @@ scripts/check.py          一致性检查脚本（只读）
 - 本库的工作流来自上游 **bragbook**（地址见 `bragbook.config.md` 的 `upstream`）。工作流文件清单见 `.bragbook/workflow-paths`。
 - **工作流文件中不得出现任何个人信息**（姓名、导师名、公司、联系方式、个人数据路径的具体内容）。个人设置一律放 `bragbook.config.md`、`memory/`。
 - 贡献：`bb-contribute`。只导出清单内路径的改动，先做隐私扫描（`python3 scripts/bragbook.py privacy`），命中即中止；PR 文案由助手生成、用户确认后提交。
+- 隐私词表自动来自 `bragbook.config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
 - 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按 `CHANGELOG.md` 的迁移说明执行。
 - 版本：`VERSION` 用语义化版本；`CHANGELOG.md` 采用 Keep a Changelog，不兼容变化必须写“迁移：”说明。

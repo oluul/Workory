@@ -21,11 +21,11 @@ description: 把本库对工作流的通用改进以 PR 贡献给上游 bragbook
 
 4. **在上游最新版本上准备分支**（在仓库之外的临时目录操作，不影响本库）：
    - 克隆上游（或在已有克隆中 `git fetch` 并切到最新 `main`），新建分支 `contrib/<简短英文描述>`。
-   - 在**本库**运行 `python3 scripts/bragbook.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
+   - 在**本库**运行 `python3 scripts/bragbook.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并并暂存，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
    - 在 `CHANGELOG.md` 的 `## [未发布]` 下按“新增 / 变更 / 修复”加一条；不兼容的变化必须附“迁移：”说明。
    - 在上游克隆中运行 `python3 scripts/check.py`，必须通过。
 
-5. **隐私扫描**：`git -C <上游克隆目录> diff HEAD | python3 scripts/bragbook.py privacy -`（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容，回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
+5. **隐私扫描**：`git -C <上游克隆目录> add -A && git -C <上游克隆目录> diff --cached HEAD | python3 scripts/bragbook.py privacy -`（必须用 `--cached`，否则新增文件不会被扫描）（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容（若确认是误报，例如通用词恰好与个人信息重名，可在 `bragbook.config.md` 的 `privacy_allow` 中加入该词），回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
 
 6. **生成 PR 文案**（按上游 `.github/PULL_REQUEST_TEMPLATE.md`）：动机（遇到了什么问题，不涉及个人资料）/ 改动 / 对现有用户的影响（是否不兼容、如何迁移）/ 验证（检查通过、怎么测的）/ 隐私确认。📝 把标题和正文给用户确认，按用户意见修改。
 

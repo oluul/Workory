@@ -6,6 +6,8 @@
   python3 scripts/bragbook.py export [BASE] [HEAD]     导出工作流路径的 diff（默认 HEAD~1..HEAD）
   python3 scripts/bragbook.py privacy [FILE|-]         扫描补丁 / 文本中的个人信息（命中则退出码 1）
   python3 scripts/bragbook.py sync [--apply] [REF]     与上游三方合并工作流文件（默认 upstream/main，仅预览）
+  python3 scripts/bragbook.py sync --resolved          冲突处理完后，确认并更新同步基线
+  python3 scripts/bragbook.py baseline [--write] [REF] 找出与本地工作流一致的上游提交，作为同步基线
   python3 scripts/bragbook.py apply-to DIR [BASE] [HEAD]
                                                        把本库 BASE..HEAD 的工作流改动三方合并到上游克隆 DIR
 """
@@ -65,18 +67,16 @@ def in_manifest(path, patterns):
 
 
 def files_at(ref):
-    """返回 {路径: (mode, blob)}；ref 为 None 表示工作区中被 git 跟踪的文件。"""
+    """返回 {路径: (mode, blob)}；ref 为 None 表示工作区中被 git 跟踪的文件。用 -z 解析，支持中文与空格路径。"""
     out = {}
-    if ref is None:
-        for line in git("ls-files", "-s").stdout.splitlines():
-            meta, path = line.split("\t", 1)
-            mode, blob, _ = meta.split()
-            out[path] = (mode, blob)
-    else:
-        for line in git("ls-tree", "-r", ref).stdout.splitlines():
-            meta, path = line.split("\t", 1)
-            mode, _, blob = meta.split()
-            out[path] = (mode, blob)
+    raw = git("ls-files", "-s", "-z").stdout if ref is None else git("ls-tree", "-r", "-z", ref).stdout
+    for rec in raw.split("\0"):
+        if not rec:
+            continue
+        meta, path = rec.split("\t", 1)
+        parts = meta.split()
+        mode, blob = (parts[0], parts[1]) if ref is None else (parts[0], parts[2])
+        out[path] = (mode, blob)
     return out
 
 
@@ -95,6 +95,30 @@ def workflow_files(ref=None, patterns=None):
 
 # ---------- 隐私 ----------
 
+STOPWORDS = {"inc", "corp", "corporation", "global", "group", "limited", "ltd", "company", "co",
+             "technology", "technologies", "tech", "finance", "financial", "software", "network", "networks",
+             "china", "beijing", "shanghai", "the", "and", "of", "personal", "project", "app", "web", "data"}
+CJK = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _parts(name, min_latin=4, min_cjk=3):
+    """把名称拆成有辨识度的片段：整名 + 足够长、非通用词的部分。"""
+    out = set()
+    name = name.strip()
+    if len(name) >= 2:
+        out.add(name)
+    for part in re.split(r"[\s（）()/·,，.\-_]+", name):
+        part = part.strip()
+        if not part or part.lower() in STOPWORDS:
+            continue
+        if CJK.search(part):
+            if len(part) >= min_cjk:
+                out.add(part)
+        elif len(part) >= min_latin:
+            out.add(part)
+    return out
+
+
 def privacy_terms(root=ROOT):
     """从个人配置与资料中收集不应出现在工作流 / 上游中的词。"""
     terms = set()
@@ -106,38 +130,49 @@ def privacy_terms(root=ROOT):
             terms.update(x for x in v.split() if len(x) >= 3)
     for m in cfg.get("mentors", []) or []:
         terms.add(m)
-    exp_dir = os.path.join(root, "data/experiences")
-    if os.path.isdir(exp_dir):
-        for fn in os.listdir(exp_dir):
+    for t in cfg.get("privacy_extra", []) or []:
+        terms.add(t)
+
+    def field(path, key):
+        m = re.search(rf"^{key}:\s*(.+?)\s*(#.*)?$", open(path, encoding="utf-8").read(), re.M)
+        return m.group(1) if m else ""
+
+    for sub, key in (("data/experiences", "company"), ("data/projects", "name")):
+        d = os.path.join(root, sub)
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
             if not fn.endswith(".md"):
                 continue
-            text = open(os.path.join(exp_dir, fn), encoding="utf-8").read()
-            m = re.search(r"^company:\s*(.+?)\s*(#.*)?$", text, re.M)
-            if m:
-                for part in re.split(r"[（）()/·,，]", m.group(1)):
-                    part = part.strip()
-                    for suffix in (" Inc.", " Corp.", " Global Inc."):
-                        part = part.replace(suffix, "")
-                    if len(part) >= 2:
-                        terms.add(part.strip())
-    proj_dir = os.path.join(root, "data/projects")
-    if os.path.isdir(proj_dir):
-        for fn in os.listdir(proj_dir):
-            if fn.endswith(".md"):
-                m = re.search(r"^name:\s*(.+?)\s*(#.*)?$", open(os.path.join(proj_dir, fn), encoding="utf-8").read(), re.M)
-                if m:
-                    for part in re.split(r"[（）()/]", m.group(1)):
-                        if len(part.strip()) >= 4:
-                            terms.add(part.strip())
+            value = field(os.path.join(d, fn), key)
+            if sub == "data/experiences":
+                terms.update(_parts(value))            # 公司名及其有辨识度的部分（如 “Acme Robotics” 中的 Acme、Robotics）
+            else:
+                terms.update(_parts(value, min_latin=99, min_cjk=4))  # 项目名：整名与较长的中文片段
+            terms.add(fn[:-3])                         # 文件名（如 acme、acme-search）
+    edu = os.path.join(root, "data/education.md")
+    if os.path.exists(edu):
+        for cell in re.findall(r"\|\s*([^|\n]*(?:大学|学院|University|College)[^|\n]*?)\s*\|", open(edu, encoding="utf-8").read()):
+            terms.add(re.sub(r"（.*?）|\(.*?\)", "", cell).strip())
     for d in ("data", "memory"):
         base = os.path.join(root, d)
         for dp, _, fns in os.walk(base):
             for fn in fns:
                 if fn.endswith(".md"):
                     t = open(os.path.join(dp, fn), encoding="utf-8").read()
-                    terms.update(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", t))
+                    for email in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", t):
+                        terms.add(email)
+                        terms.add(email.split("@")[1])
                     terms.update(re.findall(r"\+?\d[\d -]{9,}\d", t))
-    return {t for t in terms if len(t) >= 2}
+    allow = set(cfg.get("privacy_allow", []) or [])
+    return {t for t in terms if len(t) >= 2 and t not in allow}
+
+
+def _term_regex(t):
+    if CJK.search(t):
+        return re.compile(re.escape(t))
+    # 拉丁字母词：不区分大小写，按词边界匹配，避免 Tom 命中 Tomcat
+    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", re.I)
 
 
 GENERIC_PATTERNS = [
@@ -148,20 +183,21 @@ ALLOWED_EMAILS = {"noreply@anthropic.com", "noreply@github.com"}
 
 
 def scan_text(text, terms):
-    """返回命中列表 [(行号, 原因, 行内容)]。对 diff 只看新增行与文件头。"""
+    """返回命中列表 [(行号, 原因, 行内容)]。对 diff 检查新增行与文件头（含路径、重命名）。"""
     hits = []
+    regs = [(t, _term_regex(t)) for t in terms if t]
     is_diff = text.startswith("diff --git") or "\n+++ " in text
+    header = ("+++ ", "--- ", "diff --git", "rename from", "rename to", "copy from", "copy to")
     for i, line in enumerate(text.split("\n"), 1):
         if is_diff:
-            if line.startswith("+++ ") or line.startswith("diff --git"):
+            if line.startswith(header):
                 for p in INSTANCE_ONLY:
-                    if re.search(rf"(^| |\t)[ab]/{re.escape(p)}", line[4:] if line.startswith("+++ ") else line[11:]):
+                    if re.search(rf"(^|[ \t])(?:[ab]/)?{re.escape(p)}", line.split(" ", 1)[-1] if " " in line else line):
                         hits.append((i, f"包含仅属于个人仓库的路径 {p}", line))
+            elif not line.startswith("+"):
                 continue
-            if not line.startswith("+"):
-                continue
-        for t in terms:
-            if t and t in line:
+        for t, r in regs:
+            if r.search(line):
                 hits.append((i, f"个人信息「{t}」", line))
         for pat, why in GENERIC_PATTERNS:
             for m in re.findall(pat, line):
@@ -182,7 +218,7 @@ def cmd_export(args):
     base = args[0] if args else "HEAD~1"
     head = args[1] if len(args) > 1 else "HEAD"
     patterns = sorted(set(patterns_at(base)) | set(patterns_at(head)))
-    changed = git("diff", "--name-only", base, head).stdout.split()
+    changed = [p for p in git("diff", "--name-only", "-z", base, head).stdout.split("\0") if p]
     outside = [p for p in changed if not in_manifest(p, patterns)]
     if outside:
         print("提示：以下改动不属于工作流，已排除：\n  " + "\n  ".join(outside), file=sys.stderr)
@@ -204,16 +240,86 @@ def cmd_privacy(args):
     print("隐私扫描通过 ✅")
 
 
+def make_link(target, full):
+    """创建符号链接；系统不支持（如未开启开发者模式的 Windows）时写成内容为目标路径的文本文件。"""
+    try:
+        os.symlink(target, full)
+    except (OSError, NotImplementedError):
+        open(full, "w", encoding="utf-8").write(target)
+
+
 def blob_bytes(blob):
     return git("cat-file", "-p", blob, binary=True).stdout if blob else None
 
 
+PENDING = os.path.join(ROOT, ".git", "bragbook-sync", "pending")
+
+
+def find_baseline(ref):
+    """在 ref 的历史中，找工作流文件与本地完全一致的最近提交；没有完全一致的，取差异最少的。"""
+    local_patterns = patterns_at(None)
+    best = None
+    for sha in git("rev-list", ref).stdout.split():
+        patterns = sorted(set(local_patterns) | set(patterns_at(sha)))
+        ours, theirs = workflow_files(None, patterns), workflow_files(sha, patterns)
+        diff = sum(1 for p in set(ours) | set(theirs) if ours.get(p) != theirs.get(p))
+        if best is None or diff < best[1]:
+            best = (sha, diff)
+        if diff == 0:
+            break
+    return best
+
+
+def cmd_baseline(args):
+    write = "--write" in args
+    rest = [a for a in args if a != "--write"]
+    ref = rest[0] if rest else "upstream/main"
+    best = find_baseline(ref)
+    if not best:
+        sys.exit("找不到上游提交。")
+    sha, diff = best
+    version = git("show", f"{sha}:VERSION", check=False).stdout.strip()
+    print(f"同步基线：{sha[:7]}（版本 {version or '未知'}），与本地工作流相差 {diff} 个文件")
+    if write:
+        write_config({"upstream_synced": sha, "workflow_version": version})
+        print(f"已写入 {CONFIG}")
+
+
+def cmd_sync_resolved():
+    if not os.path.exists(PENDING):
+        sys.exit("没有待完成的同步。")
+    lines = open(PENDING, encoding="utf-8").read().split("\n")
+    sha, version, files = lines[0], lines[1], [l for l in lines[2:] if l]
+    bad = []
+    for f in files:
+        full = os.path.join(ROOT, f)
+        if os.path.isfile(full) and re.search(r"^(<<<<<<<|>>>>>>>) ", open(full, encoding="utf-8", errors="ignore").read(), re.M):
+            bad.append(f)
+    if bad:
+        sys.exit("以下文件仍有冲突标记，请先处理：\n  " + "\n  ".join(bad))
+    for f in files:
+        git("add", "-A", "--", f, check=False)
+    write_config({"upstream_synced": sha, "workflow_version": version})
+    git("add", "--", CONFIG)
+    os.remove(PENDING)
+    print(f"冲突已处理，同步基线更新为 {sha[:7]}（版本 {version}）。请运行 python3 scripts/check.py 后提交。")
+
+
 def cmd_sync(args):
+    if "--resolved" in args:
+        return cmd_sync_resolved()
+    if os.path.exists(PENDING):
+        sys.exit("上一次同步还有冲突没处理完：处理后运行 sync --resolved。")
     apply = "--apply" in args
     rest = [a for a in args if a != "--apply"]
     theirs_ref = rest[0] if rest else "upstream/main"
     cfg = read_config()
     base_ref = cfg.get("upstream_synced") or None
+    if not base_ref:
+        found = find_baseline(theirs_ref)
+        if found and found[1] == 0:
+            base_ref = found[0]
+            print(f"未记录同步基线，自动识别为与本地一致的上游提交 {base_ref[:7]}。")
     theirs_sha = git("rev-parse", theirs_ref).stdout.strip()
     patterns = sorted(set(patterns_at(None)) | set(patterns_at(theirs_ref)) | (set(patterns_at(base_ref)) if base_ref else set()))
     base = workflow_files(base_ref, patterns) if base_ref else {}
@@ -228,7 +334,7 @@ def cmd_sync(args):
         os.makedirs(os.path.dirname(full) or ".", exist_ok=True)
         data = blob_bytes(blob)
         if mode == "120000":
-            os.symlink(data.decode(), full)
+            make_link(data.decode(), full)
         else:
             open(full, "wb").write(data)
             if mode == "100755":
@@ -283,7 +389,10 @@ def cmd_sync(args):
         print("\n（仅预览，加 --apply 执行）")
         return
     if report["冲突"]:
-        print("\n存在冲突：请逐一处理后再运行检查并提交；同步基线未更新。")
+        os.makedirs(os.path.dirname(PENDING), exist_ok=True)
+        files = [c.split("（")[0] for c in report["冲突"]]
+        open(PENDING, "w", encoding="utf-8").write("\n".join([theirs_sha, version] + files))
+        print("\n存在冲突：请逐一处理（编辑冲突标记，或决定保留 / 删除文件），然后运行 sync --resolved。")
         sys.exit(2)
     write_config({"upstream_synced": theirs_sha, "workflow_version": version})
     git("add", "--", CONFIG)
@@ -310,7 +419,7 @@ def cmd_apply_to(args):
         if os.path.islink(full):
             up = ("120000", os.readlink(full).encode())
         elif os.path.isfile(full):
-            up = ("100644", open(full, "rb").read())
+            up = ("100755" if os.access(full, os.X_OK) else "100644", open(full, "rb").read())
         bdata = blob_bytes(b[1]) if b else None
         hdata = blob_bytes(h[1]) if h else None
         updata = up[1] if up else None
@@ -319,24 +428,29 @@ def cmd_apply_to(args):
             continue
         if updata == bdata:
             if h is None:
-                os.remove(full)
+                subprocess.run(["git", "-C", dest, "rm", "-q", "--", path], capture_output=True)
                 report["删除"].append(path)
             else:
                 os.makedirs(os.path.dirname(full) or ".", exist_ok=True)
                 if os.path.lexists(full):
                     os.remove(full)
                 if h[0] == "120000":
-                    os.symlink(hdata.decode(), full)
+                    make_link(hdata.decode(), full)
                 else:
                     open(full, "wb").write(hdata)
+                    if h[0] == "100755":
+                        os.chmod(full, 0o755)
+                subprocess.run(["git", "-C", dest, "add", "--", path], capture_output=True)
                 report["新增" if up is None else "更新"].append(path)
             continue
-        if b and h and up and h[0] == "100644" and up[0] == "100644":
+        if b and h and up and h[0] != "120000" and up[0] != "120000":
             fb, fh = os.path.join(tmp, "base"), os.path.join(tmp, "head")
             open(fb, "wb").write(bdata)
             open(fh, "wb").write(hdata)
             r = subprocess.run(["git", "merge-file", "-L", "上游", "-L", "本库改动前", "-L", "本库改动后", full, fb, fh], capture_output=True)
             (report["冲突"] if r.returncode else report["合并"]).append(path)
+            if r.returncode == 0:
+                subprocess.run(["git", "-C", dest, "add", "--", path], capture_output=True)
         else:
             report["冲突"].append(path + "（一方删除或类型不同，需人工处理）")
     for k, v in report.items():
@@ -345,11 +459,12 @@ def cmd_apply_to(args):
     if report["冲突"]:
         print("\n存在冲突，请在上游克隆中处理后再继续。")
         sys.exit(2)
-    print(f"\n已应用到 {dest}。请在该目录运行检查，并用 git diff 复查后再做隐私扫描。")
+    print(f"\n已应用并暂存到 {dest}。请在该目录运行检查，再用 git diff --cached 做隐私扫描。")
 
 
 if __name__ == "__main__":
-    cmds = {"paths": cmd_paths, "export": cmd_export, "privacy": cmd_privacy, "sync": cmd_sync, "apply-to": cmd_apply_to}
+    cmds = {"paths": cmd_paths, "export": cmd_export, "privacy": cmd_privacy, "sync": cmd_sync,
+            "apply-to": cmd_apply_to, "baseline": cmd_baseline}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     cmds[sys.argv[1]](sys.argv[2:])

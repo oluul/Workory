@@ -159,7 +159,9 @@ for d in sorted(os.listdir(skills_dir)) if os.path.isdir(skills_dir) else []:
         err(sp, "缺少 description")
 agents_link = os.path.join(ROOT, ".agents/skills")
 if os.path.lexists(agents_link) and not os.path.isdir(agents_link):
-    err(agents_link, ".agents/skills 链接失效")
+    # 不支持符号链接的系统上会被检出为文本文件，内容是链接目标，视为正常
+    if not (os.path.isfile(agents_link) and read(agents_link).strip() == "../.claude/skills"):
+        err(agents_link, ".agents/skills 链接失效")
 
 # 6. 导师意见
 seen = {}
@@ -203,7 +205,24 @@ def manifest_files():
             yield full
 
 
+# 合并冲突标记
+for p in md_files("."):
+    if "/.git/" in p:
+        continue
+    if re.search(r"^(<<<<<<<|>>>>>>>) ", read(p), re.M):
+        err(p, "存在未处理的合并冲突标记")
+for p in manifest_files():
+    if p.endswith(".py") and re.search(r"^(<<<<<<<|>>>>>>>) ", read(p), re.M):
+        err(p, "存在未处理的合并冲突标记")
+
 if UPSTREAM:
+    for p in manifest_files():
+        try:
+            text = read(p)
+        except (UnicodeDecodeError, IsADirectoryError):
+            continue
+        for _, why, line in bragbook.scan_text(text, set()):
+            err(p, f"工作流文件中出现{why}：{line.strip()[:80]}")
     for p in bragbook.INSTANCE_ONLY:
         if os.path.exists(os.path.join(ROOT, p.rstrip("/"))):
             err(os.path.join(ROOT, p), "上游仓库不得包含仅属于个人仓库的内容")

@@ -21,7 +21,7 @@ description: 第一次使用 bragbook 时初始化私有素材库：填写称呼
 
 5. **连接上游**：
    - `git remote add upstream https://github.com/<bragbook.config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
-   - 把 `upstream_synced` 设为当前与上游一致的提交（通常是 `upstream/main`），`workflow_version` 设为 `VERSION` 的内容。
+   - 运行 `python3 scripts/bragbook.py baseline --write`：在上游历史中找出与本地工作流完全一致的提交，写入 `upstream_synced` 与 `workflow_version`。**不要**直接填 `upstream/main`——模板创建之后上游可能已经更新，填错会导致以后永远同步不到新版本。若输出的差异文件数不为 0，向用户说明并确认。
 
 6. **检查与提交**：运行 `python3 scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
 
