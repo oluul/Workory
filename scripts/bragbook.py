@@ -8,6 +8,7 @@
   python3 scripts/bragbook.py sync [--apply] [REF]     与上游三方合并工作流文件（默认 upstream/main，仅预览）
   python3 scripts/bragbook.py sync --resolved          冲突处理完后，确认并更新同步基线
   python3 scripts/bragbook.py baseline [--write] [REF] 找出与本地工作流一致的上游提交，作为同步基线
+  python3 scripts/bragbook.py readme [--check]         刷新 README 中由 bragbook 自动维护的部分
   python3 scripts/bragbook.py apply-to DIR [BASE] [HEAD]
                                                        把本库 BASE..HEAD 的工作流改动三方合并到上游克隆 DIR
 """
@@ -462,9 +463,52 @@ def cmd_apply_to(args):
     print(f"\n已应用并暂存到 {dest}。请在该目录运行检查，再用 git diff --cached 做隐私扫描。")
 
 
+README_BEGIN = "<!-- bragbook:begin 以下内容由 python3 scripts/bragbook.py readme 自动生成，请勿手动修改 -->"
+README_END = "<!-- bragbook:end -->"
+README_TEMPLATE = "templates/readme/managed.md"
+
+
+def render_readme(root=ROOT):
+    """返回 (当前 README 文本, 应有的 README 文本)；README 没有标记或缺少模板时返回 None。"""
+    readme, tpl = os.path.join(root, "README.md"), os.path.join(root, README_TEMPLATE)
+    if not (os.path.exists(readme) and os.path.exists(tpl)):
+        return None
+    text = open(readme, encoding="utf-8").read()
+    if README_BEGIN not in text or README_END not in text:
+        return None
+    cfg = read_config(root)
+    version_file = os.path.join(root, "VERSION")
+    values = {
+        "version": open(version_file, encoding="utf-8").read().strip() if os.path.exists(version_file) else "",
+        "upstream": cfg.get("upstream") or "oluul/bragbook",
+        "owner_name": cfg.get("owner_name") or "",
+    }
+    body = open(tpl, encoding="utf-8").read().strip()
+    for k, v in values.items():
+        body = body.replace("{{" + k + "}}", v)
+    head, rest = text.split(README_BEGIN, 1)
+    _, tail = rest.split(README_END, 1)
+    return text, head + README_BEGIN + "\n\n" + body + "\n\n" + README_END + tail
+
+
+def cmd_readme(args):
+    r = render_readme()
+    if r is None:
+        sys.exit(f"README.md 中没有找到自动维护区的标记（{README_BEGIN} … {README_END}），或缺少 {README_TEMPLATE}。")
+    current, expected = r
+    if "--check" in args:
+        print("README 已是最新 ✅" if current == expected else "README 需要刷新：运行 python3 scripts/bragbook.py readme")
+        sys.exit(0 if current == expected else 1)
+    if current == expected:
+        print("README 已是最新 ✅")
+        return
+    open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write(expected)
+    print("README 已刷新 ✅")
+
+
 if __name__ == "__main__":
     cmds = {"paths": cmd_paths, "export": cmd_export, "privacy": cmd_privacy, "sync": cmd_sync,
-            "apply-to": cmd_apply_to, "baseline": cmd_baseline}
+            "apply-to": cmd_apply_to, "baseline": cmd_baseline, "readme": cmd_readme}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     cmds[sys.argv[1]](sys.argv[2:])

@@ -23,6 +23,8 @@ description: 第一次使用 bragbook 时初始化私有素材库：填写称呼
    - `git remote add upstream https://github.com/<bragbook.config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
    - 运行 `python3 scripts/bragbook.py baseline --write`：在上游历史中找出与本地工作流完全一致的提交，写入 `upstream_synced` 与 `workflow_version`。**不要**直接填 `upstream/main`——模板创建之后上游可能已经更新，填错会导致以后永远同步不到新版本。若输出的差异文件数不为 0，向用户说明并确认。
 
-6. **检查与提交**：运行 `python3 scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
+6. **生成 README**：运行 `python3 scripts/bragbook.py readme`，填充 README 中自动维护的部分（快速上手、命令、规则速览、给导师、FAQ）。
 
-7. **收尾**：✅ 块收尾，简要介绍怎么开始（`BRAGBOOK.md`），并给出 👉 接下来可以说，例如「先帮我把所有工作经历按时间列一遍」「我有一份旧简历，帮我导入」。
+7. **检查与提交**：运行 `python3 scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
+
+8. **收尾**：✅ 块收尾，简要介绍怎么开始（`BRAGBOOK.md`），并给出 👉 接下来可以说，例如「先帮我把所有工作经历按时间列一遍」「我有一份旧简历，帮我导入」。

@@ -6,6 +6,11 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ## [未发布]
 
+### 新增
+
+- 每个素材库的 `README.md` 新增由 bragbook 自动维护的一页上手手册：徽章、快速上手、常用命令、规则速览、给导师、常见问题；模板在 `templates/readme/managed.md`，用 `python3 scripts/bragbook.py readme` 生成，随 `/bb-sync` 升级；标记之外的内容不受影响。检查脚本会提示过时的 README。
+  - 迁移：同步后在 `README.md` 中合适位置加入一对标记 `<!-- bragbook:begin 以下内容由 python3 scripts/bragbook.py readme 自动生成，请勿手动修改 -->` 与 `<!-- bragbook:end -->`，再运行 `python3 scripts/bragbook.py readme`。不加标记也不影响使用。
+
 ### 变更
 
 - 新增第 7 条核心原则：工作流只在用户明确输入 `/bb-workflow`、`/bb-sync`、`/bb-contribute` 时修改；这三个 skill 设置 `disable-model-invocation: true`，助手无法自行调用；检查脚本会确认该设置存在。
