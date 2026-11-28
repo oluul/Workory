@@ -8,6 +8,8 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 变更
 
+- 新增第 7 条核心原则：工作流只在用户明确输入 `/bb-workflow`、`/bb-sync`、`/bb-contribute` 时修改；这三个 skill 设置 `disable-model-invocation: true`，助手无法自行调用；检查脚本会确认该设置存在。
+
 - `bb-workflow` 改完工作流后默认建议贡献给上游；只有明显属于个人的改动才不建议，拿不准时按混合处理。
 
 ### 修复
