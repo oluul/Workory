@@ -24,6 +24,8 @@ disable-model-invocation: true
 
 5. **迁移数据**（如有不兼容变化）：按 CHANGELOG 的迁移说明逐项执行，单独提交 `refactor(data): ...`，只改格式不改事实。
 
-6. **检查与提交**：`python3 scripts/check.py` 通过后，提交 `chore(sync): update workflow to v<版本>`（正文列出主要变化），推送到 `main`。
+6. **刷新 README**：运行 `python3 scripts/bragbook.py readme`，让 README 中自动维护的部分随新版本更新（标记之外的内容不动）。
 
-7. **收尾**：✅ 块收尾；如果本地有对工作流的修改被保留，提醒用户这些修改可以考虑用 `bb-contribute` 贡献给上游。
+7. **检查与提交**：`python3 scripts/check.py` 通过后，提交 `chore(sync): update workflow to v<版本>`（正文列出主要变化），推送到 `main`。
+
+8. **收尾**：✅ 块收尾；如果本地有对工作流的修改被保留，提醒用户这些修改可以考虑用 `bb-contribute` 贡献给上游。

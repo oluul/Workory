@@ -64,7 +64,7 @@ VERSION / CHANGELOG.md    工作流版本与更新日志（工作流）
 bragbook.config.md        个人配置：称呼、导师、上游与同步基线（仅本库，不进上游）
 AGENTS.md                 非 Claude 助手入口，指向本文件
 .agents/skills            指向 .claude/skills 的链接（供 Codex 等工具读取）
-README.md                 本库自己的首页（仅本库）
+README.md                 本库首页（仅本库）：标记之间的部分由 bragbook 自动维护（模板 templates/readme/managed.md），其余为自由区
 inbox/                    经确认的润色记录，原则上只增不改（例外见第 7 节）；文件名 YYYY-MM-DD-<主题>.md
 data/profile.md           个人概况、职业定位、求职方向
 data/timeline.md          全部经历/项目时间线总览，阅读入口
@@ -325,4 +325,5 @@ scripts/check.py          一致性检查脚本（只读）
 - 贡献：`bb-contribute`。只导出清单内路径的改动，先做隐私扫描（`python3 scripts/bragbook.py privacy`），命中即中止；PR 文案由助手生成、用户确认后提交。
 - 隐私词表自动来自 `bragbook.config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
 - 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按 `CHANGELOG.md` 的迁移说明执行。
+- README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 scripts/bragbook.py readme` 根据 `templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
 - 版本：`VERSION` 用语义化版本；`CHANGELOG.md` 采用 Keep a Changelog，不兼容变化必须写“迁移：”说明。

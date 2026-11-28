@@ -134,7 +134,7 @@ for p in md_files("templates", "mentor"):
 # 4. 相对链接
 LINK_DIRS = ["data", "inbox", "memory", "mentor", "templates", "README.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
-    if os.path.relpath(p, ROOT).startswith("templates/init/"):
+    if os.path.relpath(p, ROOT).startswith(("templates/init/", "templates/readme/")):
         continue  # 初始化骨架中的链接相对于新仓库根目录，不在此处检查
     t = strip_comments(strip_code(read(p)))
     for target in re.findall(r"\]\(([^)\s]+)\)", t):
@@ -240,6 +240,9 @@ elif patterns:
         err(os.path.join(ROOT, bragbook.CONFIG), "缺少个人配置文件（可运行 bb-setup 生成）")
     elif not cfg.get("owner_name"):
         err(os.path.join(ROOT, bragbook.CONFIG), "owner_name 未填写")
+    rendered = bragbook.render_readme(ROOT)
+    if rendered and rendered[0] != rendered[1]:
+        err(os.path.join(ROOT, "README.md"), "README 中自动维护的部分不是最新：运行 python3 scripts/bragbook.py readme")
     terms = bragbook.privacy_terms(ROOT)
     for p in manifest_files():
         try:
