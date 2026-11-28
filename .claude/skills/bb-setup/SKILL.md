@@ -1,0 +1,28 @@
+---
+name: bb-setup
+description: 第一次使用 bragbook 时初始化私有素材库：填写称呼与导师、建立目录骨架、移除仅属于上游的文件、连接上游。当用户刚从 bragbook 模板创建仓库，或说“初始化/开始使用/setup”时使用。
+---
+
+# bb-setup：初始化
+
+规则来源：仓库根目录 `CLAUDE.md`（第 3、16 节）。
+
+## 步骤
+
+1. **确认环境**：
+   - 仓库应是**私有**的（职业资料包含隐私）。若无法确认，提醒用户到 GitHub 设置中检查；如果是 fork 的公开仓库，建议改用 “Use this template” 新建私有仓库。
+   - 若已存在 `bragbook.config.md` 且 `owner_name` 已填写，说明已初始化过，停止并告知。
+
+2. **询问个人设置**（一次一问）：称呼（`owner_name`）、英文名（`owner_name_en`，可空）、是否已有导师及其称呼（`mentors`，可空）。
+
+3. **建立骨架**：把 `templates/init/` 下的文件复制到仓库根目录（`README.md`、`bragbook.config.md`、`data/`、`inbox/`、`memory/`、`mentor/`），填入上一步的设置；`README.md` 中的 `<用户称呼>` 替换为称呼；各 `data/` 文件的 `updated` 填当天日期。
+
+4. **移除仅属于上游的文件**：`examples/`、`CONTRIBUTING.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`（保留 `LICENSE`）。
+
+5. **连接上游**：
+   - `git remote add upstream https://github.com/<bragbook.config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
+   - 把 `upstream_synced` 设为当前与上游一致的提交（通常是 `upstream/main`），`workflow_version` 设为 `VERSION` 的内容。
+
+6. **检查与提交**：运行 `python3 scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
+
+7. **收尾**：✅ 块收尾，简要介绍怎么开始（`BRAGBOOK.md`），并给出 👉 接下来可以说，例如「先帮我把所有工作经历按时间列一遍」「我有一份旧简历，帮我导入」。

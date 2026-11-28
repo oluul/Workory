@@ -1,0 +1,13 @@
+# 属于 bragbook 工作流的路径：与上游双向同步，不得包含个人信息。
+# 一行一个；以 / 结尾表示目录。
+CLAUDE.md
+AGENTS.md
+BRAGBOOK.md
+VERSION
+CHANGELOG.md
+.bragbook/workflow-paths
+.claude/skills/
+.agents/skills
+templates/
+scripts/
+.github/workflows/check.yml
