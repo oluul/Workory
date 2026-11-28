@@ -18,7 +18,7 @@ disable-model-invocation: true
 
 3. **影响检查**：搜索所有可能受影响的地方，逐一列出：
    - `CLAUDE.md` 各节（尤其章节编号与交叉引用）、`AGENTS.md`、`README.md`（含图、角色表、命令表）；
-   - `.claude/skills/*/SKILL.md`（含 description 与步骤里的引用）、`CHANGELOG.md`；上游的完整使用说明 `BRAGBOOK.md`（只在上游，相关改动在 `bb-contribute` 时一并更新）；
+   - `.claude/skills/*/SKILL.md`（含 description 与步骤里的引用）；上游的 `CHANGELOG.md` 与完整使用说明 `BRAGBOOK.md`（只在上游，相关改动在 `bb-contribute` 时一并更新）；
    - 工作流文件中**不得写入个人信息**（第 16 节），示例一律用通用写法；
    - `templates/`、`scripts/check.py`（检查规则是否需要同步）；
    - 已有数据（`data/`、`inbox/`、`mentor/`）是否需要迁移；

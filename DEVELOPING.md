@@ -20,8 +20,8 @@
 
 | 类别 | 包含 | 说明 |
 |---|---|---|
-| 工作流 | `.bragbook/workflow-paths` 所列（`CLAUDE.md`、`AGENTS.md`、`VERSION`、`CHANGELOG.md`、`.claude/skills/`、`.agents/skills`、`templates/`、`scripts/`、`.github/workflows/check.yml`、`.gitignore` 等） | 通过 `/bb-sync` 同步到每个使用者的素材库；**不得包含任何个人信息** |
-| 仅上游 | `README.md`、`BRAGBOOK.md`、`DEVELOPING.md`、`CONTRIBUTING.md`、`LICENSE`、`examples/`、`.github/PULL_REQUEST_TEMPLATE.md`、`.bragbook/upstream` | 不会同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
+| 工作流 | `.bragbook/workflow-paths` 所列（`CLAUDE.md`、`AGENTS.md`、`VERSION`、`.claude/skills/`、`.agents/skills`、`templates/`、`scripts/`、`.github/workflows/check.yml`、`.gitignore` 等） | 通过 `/bb-sync` 同步到每个使用者的素材库；**不得包含任何个人信息** |
+| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`templates/init/`、`DEVELOPING.md`、`CONTRIBUTING.md`、`LICENSE`、`examples/`、`.github/PULL_REQUEST_TEMPLATE.md`、`.bragbook/upstream` | 不会同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
 | 仅使用者 | `bragbook.config.md`、`data/`、`inbox/`、`memory/`、`mentor/`、使用者自己的 `README.md` | **本仓库中不得出现**，检查脚本会报错 |
 
 ## 改动流程

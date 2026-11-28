@@ -14,6 +14,8 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 变更
 
+- `CHANGELOG.md` 与初始化骨架 `templates/init/` 改为只在上游，不再复制到各素材库；README 中的版本徽章与“更多”里的更新日志改为 ↗ 外部链接；`bb-setup` 初始化后删除这些仅上游文件。
+  - 迁移：运行 `/bb-sync` 时，未改动过的 `CHANGELOG.md` 与 `templates/init/` 会被自动删除；之后运行 `python3 scripts/bragbook.py readme` 刷新链接。如果你的同步脚本早于“BRAGBOOK.md 只留在上游”那次更新，请在同步后手动删除这两项。
 - 完整使用说明 `BRAGBOOK.md` 改为只在上游维护，不再复制到各素材库；README 中以 ↗ 外部链接指向与本库版本一致的说明，并附“最新版”链接。
   - 迁移：运行 `/bb-sync` 后，删除本地的 `BRAGBOOK.md`（本次同步使用的是旧版同步脚本，会把它更新为最新内容而不是删除；如果你改动过它，先确认这些改动不再需要）。然后运行 `python3 scripts/bragbook.py readme` 刷新 README 中的链接。此后同步会自动删除上游移出工作流的文件。
 - 新增第 7 条核心原则：工作流只在用户明确输入 `/bb-workflow`、`/bb-sync`、`/bb-contribute` 时修改；这三个 skill 设置 `disable-model-invocation: true`，助手无法自行调用；检查脚本会确认该设置存在。
