@@ -1,35 +1,38 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
-.cols{display:flex;align-items:stretch;gap:0;margin-top:28px}
+.cols{display:flex;align-items:stretch;margin-top:30px}
 .col{width:300px;border-top:3px solid var(--c)}
-.col .hd{display:flex;align-items:center;gap:10px}
-.num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}
+.hd{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--c);color:#0d1117;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none;box-shadow:0 0 14px var(--c)}
 .col h3{font-size:16px}
-.who{font-size:12px;color:var(--muted);margin:4px 0 6px 36px}
+.who{font-size:12px;color:var(--muted);margin:4px 0 6px 38px}
 ol{list-style:none;margin-top:8px}
-li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #eaeef2;font-size:13px;line-height:1.5}
+li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #21262d;font-size:13px;line-height:1.5;color:#c9d1d9}
 li:first-child{border-top:none}
-li .s{width:18px;height:18px;border-radius:50%;background:var(--bg);color:var(--c);font-size:11px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
-.sep{width:56px;display:grid;place-items:center;color:#8c959f}
+li .s{width:18px;height:18px;border-radius:50%;border:1px solid var(--c);color:var(--c);font-size:11px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
+li.hl{margin:4px -8px;padding:8px;border-radius:10px;background:linear-gradient(90deg,rgba(31,111,235,.25),rgba(137,87,229,.25));border:1px solid rgba(137,87,229,.6);color:#fff;font-weight:500;box-shadow:0 0 16px rgba(137,87,229,.35)}
+li.hl + li{border-top:none}
+.sep{width:56px;display:grid;place-items:center;color:#6e7681}
+.col.me{--g:var(--green)}
 </style></head><body><div id="d">
-<h1>一条信息的旅程</h1><div class="sub">从你讲出来，到导师提建议，再到你决定是否采纳，每一步都留在你的私有仓库里。</div>
+<h1>一条信息的旅程</h1><div class="sub">从你讲出来，到导师提建议，<b>每一步都由你确认</b>，全部留在你的私有仓库里。</div>
 <div class="cols">
- <div class="card col" style="--c:var(--blue);--bg:var(--blue-bg)"><div class="hd"><div class="num">1</div><h3>你来记录</h3></div><div class="who">你 · AI 助手</div><ol>
+ <div class="card col" style="--c:var(--blue)"><div class="hd"><div class="num">1</div><h3>你来记录</h3></div><div class="who">你 · AI 助手</div><ol>
   <li><span class="s">1</span>你随口讲一段经历</li>
   <li><span class="s">2</span>助手过滤无关信息，复述并追问细节</li>
-  <li><span class="s">3</span>你回复「确认」</li>
-  <li><span class="s">4</span>写进档案并保存，告诉你哪些没记</li></ol></div>
- <div class="sep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
- <div class="card col" style="--c:var(--orange);--bg:var(--orange-bg)"><div class="hd"><div class="num">2</div><h3>导师提建议</h3></div><div class="who">导师 · AI 助手（可选）</div><ol>
+  <li class="hl"><span class="s">3</span>你回复「确认」，才会保存</li>
+  <li><span class="s">4</span>写进档案，并告诉你哪些没记</li></ol></div>
+ <div class="sep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div class="card col dim" style="--c:var(--orange)"><div class="hd"><div class="num">2</div><h3>导师提建议</h3></div><div class="who">导师 · AI 助手（可选）</div><ol>
   <li><span class="s">1</span>导师说「我是导师 + 名字」</li>
   <li><span class="s">2</span>助手先介绍你的整体情况</li>
   <li><span class="s">3</span>导师提意见，助手复述并澄清意图</li>
   <li><span class="s">4</span>导师确认后，留下带署名的意见</li></ol></div>
- <div class="sep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
- <div class="card col" style="--c:var(--green);--bg:var(--green-bg)"><div class="hd"><div class="num">3</div><h3>你来决定</h3></div><div class="who">你 · AI 助手</div><ol>
+ <div class="sep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div class="card col me glow" style="--c:var(--green)"><div class="hd"><div class="num">3</div><h3>你来决定</h3></div><div class="who">你 · AI 助手</div><ol>
   <li><span class="s">1</span>下次打开时，助手提醒有新意见</li>
-  <li><span class="s">2</span>逐条选择：采纳 / 不采纳 / 回答</li>
+  <li class="hl"><span class="s">2</span>逐条选择：采纳 / 不采纳 / 回答</li>
   <li><span class="s">3</span>采纳的内容更新进档案</li>
   <li><span class="s">4</span>意见和你的回复都会保留</li></ol></div>
 </div>
-<div class="note">导师不会直接改你的档案：他的建议以意见的形式保留，由你决定是否采纳。</div>
+<div class="note">导师不会直接改你的档案：建议以意见的形式保留，由你决定是否采纳。</div>
 </div></body></html>
