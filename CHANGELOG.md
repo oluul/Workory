@@ -6,6 +6,16 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ## [未发布]
 
+### 变更
+
+- 完整使用说明 `BRAGBOOK.md` 改为只在上游维护，不再复制到各素材库；README 中以 ↗ 外部链接指向与本库版本一致的说明，并附“最新版”链接。
+  - 迁移：运行 `/bb-sync` 后，删除本地的 `BRAGBOOK.md`（本次同步使用的是旧版同步脚本，会把它更新为最新内容而不是删除；如果你改动过它，先确认这些改动不再需要）。然后运行 `python3 scripts/bragbook.py readme` 刷新 README 中的链接。此后同步会自动删除上游移出工作流的文件。
+
+### 修复
+
+- 同步时，上游从工作流清单中移出的文件会被正确删除（未改动时）或列为冲突（改动过时）。
+- 贡献时，本地删除的“已移出工作流”的文件不会连带删除上游的原件。
+
 ### 新增
 
 - 每个素材库的 `README.md` 新增由 bragbook 自动维护的一页上手手册：徽章、快速上手、常用命令、规则速览、给导师、常见问题；模板在 `templates/readme/managed.md`，用 `python3 scripts/bragbook.py readme` 生成，随 `/bb-sync` 升级；标记之外的内容不受影响。检查脚本会提示过时的 README。

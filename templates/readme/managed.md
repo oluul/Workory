@@ -1,10 +1,10 @@
 [![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](CHANGELOG.md)
 
-> 📒 本仓库使用 **[bragbook](https://github.com/{{upstream}})** 创建：一套用 AI 助手维护**私有职业素材库**的工作流。随口讲经历，助手整理成结构化 Markdown；导师可以阅读、提问、留意见；将来据此生成简历和个人网站。
+> 📒 本仓库使用 **[bragbook ↗](https://github.com/{{upstream}})** 创建：一套用 AI 助手维护**私有职业素材库**的工作流。随口讲经历，助手整理成结构化 Markdown；导师可以阅读、提问、留意见；将来据此生成简历和个人网站。
 
 ## 🚀 快速上手
 
-1. **用 AI 助手打开本仓库**：推荐网页版 Claude Code（<https://claude.ai/code>，无需 clone），也可以用本地 Claude Code、Codex 等。接入方式详见 [`BRAGBOOK.md`](BRAGBOOK.md)。
+1. **用 AI 助手打开本仓库**：推荐网页版 Claude Code（<https://claude.ai/code>，无需 clone），也可以用本地 Claude Code、Codex 等。接入方式详见 [完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md)。
 2. **直接说**：讲一段工作经历，或者说「我有一份旧简历，帮我导入」。怎么零散、口语化都可以。
 3. **确认**：助手会过滤无关信息、复述、追问，并告诉你哪些内容没有记录；你回复「确认」后才会写入。
 4. **不知道说什么**：说「还差哪些？」或「采访我关于某某项目」，助手会一步步引导你补全。
@@ -39,7 +39,7 @@
 1. 请仓库主人在 GitHub 的 **Settings → Collaborators** 中邀请您。
 2. 用 AI 助手打开本仓库，**第一句话说：“我是导师 + 您的名字”**。
 3. 先用 `/bb-mentor-brief` 了解整体情况，再用 `/bb-mentor-review` 审阅并留下意见。
-4. 您的意见会带编号、状态和署名保留在相应位置，仓库主人确认后再更新进档案。详见 [`BRAGBOOK.md`](BRAGBOOK.md) 的“给导师：怎么用”。
+4. 您的意见会带编号、状态和署名保留在相应位置，仓库主人确认后再更新进档案。详见 [完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md) 的“给导师：怎么用”。
 
 ## ❓ 常见问题
 
@@ -105,7 +105,10 @@ Claude Code 支持最完整（斜杠命令、手动命令的硬限制）。Codex
 
 ## 📚 更多
 
-- [`BRAGBOOK.md`](BRAGBOOK.md)：完整使用说明（架构图、角色分工、接入方式）
+- 完整使用说明（架构图、角色分工、接入方式）：[与本库版本一致 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md) · [最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)
+- [bragbook 项目主页 ↗](https://github.com/{{upstream}})
 - [`CLAUDE.md`](CLAUDE.md)：全部规则
 - [`CHANGELOG.md`](CHANGELOG.md)：版本变化
 - [`data/timeline.md`](data/timeline.md)：我的经历与项目
+
+> 带 ↗ 的链接会打开 bragbook 仓库。

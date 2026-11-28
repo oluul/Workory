@@ -4,7 +4,7 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用
 
 每个素材库的 `README.md` 是一页上手手册（快速上手、命令、规则速览、给导师、FAQ），由 bragbook 自动维护；本文件是更完整的参考。
 
-本文件属于工作流，会随上游同步；规则全文见 [`CLAUDE.md`](CLAUDE.md)，个人设置见 `bragbook.config.md`。
+本文件只在 bragbook 上游维护，不会复制到各素材库；各素材库的 README 以 ↗ 链接指向与其版本一致的这份说明。规则全文见 [`CLAUDE.md`](CLAUDE.md)，个人设置见各素材库的 `bragbook.config.md`。
 
 ---
 
