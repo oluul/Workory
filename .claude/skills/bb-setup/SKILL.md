@@ -11,20 +11,20 @@ description: 第一次使用 bragbook 时初始化私有素材库：填写称呼
 
 1. **确认环境**：
    - 仓库应是**私有**的（职业资料包含隐私）。若无法确认，提醒用户到 GitHub 设置中检查；如果是 fork 的公开仓库，建议改用 “Use this template” 新建私有仓库。
-   - 若已存在 `bragbook.config.md` 且 `owner_name` 已填写，说明已初始化过，停止并告知。
+   - 若已存在 `.bragbook/config.md` 且 `owner_name` 已填写，说明已初始化过，停止并告知。
 
 2. **询问个人设置**（一次一问）：称呼（`owner_name`）、英文名（`owner_name_en`，可空）、是否已有导师及其称呼（`mentors`，可空）。
 
-3. **建立骨架**：把 `templates/init/` 下的文件复制到仓库根目录（`README.md`、`bragbook.config.md`、`data/`、`inbox/`、`memory/`、`mentor/`），填入上一步的设置；`README.md` 中的 `<用户称呼>` 替换为称呼；各 `data/` 文件的 `updated` 填当天日期。
+3. **建立骨架**：把 `.bragbook/templates/init/` 下的文件复制到仓库根目录（`README.md`、`.bragbook/config.md`、`data/`、`memory/`；`inbox/`、`mentor/` 不预先创建，第一次用到时再建），填入上一步的设置；`README.md` 中的 `<用户称呼>` 替换为称呼；各 `data/` 文件的 `updated` 填当天日期。
 
-4. **移除仅属于上游的文件**：`examples/`、`templates/init/`（上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`CONTRIBUTING.md`、`DEVELOPING.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`（保留 `LICENSE`）。
+4. **移除仅属于上游的文件**：`examples/`、`.bragbook/templates/init/`（上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`CONTRIBUTING.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`（保留 `LICENSE`）。
 
 5. **连接上游**：
-   - `git remote add upstream https://github.com/<bragbook.config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
-   - 运行 `python3 scripts/bragbook.py baseline --write`：在上游历史中找出与本地工作流完全一致的提交，写入 `upstream_synced` 与 `workflow_version`。**不要**直接填 `upstream/main`——模板创建之后上游可能已经更新，填错会导致以后永远同步不到新版本。若输出的差异文件数不为 0，向用户说明并确认。
+   - `git remote add upstream https://github.com/<.bragbook/config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
+   - 运行 `python3 .bragbook/scripts/bragbook.py baseline --write`：在上游历史中找出与本地工作流完全一致的提交，写入 `upstream_synced` 与 `workflow_version`。**不要**直接填 `upstream/main`——模板创建之后上游可能已经更新，填错会导致以后永远同步不到新版本。若输出的差异文件数不为 0，向用户说明并确认。
 
-6. **生成 README**：运行 `python3 scripts/bragbook.py readme`，填充 README 中自动维护的部分（快速上手、命令、规则速览、给导师、FAQ）。
+6. **生成 README**：运行 `python3 .bragbook/scripts/bragbook.py readme`，填充 README 中自动维护的部分（快速上手、命令、规则速览、给导师、FAQ）。
 
-7. **检查与提交**：运行 `python3 scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
+7. **检查与提交**：运行 `python3 .bragbook/scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
 
 8. **收尾**：✅ 块收尾，简要介绍怎么开始（README 中的“快速上手”，以及链接到上游的完整使用说明），并给出 👉 接下来可以说，例如「先帮我把所有工作经历按时间列一遍」「我有一份旧简历，帮我导入」。

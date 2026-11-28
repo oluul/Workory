@@ -2,15 +2,15 @@
 # 一行一个；以 / 结尾表示目录。
 CLAUDE.md
 AGENTS.md
-VERSION
+.bragbook/VERSION
 .bragbook/workflow-paths
+.bragbook/scripts/
+.bragbook/templates/experience.md
+.bragbook/templates/project.md
+.bragbook/templates/inbox.md
+.bragbook/templates/mentor-review.md
+.bragbook/templates/readme/
 .claude/skills/
 .agents/skills
-templates/experience.md
-templates/project.md
-templates/inbox.md
-templates/mentor-review.md
-templates/readme/
-scripts/
 .github/workflows/check.yml
 .gitignore

@@ -2,23 +2,41 @@
 """bragbook 工作流工具：与上游同步、导出贡献补丁、隐私扫描。只依赖 Python 标准库与 git。
 
 用法：
-  python3 scripts/bragbook.py paths [REF]              列出属于工作流的文件（默认工作区）
-  python3 scripts/bragbook.py export [BASE] [HEAD]     导出工作流路径的 diff（默认 HEAD~1..HEAD）
-  python3 scripts/bragbook.py privacy [FILE|-]         扫描补丁 / 文本中的个人信息（命中则退出码 1）
-  python3 scripts/bragbook.py sync [--apply] [REF]     与上游三方合并工作流文件（默认 upstream/main，仅预览）
-  python3 scripts/bragbook.py sync --resolved          冲突处理完后，确认并更新同步基线
-  python3 scripts/bragbook.py baseline [--write] [REF] 找出与本地工作流一致的上游提交，作为同步基线
-  python3 scripts/bragbook.py readme [--check]         刷新 README 中由 bragbook 自动维护的部分
-  python3 scripts/bragbook.py apply-to DIR [BASE] [HEAD]
+  python3 .bragbook/scripts/bragbook.py paths [REF]              列出属于工作流的文件（默认工作区）
+  python3 .bragbook/scripts/bragbook.py export [BASE] [HEAD]     导出工作流路径的 diff（默认 HEAD~1..HEAD）
+  python3 .bragbook/scripts/bragbook.py privacy [FILE|-]         扫描补丁 / 文本中的个人信息（命中则退出码 1）
+  python3 .bragbook/scripts/bragbook.py sync [--apply] [REF]     与上游三方合并工作流文件（默认 upstream/main，仅预览）
+  python3 .bragbook/scripts/bragbook.py sync --resolved          冲突处理完后，确认并更新同步基线
+  python3 .bragbook/scripts/bragbook.py baseline [--write] [REF] 找出与本地工作流一致的上游提交，作为同步基线
+  python3 .bragbook/scripts/bragbook.py readme [--check]         刷新 README 中由 bragbook 自动维护的部分
+  python3 .bragbook/scripts/bragbook.py apply-to DIR [BASE] [HEAD]
                                                        把本库 BASE..HEAD 的工作流改动三方合并到上游克隆 DIR
 """
 import os, re, subprocess, sys
 
 # 以脚本所在仓库为准（而不是当前目录），保证隐私词表总是来自本库
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # .bragbook/scripts/ 的上上级
 MANIFEST = ".bragbook/workflow-paths"
-CONFIG = "bragbook.config.md"
-INSTANCE_ONLY = ["data/", "inbox/", "memory/", "mentor/", CONFIG]
+CONFIG = ".bragbook/config.md"
+LEGACY_CONFIG = "bragbook.config.md"  # 0.2.0 之前的位置
+INSTANCE_ONLY = ["data/", "inbox/", "memory/", "mentor/", CONFIG, LEGACY_CONFIG]
+VERSION_PATHS = [".bragbook/VERSION", "VERSION"]
+
+
+def config_path(root=None):
+    root = root or ROOT
+    for p in (CONFIG, LEGACY_CONFIG):
+        if os.path.exists(os.path.join(root, p)):
+            return p
+    return CONFIG
+
+
+def version_at(ref):
+    for p in VERSION_PATHS:
+        r = git("show", f"{ref}:{p}", check=False)
+        if r.returncode == 0:
+            return r.stdout.strip()
+    return ""
 
 
 def git(*args, check=True, binary=False):
@@ -31,7 +49,7 @@ def git(*args, check=True, binary=False):
 # ---------- 配置 ----------
 
 def read_config(root=ROOT):
-    path = os.path.join(root, CONFIG)
+    path = os.path.join(root, config_path(root))
     if not os.path.exists(path):
         return {}
     text = open(path, encoding="utf-8").read()
@@ -48,7 +66,7 @@ def read_config(root=ROOT):
 
 
 def write_config(updates):
-    path = os.path.join(ROOT, CONFIG)
+    path = os.path.join(ROOT, config_path())
     text = open(path, encoding="utf-8").read()
     for k, v in updates.items():
         text, n = re.subn(rf"^{k}:.*$", f"{k}: {v}", text, count=1, flags=re.M)
@@ -279,11 +297,11 @@ def cmd_baseline(args):
     if not best:
         sys.exit("找不到上游提交。")
     sha, diff = best
-    version = git("show", f"{sha}:VERSION", check=False).stdout.strip()
+    version = version_at(sha)
     print(f"同步基线：{sha[:7]}（版本 {version or '未知'}），与本地工作流相差 {diff} 个文件")
     if write:
         write_config({"upstream_synced": sha, "workflow_version": version})
-        print(f"已写入 {CONFIG}")
+        print(f"已写入 {config_path()}")
 
 
 def cmd_sync_resolved():
@@ -301,9 +319,9 @@ def cmd_sync_resolved():
     for f in files:
         git("add", "-A", "--", f, check=False)
     write_config({"upstream_synced": sha, "workflow_version": version})
-    git("add", "--", CONFIG)
+    git("add", "--", config_path())
     os.remove(PENDING)
-    print(f"冲突已处理，同步基线更新为 {sha[:7]}（版本 {version}）。请运行 python3 scripts/check.py 后提交。")
+    print(f"冲突已处理，同步基线更新为 {sha[:7]}（版本 {version}）。请运行 python3 .bragbook/scripts/check.py 后提交。")
 
 
 def cmd_sync(args):
@@ -379,7 +397,7 @@ def cmd_sync(args):
         else:
             report["冲突"].append(path + "（一方删除或无同步基线，保留本地，需人工决定）")
 
-    version = git("show", f"{theirs_ref}:VERSION", check=False).stdout.strip()
+    version = version_at(theirs_ref)
     print(f"上游 {theirs_ref} = {theirs_sha[:7]}（版本 {version or '未知'}）；上次同步：{(base_ref or '无')[:7]}（版本 {cfg.get('workflow_version') or '未知'}）")
     any_change = False
     for k, v in report.items():
@@ -398,8 +416,8 @@ def cmd_sync(args):
         print("\n存在冲突：请逐一处理（编辑冲突标记，或决定保留 / 删除文件），然后运行 sync --resolved。")
         sys.exit(2)
     write_config({"upstream_synced": theirs_sha, "workflow_version": version})
-    git("add", "--", CONFIG)
-    print(f"\n已同步并更新 {CONFIG}。请运行 python3 scripts/check.py 后提交。")
+    git("add", "--", config_path())
+    print(f"\n已同步并更新 {config_path()}。请运行 python3 .bragbook/scripts/check.py 后提交。")
 
 
 def cmd_apply_to(args):
@@ -468,9 +486,10 @@ def cmd_apply_to(args):
     print(f"\n已应用并暂存到 {dest}。请在该目录运行检查，再用 git diff --cached 做隐私扫描。")
 
 
-README_BEGIN = "<!-- bragbook:begin 以下内容由 python3 scripts/bragbook.py readme 自动生成，请勿手动修改 -->"
+README_BEGIN = "<!-- bragbook:begin 以下内容由 python3 .bragbook/scripts/bragbook.py readme 自动生成，请勿手动修改 -->"
 README_END = "<!-- bragbook:end -->"
-README_TEMPLATE = "templates/readme/managed.md"
+README_TEMPLATE = ".bragbook/templates/readme/managed.md"
+README_BEGIN_RE = re.compile(r"<!-- bragbook:begin[^>]*-->")
 
 
 def render_readme(root=ROOT):
@@ -479,12 +498,13 @@ def render_readme(root=ROOT):
     if not (os.path.exists(readme) and os.path.exists(tpl)):
         return None
     text = open(readme, encoding="utf-8").read()
-    if README_BEGIN not in text or README_END not in text:
+    m = README_BEGIN_RE.search(text)  # 按前缀识别，兼容旧版标记文字
+    if not m or README_END not in text[m.end():]:
         return None
     cfg = read_config(root)
-    version_file = os.path.join(root, "VERSION")
+    version_files = [os.path.join(root, p) for p in VERSION_PATHS if os.path.exists(os.path.join(root, p))]
     values = {
-        "version": open(version_file, encoding="utf-8").read().strip() if os.path.exists(version_file) else "",
+        "version": open(version_files[0], encoding="utf-8").read().strip() if version_files else "",
         "upstream": cfg.get("upstream") or "oluul/bragbook",
         "owner_name": cfg.get("owner_name") or "",
         "synced": cfg.get("upstream_synced") or "main",
@@ -492,7 +512,7 @@ def render_readme(root=ROOT):
     body = open(tpl, encoding="utf-8").read().strip()
     for k, v in values.items():
         body = body.replace("{{" + k + "}}", v)
-    head, rest = text.split(README_BEGIN, 1)
+    head, rest = text[:m.start()], text[m.end():]
     _, tail = rest.split(README_END, 1)
     return text, head + README_BEGIN + "\n\n" + body + "\n\n" + README_END + tail
 
@@ -503,7 +523,7 @@ def cmd_readme(args):
         sys.exit(f"README.md 中没有找到自动维护区的标记（{README_BEGIN} … {README_END}），或缺少 {README_TEMPLATE}。")
     current, expected = r
     if "--check" in args:
-        print("README 已是最新 ✅" if current == expected else "README 需要刷新：运行 python3 scripts/bragbook.py readme")
+        print("README 已是最新 ✅" if current == expected else "README 需要刷新：运行 python3 .bragbook/scripts/bragbook.py readme")
         sys.exit(0 if current == expected else 1)
     if current == expected:
         print("README 已是最新 ✅")

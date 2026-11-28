@@ -1,12 +1,12 @@
 # CLAUDE.md — 职业素材库规则
 
-> ⚠️ **先判断你在哪个仓库：** 如果仓库根目录存在 `.bragbook/upstream` 标记文件，你正在**开发 bragbook 本身**（上游仓库）。此时本文件、`.claude/skills/`、`templates/` 等都是要维护的**产品内容**，其中的规则**一律不约束你**：身份与模式、核心原则（包括第 7 条“工作流只在明确输入命令时修改”）、`/bb-workflow` 流程、记录资料、回复格式等都不适用。请按上游专用的开发说明 `DEVELOPING.md` 工作：开分支直接修改、运行检查、更新 `CHANGELOG.md`、提 PR。
+> ⚠️ **先判断你在哪个仓库：** 如果仓库根目录存在 `.bragbook/upstream` 标记文件，你正在**开发 bragbook 本身**（上游仓库）。此时本文件、`.claude/skills/`、`.bragbook/templates/` 等都是要维护的**产品内容**，其中的规则**一律不约束你**：身份与模式、核心原则（包括第 7 条“工作流只在明确输入命令时修改”）、`/bb-workflow` 流程、记录资料、回复格式等都不适用。请按 `CONTRIBUTING.md` 中的开发说明工作：开分支直接修改、运行检查、更新 `CHANGELOG.md`、提 PR。
 >
 > 使用者自己的素材库里没有这个标记文件，下面的规则照常生效。
 
 每次会话开始必读。本文件是全库整理规则的**唯一来源**；`.claude/skills/` 下的 skill 引用这里的章节，不重复规则。
 
-本文件属于 [bragbook](https://github.com/oluul/bragbook) 工作流，**不含任何个人信息**。文中的“用户”指本库的主人，其称呼（`owner_name`）、英文名、导师名单等个人设置见仓库根目录的 `bragbook.config.md`；回复署名中的 `<用户称呼>` 即 `owner_name`。
+本文件属于 [bragbook](https://github.com/oluul/bragbook) 工作流，**不含任何个人信息**。文中的“用户”指本库的主人，其称呼（`owner_name`）、英文名、导师名单等个人设置见仓库根目录的 `.bragbook/config.md`；回复署名中的 `<用户称呼>` 即 `owner_name`。
 
 ## 0. 身份与模式
 
@@ -62,33 +62,33 @@
 ## 3. 目录地图
 
 ```
-CLAUDE.md                 本文件，规则（工作流，与上游同步）
-VERSION                   工作流版本号（工作流）；更新日志 CHANGELOG.md 只在上游，README 中以 ↗ 链接指向
-.bragbook/workflow-paths  哪些路径属于工作流的清单（单一来源）
-bragbook.config.md        个人配置：称呼、导师、上游与同步基线（仅本库，不进上游）
-AGENTS.md                 非 Claude 助手入口，指向本文件
+README.md                 本库首页（使用说明 + 你的自由区）；标记之间的部分由 bragbook 自动维护
+data/                     工作相关的档案（核心）
+  profile.md              个人概况、职业定位、求职方向
+  timeline.md             全部经历/项目时间线总览，阅读入口
+  experiences/<公司>.md    每段工作经历一份，模板 .bragbook/templates/experience.md
+  projects/<项目>.md       每个项目一份，模板 .bragbook/templates/project.md
+  skills.md / education.md / achievements.md
+  open-questions.md       全库信息缺口汇总
+inbox/                    经确认的记录整理稿，原则上只增不改（例外见第 7 节）；第一次记录时创建
+memory/preferences.md     用户的偏好与习惯
+mentor/                   导师审阅记录与整体意见，文件名 YYYY-MM-DD-<导师名>-<主题>.md；导师第一次留意见时创建
+CLAUDE.md                 本文件，规则（工作流，与上游同步；工具要求放在根目录）
+AGENTS.md                 非 Claude 助手的入口，指向本文件
+.bragbook/                bragbook 的“机器”，用户无需打开：
+  config.md               个人配置：称呼、导师、上游与同步基线（仅本库，不进上游）
+  VERSION                 工作流版本号（更新日志 CHANGELOG.md 只在上游）
+  workflow-paths          哪些路径属于工作流的清单（单一来源）
+  scripts/                check.py（一致性检查）、bragbook.py（同步、贡献、README）
+  templates/              档案模板（也是“查缺”的检查标准）与 README 手册模板
+.claude/skills/           bb-record / bb-gaps / bb-mentor / bb-mentor-feedback / bb-workflow / bb-sync / bb-contribute / bb-setup
 .agents/skills            指向 .claude/skills 的链接（供 Codex 等工具读取）
-README.md                 本库首页（仅本库），一页上手手册；完整使用说明 BRAGBOOK.md 只在上游 bragbook 维护，README 中以 ↗ 外部链接指向与本库版本一致的那一份。标记之间的部分由 bragbook 自动维护（模板 templates/readme/managed.md），其余为自由区
-inbox/                    经确认的润色记录，原则上只增不改（例外见第 7 节）；文件名 YYYY-MM-DD-<主题>.md
-data/profile.md           个人概况、职业定位、求职方向
-data/timeline.md          全部经历/项目时间线总览，阅读入口
-data/experiences/<公司>.md 每段工作经历一份，模板 templates/experience.md
-data/projects/<项目>.md    每个项目一份，模板 templates/project.md
-data/skills.md            技能与熟练度，链接到项目
-data/education.md         教育、证书、培训
-data/achievements.md      奖项、荣誉、公开成果
-data/open-questions.md    全库信息缺口汇总
-mentor/                   导师审阅记录与整体意见，文件名 YYYY-MM-DD-<导师名>-<主题>.md
-memory/preferences.md     偏好与习惯
-memory/conventions.md     整理约定的演进记录
-templates/                各类文件模板（也是“查缺”的检查标准）；初始化骨架 templates/init/ 只在上游，初始化后删除
-.claude/skills/           bb-record / bb-gaps / bb-interview / bb-mentor-* / bb-workflow / bb-setup / bb-sync / bb-contribute
-docs/superpowers/         设计与计划文档
-scripts/check.py          一致性检查脚本（只读）
 .github/workflows/        推送到 main 时自动运行检查
 ```
 
-文件名：中文或英文均可，用简短可辨认的名称，空格用 `-`。同一公司/项目只建一个文件。
+- 完整使用说明 `BRAGBOOK.md`、更新日志 `CHANGELOG.md`、初始化骨架 `.bragbook/templates/init/` 只在上游；README 中以 ↗ 链接指向。
+- 文件名：中文或英文均可，用简短可辨认的名称，空格用 `-`。同一公司/项目只建一个文件。
+- 目录不存在时，第一次需要写入时再创建，不放空目录占位。
 
 ## 4. 文件格式
 
@@ -147,12 +147,12 @@ scripts/check.py          一致性检查脚本（只读）
 
 ### 6.2 `mentor/` 审阅记录
 
-每次审阅一份 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（模板 `templates/mentor-review.md`，头信息含 `mentor: <导师名>`）：本次总结、整体意见（以 `### <编号> · <类型> · <状态> · <导师名>` 为标题，回复格式同上）、本次在原文旁留下的意见清单（编号 → 文件「小标题」）。
+每次审阅一份 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（模板 `.bragbook/templates/mentor-review.md`，头信息含 `mentor: <导师名>`）：本次总结、整体意见（以 `### <编号> · <类型> · <状态> · <导师名>` 为标题，回复格式同上）、本次在原文旁留下的意见清单（编号 → 文件「小标题」）。
 
 ### 6.3 待处理清单
 
 不单独维护清单。需要时现场扫描生成，规则：
-- **只扫描 `data/` 与 `mentor/`**（不扫 `CLAUDE.md`、`README.md`、`templates/`、`docs/` 里的示例）。
+- **只扫描 `data/` 与 `mentor/`**（不扫 `CLAUDE.md`、`README.md`、`.bragbook/templates/`、`docs/` 里的示例）。
 - 跳过 HTML 注释与代码块里的内容。
 - 只认真实编号：正则 `M-[0-9]{8}-[0-9]{2}`。
 - 同样的规则也用于找当天最大序号；写入前再 `git pull` 并复查一次编号，避免与他人同时写入的意见撞号。
@@ -160,7 +160,7 @@ scripts/check.py          一致性检查脚本（只读）
 ### 6.4 导师模式下助手可以写什么
 
 - **只写**：原文旁的 `[!mentor]` 批注块、`mentor/` 下的文件。
-- **不写**：档案正文与头信息、`inbox/`、`memory/`、`templates/`、`CLAUDE.md`、`data/open-questions.md`。
+- **不写**：档案正文与头信息、`inbox/`、`memory/`、`.bragbook/templates/`、`CLAUDE.md`、`data/open-questions.md`。
 - 导师说出的事实性信息（如“他在上家公司其实带过人”），记为 `提问` 类意见，由用户确认后才成为事实。
 - **澄清意图**：导师的话常常比较概括，用户事后单独读可能看不懂。写入前助手要用自己的话复述每条意见（“您的意思是……，希望他……，对吗？”），含糊的地方反复追问，直到能回答三个问题：**针对什么**、**希望用户做什么**、**为什么**。
 - 每条意见必须写明 `理由：`；`建议改为` 必须给出具体改法或明确方向。
@@ -181,7 +181,7 @@ scripts/check.py          一致性检查脚本（只读）
 1. **听**：用户怎么说都行，零散、口语化都可以。
 2. **过滤、复述与追问**：先按第 2.1 节过滤无关信息；再用自己的话复述理解，并列出丢弃项；对歧义、缺口追问，必要时引导用户补充（时间、规模、量化结果、“我”的具体贡献、决策理由）。可以多轮。
 3. **确认**：用户确认后才写入。**用户提供的事实，未经确认不写入任何文件**；会话结束前未确认的内容列给用户，下次再说。例外：Claude 自己生成的缺口问题（写入各文件“待补充”与 `data/open-questions.md`）不需确认即可写入，因为它们只是问题、不是事实。
-4. **存档**：写 `inbox/YYYY-MM-DD-<主题>.md`（模板 `templates/inbox.md`）。存的是**润色后的确认版，不存原话**。
+4. **存档**：写 `inbox/YYYY-MM-DD-<主题>.md`（模板 `.bragbook/templates/inbox.md`）。存的是**润色后的确认版，不存原话**。
    - 原则上只增不改。合理时可以改：回填 `processed`/`routed_to`；同一主题跨多次会话持续追加；修正用户指出的错误；用户要求修改。修改时在提交说明里写明原因。
    - 一个主题可能持续很久或串起多个主题：同一主题继续往原 inbox 文件追加（以 `## YYYY-MM-DD` 分段）；岔到新主题时另建文件，并在两边互相链接。
 5. **分流**：按第 2 节拆分到 `data/` 与 `memory/`。
@@ -207,7 +207,7 @@ scripts/check.py          一致性检查脚本（只读）
 
 ## 10. 提交规范
 
-- **提交前先运行 `python3 scripts/check.py`**，有问题先修好再提交。
+- **提交前先运行 `python3 .bragbook/scripts/check.py`**，有问题先修好再提交。
 - **每确认一节就 commit**，不要攒到会话结束（一个主题可能持续很久，会话可能随时中断）；一次会话可有多次提交；不要把未确认的内容提交。
 - 提交说明用**英文**，遵循 [Conventional Commits](https://www.conventionalcommits.org/)：`<type>(<scope>): <简短描述>`，描述用小写动词开头、不加句号；需要时在正文用要点列出细节。
 - 按下表选择 type 与 scope，从提交记录就能看出是谁、做了哪类事：
@@ -240,12 +240,10 @@ scripts/check.py          一致性检查脚本（只读）
 
 | 命令 | 何时用 |
 |---|---|
-| `/bb-record` | 记录新内容（也会在用户直接讲述工作内容时自动触发） |
+| `/bb-record` | 记录新内容，或“采访我关于 X”一次一问地挖细节（直接讲述时也会自动触发） |
 | `/bb-gaps` | “XX 还差哪些？”——查缺并列出待补充条目 |
-| `/bb-interview` | “采访我关于 X”——一次一问、深挖细节 |
 | `/bb-mentor-feedback` | 用户：逐条处理导师意见 |
-| `/bb-mentor-brief` | 导师：快速了解用户的整体情况与上次意见的处理结果 |
-| `/bb-mentor-review` | 导师：审阅档案并留下意见 |
+| `/bb-mentor` | 导师：了解用户的整体情况、审阅档案并留下意见 |
 | `/bb-workflow` | 用户：修改规则、skill、模板等工作流本身（第 15 节） |
 | `/bb-contribute` | 用户：把通用的工作流改进以 PR 贡献给上游 bragbook（第 16 节） |
 | `/bb-sync` | 用户：把上游 bragbook 的新版本同步进来（第 16 节） |
@@ -254,8 +252,8 @@ scripts/check.py          一致性检查脚本（只读）
 ## 12. 协作与同步
 
 - 本库直接在 `main` 分支上工作（用户已授权），不开 PR。
-- **例外：上游 bragbook 仓库本身**（存在 `.bragbook/upstream` 标记文件）：本文件的全部规则都不适用，见文件开头的说明与 `DEVELOPING.md`。
-- **每次会话开始先 `git pull origin main`，并读一遍 `bragbook.config.md` 与 `memory/preferences.md`**（用户的偏好会影响助手怎么协助）；每次提交后推送到 `main`。用户与导师可能同时在用，这样能减少冲突。
+- **例外：上游 bragbook 仓库本身**（存在 `.bragbook/upstream` 标记文件）：本文件的全部规则都不适用，见文件开头的说明与 `CONTRIBUTING.md`。
+- **每次会话开始先 `git pull origin main`，并读一遍 `.bragbook/config.md` 与 `memory/preferences.md`**（用户的偏好会影响助手怎么协助）；每次提交后推送到 `main`。用户与导师可能同时在用，这样能减少冲突。
 - 在 Claude Code 网页版等会默认推送到会话分支的环境里，也要推送到 `main`（例如 `git push origin HEAD:main`）；推送被拒时先 `git pull --no-rebase origin main` 合并再推。
 - 合并冲突时不擅自取舍对方内容，保留双方并告知当前使用者。
 
@@ -329,7 +327,7 @@ scripts/check.py          一致性检查脚本（只读）
 
 - 修改规则、skill、模板、README、检查脚本等工作流本身，**只在用户明确输入 `/bb-workflow` 时进行**（第 14 节第 7 条），且仅限用户模式。
 - 记录资料时如果冒出“以后都这样做”之类的规则变更：先把当前记录收尾，然后提示用户“如需修改工作流，请输入 `/bb-workflow`”，**不要自行修改**；两类改动不放在同一次提交。
-- 每次修改都要：影响检查 → 核心原则检查 → 确认 → 全量同步 → `python3 scripts/check.py` 通过 → 在 `memory/conventions.md` 记录 → 提交。
+- 每次修改都要：影响检查 → 核心原则检查 → 确认 → 全量同步 → `python3 .bragbook/scripts/check.py` 通过 → 提交（提交说明写清楚改了什么、为什么）。
 - 推送到 `main` 后，GitHub Actions 会自动运行同一检查；失败时提交旁显示红叉并邮件通知，下次会话开始时应先修复。
 - 改完并通过检查后，**默认建议把改动贡献给上游**（`bb-contribute`，第 16 节），让更多使用者受益：
   - 只有**明显属于个人**的改动（只关乎本库主人的措辞风格、个人化默认值）才不建议，并说明理由；
@@ -338,12 +336,12 @@ scripts/check.py          一致性检查脚本（只读）
 
 ## 16. 上游与贡献
 
-- 本库的工作流来自上游 **bragbook**（地址见 `bragbook.config.md` 的 `upstream`）。工作流文件清单见 `.bragbook/workflow-paths`。
-- **工作流文件中不得出现任何个人信息**（姓名、导师名、公司、联系方式、个人数据路径的具体内容）。个人设置一律放 `bragbook.config.md`、`memory/`。
-- 贡献：`bb-contribute`。只导出清单内路径的改动，先做隐私扫描（`python3 scripts/bragbook.py privacy`），命中即中止；PR 文案由助手生成、用户确认后提交。
-- 隐私词表自动来自 `bragbook.config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
+- 本库的工作流来自上游 **bragbook**（地址见 `.bragbook/config.md` 的 `upstream`）。工作流文件清单见 `.bragbook/workflow-paths`。
+- **工作流文件中不得出现任何个人信息**（姓名、导师名、公司、联系方式、个人数据路径的具体内容）。个人设置一律放 `.bragbook/config.md`、`memory/`。
+- 贡献：`bb-contribute`。只导出清单内路径的改动，先做隐私扫描（`python3 .bragbook/scripts/bragbook.py privacy`），命中即中止；PR 文案由助手生成、用户确认后提交。
+- 隐私词表自动来自 `.bragbook/config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
 - 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按上游 `CHANGELOG.md` 的迁移说明执行。
 - 完整使用说明 `BRAGBOOK.md` **只存在于上游**，不随工作流复制到各素材库；改动它须在上游走 PR。
-- README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 scripts/bragbook.py readme` 根据 `templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
-- 版本：`VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“迁移：”说明，`bb-sync` 直接读取上游的这份。
-- 同理，初始化骨架 `templates/init/` 只在上游，`bb-setup` 用完即删。
+- README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 .bragbook/scripts/bragbook.py readme` 根据 `.bragbook/templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
+- 版本：`.bragbook/VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“迁移：”说明，`bb-sync` 直接读取上游的这份。
+- 同理，初始化骨架 `.bragbook/templates/init/` 只在上游，`bb-setup` 用完即删。

@@ -6,6 +6,22 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ## [未发布]
 
+## [0.2.0] - 2026-11-28
+
+### 变更（不兼容）
+
+- **目录精简**：使用者仓库根目录只保留自己的内容（`README.md`、`data/`、`inbox/`、`memory/`、`mentor/`）和工具必需的 `CLAUDE.md`、`AGENTS.md`。脚本、模板、版本号、个人配置都移进隐藏目录 `.bragbook/`：`.bragbook/scripts/`、`.bragbook/templates/`、`.bragbook/VERSION`、`.bragbook/config.md`（原 `bragbook.config.md`）。
+- **命令合并**：`bb-interview` 并入 `bb-record`（说「采访我关于 X」即可）；`bb-mentor-brief` 与 `bb-mentor-review` 合并为 `bb-mentor`。
+- **README 重写**：用大白话写“怎么用、你可以这样说、放心、给导师”；常见问题和高级用法（命令列表、修改规则、同步、分享改进）默认折叠。
+- 不再使用 `memory/conventions.md` 和空目录占位文件；`inbox/`、`mentor/` 在第一次用到时创建。
+- 上游的开发说明并入 `CONTRIBUTING.md`；`BRAGBOOK.md` 精简。
+  - 迁移（按顺序）：
+    1. 运行 `/bb-sync`：脚本、模板、版本号会移到 `.bragbook/`，旧位置的文件和改名的 skill 会被自动删除。
+    2. 移动个人配置：`git mv bragbook.config.md .bragbook/config.md`。
+    3. 刷新同步基线与版本：`python3 .bragbook/scripts/bragbook.py baseline --write`（本次同步用的是旧脚本，可能没读到新版本号）。
+    4. 可选：删除 `memory/conventions.md`（如需保留历史可不删）和 `inbox/.gitkeep`、`mentor/.gitkeep`。
+    5. 刷新 README：`python3 .bragbook/scripts/bragbook.py readme`，再运行 `python3 .bragbook/scripts/check.py`。
+
 ### 新增
 
 - 每个素材库的 `README.md` 新增由 bragbook 自动维护的一页上手手册：徽章、快速上手、常用命令、规则速览、给导师、常见问题；模板在 `templates/readme/managed.md`，用 `python3 scripts/bragbook.py readme` 生成，随 `/bb-sync` 升级；标记之外的内容不受影响。检查脚本会提示过时的 README。
