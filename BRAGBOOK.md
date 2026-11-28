@@ -12,11 +12,11 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用
 
 ### 整体架构
 
-<p align="center"><img src=".github/assets/how-it-works.png" alt="整体架构" width="900"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="整体架构" width="900"></picture></p>
 
 ### 一条信息的旅程
 
-<p align="center"><img src=".github/assets/journey.png" alt="一条信息的旅程：你来记录、导师提建议、你来决定" width="820"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/journey-dark.svg"><img src=".github/assets/journey.svg" alt="一条信息的旅程：你来记录、导师提建议、你来决定" width="820"></picture></p>
 
 ### 角色分工
 
@@ -96,7 +96,7 @@ CLAUDE.md      给 AI 助手的规则；AGENTS.md 给其他 AI 工具
 
 ## 六、升级与分享改进
 
-<p align="center"><img src=".github/assets/sync.png" alt="获取新版本与分享改进" width="720"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sync-dark.svg"><img src=".github/assets/sync.svg" alt="获取新版本与分享改进" width="720"></picture></p>
 
 - 只有 bragbook 自己的文件会被同步或分享（清单见 `.bragbook/workflow-paths`）；你的资料、偏好、导师意见永远留在你的私有仓库里。
 - 同步会保留你对规则的本地修改，有冲突会逐个问你。

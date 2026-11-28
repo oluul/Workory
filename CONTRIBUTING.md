@@ -20,7 +20,7 @@
 
 ### 工作原理
 
-<p align="center"><img src=".github/assets/files.png" alt="文件分三类：仅上游、工作流文件、仅使用者，以及 Use this template、/bb-sync、/bb-contribute 三条路径" width="760"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/files-dark.svg"><img src=".github/assets/files.svg" alt="文件分三类：仅上游、工作流文件、仅使用者，以及 Use this template、/bb-sync、/bb-contribute 三条路径" width="760"></picture></p>
 
 - 清单 `.bragbook/workflow-paths` 决定哪些文件属于“工作流”；同步和贡献都只处理清单里的文件。
 - `.bragbook/scripts/bragbook.py` 负责同步（以上次同步的上游提交为基线做三方合并）、贡献（只导出清单内改动并扫描隐私）和生成 README 中由 bragbook 维护的部分。

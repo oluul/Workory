@@ -1,13 +1,23 @@
 # 图示源文件
 
-`.github/assets/` 下的 PNG 由这里的 HTML 生成（GitHub 深色风格，Noto Sans SC + Inter 字体）。修改后重新生成：
+`.github/assets/` 下的 SVG 由 [`diagrams.py`](diagrams.py) 生成：GitHub Primer 配色，每张图有浅色、深色两个版本（`*-dark.svg`），文档中用 `<picture>` 按读者的 GitHub 主题自动切换。用到的字会被抽成子集内嵌进 SVG，在任何设备上显示一致。
+
+修改后重新生成：
 
 ```bash
-cd .github/assets && npm init -y && npm i @fontsource/noto-sans-sc@5 playwright pngquant-bin
+pip install fonttools brotli
 ```
 
 ```bash
-cd src && node render.js how-it-works journey sync files && for f in *.png; do ../node_modules/pngquant-bin/vendor/pngquant --quality=85-98 --speed 1 --force --output ../$f $f && rm $f; done
+npm i @fontsource/noto-sans-sc@5 @fontsource/jetbrains-mono@5
+```
+
+```bash
+mkdir -p fonts && cp node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-{400,700}-normal.woff2 node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2 fonts/
+```
+
+```bash
+python3 .github/assets/src/diagrams.py fonts .github/assets
 ```
 
 这些文件只在上游，`bb-setup` 初始化时会删除整个 `.github/assets/`。
