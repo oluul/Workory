@@ -1,8 +1,8 @@
 # bragbook
 
-> **English:** bragbook is a workflow for keeping a private, AI-maintained career record ("brag document"). You talk; an AI assistant (Claude Code, Codex, …) turns it into structured Markdown, asks follow-up questions, and keeps facts, preferences and mentor feedback apart — raw material for résumés, personal websites and interview prep. Docs are in Chinese for now.
+> **English:** bragbook is a workflow for keeping a private, AI-maintained career library (your "brag document"). You talk; an AI assistant (Claude Code, Codex, …) turns it into structured Markdown, asks follow-up questions, and keeps facts, preferences and mentor feedback apart — raw material for résumés, personal websites and interview prep. Docs are in Chinese for now.
 
-bragbook 帮你用 AI 助手维护一个**私有的职业素材库**。名字来自职场里的 “brag document”：平时随手记下自己做成的事，写简历、做绩效、准备面试时直接拿来用。
+bragbook 帮你用 AI 助手维护一个**私有的职业素材库**（career library）。名字来自职场里的 “brag document”：平时随手记下自己做成的事，写简历、做绩效、准备面试时直接拿来用。
 
 - 🗣️ **随口讲就行**：零散、口语化地讲经历，AI 助手帮你整理成清楚的档案，有不清楚的会问你。
 - ✍️ **你确认了才保存**：助手不会编造，也不会记录和简历无关的内容。

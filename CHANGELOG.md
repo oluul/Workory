@@ -9,7 +9,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 ### 新增
 
 - 配套的只读 MCP 服务 [bragbook-mcp](https://github.com/oluul/bragbook-mcp)：运行 `npx bragbook-mcp setup` 后，Claude Desktop、Cursor 等工具可以直接查询档案。README、`BRAGBOOK.md` 与使用者 README 中加入了说明；`AGENTS.md` 新增一条：只想读取资料的助手优先使用 bragbook-mcp，否则只读 `data/` 并遵守公开性标记。
-- README 新增“为什么要用它”：对比简历与 brag document，说明为特定岗位、晋升答辩、面试改简历时为什么容易丢细节；“适合谁”相应精简，避免重复。
+- README 新增“为什么要用它”：对比简历与 brag document，说明为特定岗位、晋升答辩、面试改简历时为什么容易丢细节；“适合谁”相应精简，避免重复；开头注明职业素材库的英文 career library。
 
 ### 变更
 
