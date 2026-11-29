@@ -21,7 +21,7 @@ bragbook 帮你用 AI 助手维护一个**私有的职业素材库**。名字来
 
 **不太适合**：
 
-- 只想马上得到一份排好版的简历：bragbook 目前只负责积累和整理素材，“按岗位描述生成简历”还在计划中（见下方“后续计划”）。
+- 只想马上得到一份排好版的简历：bragbook 目前只负责积累和整理素材，“按岗位描述生成简历”还在计划中（见 [`TODOs.md`](TODOs.md)）。
 - 不想使用 GitHub，或身边没有可用的 AI 编程助手。
 - 需要多人同时编辑同一份资料的团队场景。
 - 以英文为主：目前规则和文档都是中文。
@@ -72,7 +72,7 @@ bragbook 不替代下面这些工具，它更像是它们的“素材底稿”�
 
 ## 让其他 AI 读取你的资料
 
-[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) 是配套的只读 [MCP](https://modelcontextprotocol.io) 服务。它可以让 Claude Desktop、Cursor 等工具直接查询你的档案，比如时间线、项目和全文搜索，不用再把文件复制进对话。它只读、不写，也不会改动你的仓库。
+[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) 是配套的只读 MCP[^mcp] 服务。它可以让 Claude Desktop、Cursor 等工具直接查询你的档案，比如时间线、项目和全文搜索，不用再把文件复制进对话。它只读、不写，也不会改动你的仓库。
 
 在电脑终端运行一次：
 
@@ -88,36 +88,11 @@ npx bragbook-mcp setup
 
 它直接从 GitHub 读取，所以不需要把素材库克隆到本地，读到的总是最新内容。网页版 claude.ai、ChatGPT 等远程使用的方式还在计划中。
 
-## 后续计划
-
-### 1. 按 JD 生成简历
-
-- 输入一份 JD（岗位描述），助手从素材库中挑选最匹配的经历、项目与成果，调整侧重点与措辞，生成针对该岗位的简历内容。
-- 使用 [Typst](https://typst.app/) 排版，提供几套可选模板，输出 PDF。
-- 每份生成的简历记录下来：对应哪个 JD、用了哪些素材、生成日期，便于复盘。只用 `public-ok` 的内容，`ask` 的内容生成前逐条确认。
-
-### 2. 简历打开情况追踪
-
-- **指向个人网站的链接**：为每份简历附带唯一参数（如 `?ref=<JD 编号>`），个人网站可以统计每份简历带来的访问。
-- **其他链接**（GitHub、作品等）：使用带统计功能的短链接服务，为每份简历生成独立短链。
-- 注意：PDF 本身被打开的次数无法直接统计，只能统计链接被点击。
-
-### 3. 个人网站
-
-- 从素材库生成个人网站内容（经历时间线、项目详情、技术决策文章），与简历共用同一份素材。
-
-### 4. 面试准备
-
-- 从各项目的“关键决策”“难点与解决”整理出 STAR 格式的面试故事，对应常见的行为面试问题。
-
-### 5. Claude Code 插件
-
-- 把 skill 打包成 Claude Code 插件，命令可以写成 `/bragbook:record` 这样的形式，安装与升级更方便。
-- 插件只对 Claude Code 生效，其他 AI 工具用不了，因此模板仓库仍是主线，插件作为可选方式。
+[^mcp]: Model Context Protocol：<https://modelcontextprotocol.io>
 
 ## 参与贡献
 
-见 [`CONTRIBUTING.md`](CONTRIBUTING.md)（包括维护者与 AI 助手在本仓库中的开发方式）。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
+见 [`CONTRIBUTING.md`](CONTRIBUTING.md)（包括维护者与 AI 助手在本仓库中的开发方式）。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)，后续计划见 [`TODOs.md`](TODOs.md)。
 
 ## 许可证
 

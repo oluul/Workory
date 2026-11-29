@@ -13,6 +13,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 ### 变更
 
 - 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
+- README 中的“后续计划”移到新文件 `TODOs.md`（仅上游，`bb-setup` 初始化时删除）；bragbook-mcp 一节里指向 MCP 协议官网的行内链接改为脚注，读 README 时不用跳出 GitHub。
 
 ## [0.2.0] - 2026-11-28
 
