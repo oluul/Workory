@@ -9,10 +9,12 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 ### 新增
 
 - 配套的只读 MCP 服务 [bragbook-mcp](https://github.com/oluul/bragbook-mcp)：运行 `npx bragbook-mcp setup` 后，Claude Desktop、Cursor 等工具可以直接查询档案。README、`BRAGBOOK.md` 与使用者 README 中加入了说明；`AGENTS.md` 新增一条：只想读取资料的助手优先使用 bragbook-mcp，否则只读 `data/` 并遵守公开性标记。
+- README 新增“为什么要用它”：对比简历与 brag document，说明为特定岗位、晋升答辩、面试改简历时为什么容易丢细节；“适合谁”相应精简，避免重复。
 
 ### 变更
 
 - 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
+- README 中的“后续计划”移到新文件 `TODOs.md`（仅上游，`bb-setup` 初始化时删除）；bragbook-mcp 一节里指向 MCP 协议官网的行内链接改为脚注，读 README 时不用跳出 GitHub。
 
 ## [0.2.0] - 2026-11-28
 
