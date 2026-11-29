@@ -33,7 +33,7 @@
 | 类别 | 包含 | 说明 |
 |---|---|---|
 | 工作流 | 清单所列：`CLAUDE.md`、`AGENTS.md`、`.bragbook/` 下的版本号、脚本与模板、`.claude/skills/`、`.agents/skills`、`.github/workflows/check.yml`、`.gitignore` | 通过 `/bb-sync` 同步到每个素材库；**不得包含任何个人信息** |
-| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`TODOs.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
+| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
 | 仅使用者 | `.bragbook/config.md`、`data/`、`inbox/`、`memory/`、`mentor/`、使用者自己的 `README.md` | **本仓库中不得出现**，检查脚本会报错 |
 
 **保持简单**：使用者的仓库根目录只放他自己的内容和工具必需的 `CLAUDE.md`、`AGENTS.md`；其他东西一律放进 `.bragbook/`，或者只留在上游。新增文件前先想想：使用者真的需要它在自己的仓库里吗？
