@@ -2,9 +2,9 @@
 
 The user sent you this sentence:
 
-> 请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好 bragbook 职业素材库。
+> BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。
 
-(“Please follow the instructions in INSTALL.md to set up my bragbook career library.”)
+(“BragBook: please follow the instructions in INSTALL.md to set up my career data source.”)
 
 Your job: create a **private** repository under the user's own GitHub account to serve as their career library, and initialize it. **Do everything you can yourself.** Ask the user to act only for these three things: logging in to GitHub, answering setup questions (such as what to call them), and confirming the account and repository name.
 
@@ -70,7 +70,7 @@ You may run the install command for the user once they agree. If it needs an adm
 ## Step 4: initialize
 
 1. Read the new repository's `CLAUDE.md` in full: once initialized, it is the rulebook for this repository.
-2. Follow the steps in `.claude/skills/bb-setup/SKILL.md` (its privacy check is already done above). Ask about the name, mentors and other settings one question at a time.
+2. Follow the steps in `.claude/skills/bb-setup/SKILL.md` (its privacy check is already done above). Ask about the name, mentors and other settings one question at a time. This includes naming the session `BragBook · <owner_name>的职业数据源` if your tool lets you (see `CLAUDE.md` section 12).
 3. Push: `git push origin main`.
 
 ## Step 5: wrap up

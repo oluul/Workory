@@ -46,7 +46,7 @@ CLAUDE.md      给 AI 助手的规则；AGENTS.md 给其他 AI 工具
 
 ## 二、开始使用
 
-**一句话安装**：在电脑上的 AI 编程助手（Claude Code、Codex 等）里发送「请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好 bragbook 职业素材库。」助手会按 [`INSTALL.md`](INSTALL.md) 建好私有仓库并完成初始化，你只需要登录 GitHub、确认和回答几个问题。
+**一句话安装**：在电脑上的 AI 编程助手（Claude Code、Codex 等）里发送「BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。」助手会按 [`INSTALL.md`](INSTALL.md) 建好私有仓库并完成初始化，你只需要登录 GitHub、确认和回答几个问题。
 
 **手动安装**（例如只用网页版）：
 

@@ -84,7 +84,7 @@ bragbook 不替代下面这些工具，它更像是它们的“素材底稿”�
 在电脑上打开 AI 编程助手（Claude Code、Codex 等），把这句话发给它：
 
 ```text
-请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好 bragbook 职业素材库。
+BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。
 ```
 
 剩下的它来办：检查环境、在你的 GitHub 账号下建一个**私有**仓库、完成初始化。你只需要做三件事：还没登录 GitHub 的话，按提示在浏览器里点一下授权；确认账号和仓库名；回答几个问题（比如怎么称呼你）。

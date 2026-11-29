@@ -256,6 +256,7 @@ AGENTS.md                 非 Claude 助手的入口，指向本文件
 - **每次会话开始先 `git pull origin main`，并读一遍 `.bragbook/config.md` 与 `memory/preferences.md`**（用户的偏好会影响助手怎么协助）；每次提交后推送到 `main`。用户与导师可能同时在用，这样能减少冲突。
 - 在 Claude Code 网页版等会默认推送到会话分支的环境里，也要推送到 `main`（例如 `git push origin HEAD:main`）；推送被拒时先 `git pull --no-rebase origin main` 合并再推。
 - 合并冲突时不擅自取舍对方内容，保留双方并告知当前使用者。
+- **会话标题**：如果所用工具允许助手设置会话标题，会话开始时设为 `BragBook · <用户称呼>的职业数据源`；主题明确后可在末尾加 ` · <主题>`，如 `BragBook · 林舟的职业数据源 · 支付对账项目`。导师模式在末尾加 ` · 导师<导师名>`。工具不支持时就算了，不要请对方手动改名。
 
 ## 13. 回复中的状态标识
 
