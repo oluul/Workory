@@ -70,6 +70,24 @@ bragbook 不替代下面这些工具，它更像是它们的“素材底稿”�
 
 </details>
 
+## 让其他 AI 读取你的资料
+
+[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) 是配套的只读 [MCP](https://modelcontextprotocol.io) 服务。它可以让 Claude Desktop、Cursor 等工具直接查询你的档案，比如时间线、项目和全文搜索，不用再把文件复制进对话。它只读、不写，也不会改动你的仓库。
+
+在电脑终端运行一次：
+
+```bash
+npx bragbook-mcp setup
+```
+
+按提示用 GitHub 登录，选择你的素材库，再选访问级别：
+- `full`：全部内容，给你自己的助手用。
+- `public`：只含标为 `public-ok` 的内容，私密段落会被去掉。
+
+最后把它给出的配置粘贴到 AI 工具里，例如 Claude Code：`claude mcp add bragbook -- npx -y bragbook-mcp`。
+
+它直接从 GitHub 读取，所以不需要把素材库克隆到本地，读到的总是最新内容。网页版 claude.ai、ChatGPT 等远程使用的方式还在计划中。
+
 ## 后续计划
 
 ### 1. 按 JD 生成简历

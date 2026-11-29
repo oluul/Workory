@@ -6,6 +6,10 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ## [未发布]
 
+### 新增
+
+- 配套的只读 MCP 服务 [bragbook-mcp](https://github.com/oluul/bragbook-mcp)：运行 `npx bragbook-mcp setup` 后，Claude Desktop、Cursor 等工具可以直接查询档案。README、`BRAGBOOK.md` 与使用者 README 中加入了说明；`AGENTS.md` 新增一条：只想读取资料的助手优先使用 bragbook-mcp，否则只读 `data/` 并遵守公开性标记。
+
 ### 变更
 
 - 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
