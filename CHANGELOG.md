@@ -15,6 +15,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 - 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
 - 图示中的文字改为英文，并去掉图内标题（标题已写在文档里）；图中的私有仓库改称 career library。
+- README“开始使用”新增“选哪个 AI 助手？”：任何能读写 GitHub 仓库的 AI 编程助手都可以，建议用较强的模型（目前推荐 Claude Opus 5.5、effort medium，或 Codex 中同等水平的模型）。
 - README“它是怎么工作的”加入一个比方（AI 助手是助理，GitHub 私有仓库是数据库，bragbook 是工作手册），说明助手如何像职业顾问一样追问；新增“为什么这样设计”，说明选用 GitHub、现成的 AI 助手、Markdown、Python 标准库的理由，以及“小而精”的原则。原先“bragbook 本身不包含 AI”的说明并入其中。
 - README 中的“后续计划”移到新文件 `TODOs.md`（仅上游，`bb-setup` 初始化时删除）；bragbook-mcp 一节里指向 MCP 协议官网的行内链接改为脚注，读 README 时不用跳出 GitHub。
 
