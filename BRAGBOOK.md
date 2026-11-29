@@ -94,7 +94,16 @@ CLAUDE.md      给 AI 助手的规则；AGENTS.md 给其他 AI 工具
 
 类型有 提问 / 建议 / 建议改为 / 注意；状态有 待处理 / 已采纳 / 部分采纳 / 未采纳 / 已回复。用户处理后会在下面追加回复，意见本身不会被删除。您提到的事实性信息（如“他其实带过人”）会记成一条提问，由用户确认。
 
-## 六、升级与分享改进
+## 六、让其他 AI 读取（bragbook-mcp）
+
+想让 Claude Desktop、Cursor 或简历工具查询你的资料时，可以用配套的只读服务 [bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)：
+
+1. 在电脑终端运行 `npx bragbook-mcp setup`：用 GitHub 登录，选择你的素材库，选择访问级别（`full` 全部内容 / `public` 只含 `public-ok`）。
+2. 把它给出的配置粘贴到 AI 工具里。
+
+它只读 `data/` 下的档案；`inbox/`、`memory/`、`mentor/` 和导师批注永远不会被读到。`public` 级别下，私密段落和指向不公开档案的链接也会被去掉。给别人或第三方工具用时，只给 `public`，不要给仓库权限。
+
+## 七、升级与分享改进
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sync-dark.svg"><img src=".github/assets/sync.svg" alt="获取新版本与分享改进" width="860"></picture></p>
 

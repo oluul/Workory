@@ -11,4 +11,5 @@
    - 导师概览与审阅：`bb-mentor`
    - 维护工作流：`bb-workflow`；贡献给上游：`bb-contribute`；同步上游：`bb-sync`；新用户初始化：`bb-setup`
 4. 会话开始先 `git pull origin main`，提交前运行 `python3 .bragbook/scripts/check.py`，提交后推送到 `main`（`CLAUDE.md` 第 10、12 节）。
-5. **工作流只在用户明确输入命令时修改**（`CLAUDE.md` 第 14 节第 7 条）：改规则只在用户输入 `/bb-workflow`（Codex 中为 `$bb-workflow`）时，同步只在 `/bb-sync`，贡献只在 `/bb-contribute`。普通聊天中即使用户说“以后都这样做”，也不要修改，只提示输入对应命令。不支持 `disable-model-invocation` 的工具，必须自觉遵守这一条。
+5. **只想读取资料、不维护本库的助手**（例如帮用户写简历、回答关于用户经历的问题）：优先使用用户配置好的 bragbook-mcp 工具（`get_profile`、`get_timeline`、`list_projects`、`search`、`get_document`），它已按公开级别过滤。没有这些工具时，只读 `data/`，遵守 `visibility` 与 `<!-- private -->` 标记，不修改任何文件，也不走记录流程。
+6. **工作流只在用户明确输入命令时修改**（`CLAUDE.md` 第 14 节第 7 条）：改规则只在用户输入 `/bb-workflow`（Codex 中为 `$bb-workflow`）时，同步只在 `/bb-sync`，贡献只在 `/bb-contribute`。普通聊天中即使用户说“以后都这样做”，也不要修改，只提示输入对应命令。不支持 `disable-model-invocation` 的工具，必须自觉遵守这一条。

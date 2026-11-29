@@ -72,6 +72,8 @@ bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免
 
 **其他 AI 工具**：Codex 中把 `/` 换成 `$`；其他工具会读取 [`AGENTS.md`](AGENTS.md)。
 
+**让其他 AI 读取你的资料**：想让 Claude Desktop、Cursor 或简历工具只读地查询你的档案，在电脑终端运行 `npx bragbook-mcp setup`（[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)），按提示登录 GitHub、选择这个仓库即可，不需要把仓库克隆到本地。
+
 **目录**：你的内容在 `data/`（档案）、`inbox/`（每次记录的整理稿）、`memory/`（偏好）、`mentor/`（导师意见）。`.bragbook/` 是 bragbook 的脚本和模板，不用打开。
 
 **更多**：[完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md)（与你的版本一致；[最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)）· [全部规则](CLAUDE.md) · [更新日志 ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
