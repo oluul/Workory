@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""生成 bragbook 文档中的图示（SVG，GitHub 浅色 / 深色两套）。
+"""生成 bragbook 文档中的图示（SVG，GitHub 浅色 / 深色两套；图中文字为英文）。
 
 用法：python3 diagrams.py <字体目录> <输出目录>
 字体目录中需要：
-  noto-sans-sc-chinese-simplified-400-normal.woff2
-  noto-sans-sc-chinese-simplified-700-normal.woff2
+  noto-sans-latin-400-normal.woff2
+  noto-sans-latin-700-normal.woff2
   jetbrains-mono-latin-400-normal.woff2
-（来自 npm 包 @fontsource/noto-sans-sc 与 @fontsource/jetbrains-mono 的 files/ 目录）
+（来自 npm 包 @fontsource/noto-sans 与 @fontsource/jetbrains-mono 的 files/ 目录）
+图的标题写在文档的 Markdown 里，SVG 中不重复。
 用到的字会被抽取成子集并内嵌进 SVG，因此在任何设备上显示一致。
 """
 import base64, io, os, sys
@@ -15,8 +16,8 @@ from fontTools import subset
 
 FONT_DIR, OUT = sys.argv[1], sys.argv[2]
 FONTS = {
-    ("sans", 400): "noto-sans-sc-chinese-simplified-400-normal.woff2",
-    ("sans", 700): "noto-sans-sc-chinese-simplified-700-normal.woff2",
+    ("sans", 400): "noto-sans-latin-400-normal.woff2",
+    ("sans", 700): "noto-sans-latin-700-normal.woff2",
     ("mono", 400): "jetbrains-mono-latin-400-normal.woff2",
 }
 _tt = {k: TTFont(os.path.join(FONT_DIR, v)) for k, v in FONTS.items()}
@@ -37,8 +38,9 @@ THEMES = {
 
 
 class SVG:
-    def __init__(self, w, h, theme):
-        self.w, self.h, self.t, self.els = w, h, THEMES[theme], []
+    def __init__(self, w, h, theme, top=0):
+        """top：从这个 y 坐标开始输出，上方的空白被裁掉。"""
+        self.w, self.h, self.top, self.t, self.els = w, h, top, THEMES[theme], []
         self.used = {k: set() for k in FONTS}
 
     # ---------- 基础 ----------
@@ -50,7 +52,9 @@ class SVG:
             total += hmtx[g][0] if g else upm * 0.6
         return total * size / upm
 
-    def text(self, x, y, s, size=13, color=None, weight=400, mono=False, anchor="start", opacity=None):
+    def text(self, x, y, s, size=13, color=None, weight=400, mono=False, anchor="start", opacity=None, maxw=None):
+        if maxw:
+            self.fit(s, size, weight, maxw, mono)
         fam = "mono" if mono else "sans"
         self.used[(fam, 400 if mono else weight)].update(s)
         esc = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -147,10 +151,10 @@ class SVG:
     def lock(self, x, y, color):
         self.els.append(f'<g transform="translate({x},{y}) scale(0.95)"><path fill="{color}" d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2z"/></g>')
 
-    def title(self, x, y, s, sub=None):
-        self.text(x, y, s, 22, self.t["fg"], 700)
-        if sub:
-            self.text(x, y + 28, sub, 14, self.t["muted"])
+    def person(self, cx, cy, color):
+        """人像图标（头 + 肩），画在头像圆内。"""
+        self.els.append(f'<circle cx="{cx}" cy="{cy-4.5}" r="5" fill="{color}"/>'
+                        f'<path d="M{cx-9},{cy+11} a9,8.5 0 0 1 18,0 z" fill="{color}"/>')
 
     def note(self, x, y, s):
         self.els.append(f'<rect x="{x}" y="{y-13}" width="4" height="18" rx="2" fill="url(#key)"/>')
@@ -185,7 +189,8 @@ class SVG:
         for name in ("blue", "green", "purple"):
             defs += f'<filter id="glow-{name}" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="{t[name]}" flood-opacity="{t["glow"]}"/></filter>'
         defs += "</defs>"
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}">'
+        h = self.h - self.top
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{h}" viewBox="0 {self.top} {self.w} {h}">'
                f'<style>{self._font_css()}</style>{defs}' + "".join(self.els) + "</svg>")
         with open(path, "w", encoding="utf-8") as f:
             f.write(svg)
@@ -193,72 +198,72 @@ class SVG:
 
 # ======================================================================
 def how_it_works(theme):
-    s = SVG(860, 600, theme); t = s.t
-    s.title(24, 42, "bragbook 是怎么工作的", "你只管讲，AI 助手负责整理；你确认了才会保存。")
-    # 你 / 导师
-    for (y, label, sub, color, op, ch) in [(132, "你", "随口讲经历", t["blue"], 1, "你"), (214, "导师（可选）", "提问、提建议", t["orange"], 0.7, "导")]:
+    s = SVG(860, 600, theme, top=68); t = s.t
+    # You / mentor
+    for (y, label, sub, color, op) in [(132, "You", "Just talk", t["blue"], 1), (214, "Mentor", "Optional", t["orange"], 0.7)]:
         s.group(op)
         s.raw(f'<circle cx="46" cy="{y}" r="21" fill="{color}"/>')
-        s.text(46, y + 5.5, ch, 15, "#ffffff", 700, anchor="middle")
-        s.text(78, y - 3, label, 15, t["fg"], 700)
-        s.text(78, y + 17, sub, 12.5, t["muted"])
+        s.person(46, y, "#ffffff")
+        s.text(78, y - 3, label, 15, t["fg"], 700, maxw=114)
+        s.text(78, y + 17, sub, 12.5, t["muted"], maxw=114)
         s.end()
-    s.text(250, 120, "讲给助手听", 12, t["muted"], anchor="middle")
-    s.arrow(196, 132, 304, 132, t["blue"])
-    s.group(0.7); s.text(250, 202, "留下意见", 12, t["muted"], anchor="middle"); s.arrow(196, 214, 304, 214, t["orange"]); s.end()
-    # AI 助手
+    s.text(252, 120, "your story", 12, t["muted"], anchor="middle", maxw=96)
+    s.arrow(200, 132, 304, 132, t["blue"])
+    s.group(0.7); s.text(252, 202, "comments", 12, t["muted"], anchor="middle", maxw=96); s.arrow(200, 214, 304, 214, t["orange"]); s.end()
+    # AI assistant
     s.rect(306, 92, 250, 158)
     s.topbar(306, 92, 250, t["blue"])
-    s.text(326, 124, "AI 助手", 16, t["fg"], 700)
-    s.text(326, 146, "按 bragbook 的规则工作", 12.5, t["muted"])
-    for i, line in enumerate(["整理成清楚的档案", "追问缺的细节", "告诉你哪些没有记"]):
+    s.text(326, 124, "AI assistant", 16, t["fg"], 700)
+    s.text(326, 146, "Follows bragbook's rules", 12.5, t["muted"], maxw=216)
+    for i, line in enumerate(["Organizes it into records", "Asks about missing details", "Tells you what it skipped"]):
         s.dot(332, 178 + i * 26 - 4, t["blue"], 3.5)
-        s.text(344, 178 + i * 26, line, 13, t["fg"])
-    # 确认后保存（向下）
+        s.text(344, 178 + i * 26, line, 13, t["fg"], maxw=200)
+    # saved after you confirm (downward)
     s.arrow(431, 254, 431, 330, t["purple"], sw=2.5)
-    s.pill(540, 292, "你确认后才保存")
-    # 私有仓库
+    label = "Saved only after you confirm"
+    pw = s.width(label, 12.5, 700) + 42
+    s.pill(446 + pw / 2, 292, label)
+    # private repo
     s.rect(281, 334, 300, 236, glow="blue", stroke=t["blue"], sw=1.5)
     s.lock(301, 356, t["blue"])
-    s.text(325, 370, "你的私有仓库", 16, t["fg"], 700)
-    s.text(301, 394, "只有你和你邀请的人能看到", 12.5, t["muted"])
-    for i, (c, d) in enumerate([("data/", "经历、项目、时间线"), ("inbox/", "每次记录的整理稿"), ("memory/", "你的偏好"), ("mentor/", "导师的意见")]):
+    s.text(325, 370, "Your career library", 16, t["fg"], 700, maxw=242)
+    s.text(301, 394, "A private GitHub repo, invite-only", 12.5, t["muted"], maxw=264)
+    for i, (c, d) in enumerate([("data/", "Jobs, projects, timeline"), ("inbox/", "Notes from each session"), ("memory/", "Your preferences"), ("mentor/", "Mentor comments")]):
         y = 412 + i * 38
         s.rect(301, y, 78, 24, r=6, fill=t["subtle"], stroke=t["border"])
         s.text(340, y + 16.5, c, 12, t["fg"], mono=True, anchor="middle")
-        s.text(393, y + 16.5, d, 13, t["fg"])
-    # 将来
+        s.text(393, y + 16.5, d, 13, t["fg"], maxw=176)
+    # later
     s.group(0.75)
-    s.text(616, 392, "将来", 12, t["muted"], anchor="middle")
+    s.text(616, 392, "later", 12, t["muted"], anchor="middle")
     s.arrow(585, 404, 650, 404, t["arrow"], dash=True)
     s.rect(654, 348, 182, 112, fill=t["subtle"], stroke=t["border"], dash="5 4")
-    s.text(672, 380, "简历、个人网站", 14, t["fg"], 700)
-    s.text(672, 402, "面试准备", 14, t["fg"], 700)
-    s.tag(672, 418, "计划中")
+    s.text(672, 380, "Résumé, website", 14, t["fg"], 700, maxw=150)
+    s.text(672, 402, "Interview prep", 14, t["fg"], 700, maxw=150)
+    s.tag(672, 418, "Planned")
     s.end()
     # bragbook
     s.rect(654, 490, 182, 80)
     s.dot(676, 516, t["green"])
     s.text(690, 521, "bragbook", 15, t["fg"], 700)
-    s.text(672, 544, "规则、模板、脚本", 12, t["muted"])
-    s.text(672, 561, "不含任何个人数据", 12, t["muted"])
+    s.text(672, 544, "Rules, templates, scripts", 12, t["muted"], maxw=152)
+    s.text(672, 561, "No personal data", 12, t["muted"], maxw=152)
     s.arrow(650, 506, 585, 506, t["green"])
-    s.text(617, 498, "新版本", 11.5, t["green"], 700, anchor="middle")
+    s.text(617, 498, "updates", 11.5, t["green"], 700, anchor="middle", maxw=62)
     s.arrow(585, 552, 650, 552, t["purple"], dash=True)
-    s.text(617, 544, "分享改进", 11.5, t["purple"], 700, anchor="middle")
+    s.text(617, 544, "share", 11.5, t["purple"], 700, anchor="middle", maxw=62)
     return s
 
 
 def journey(theme):
-    s = SVG(860, 470, theme); t = s.t
-    s.title(24, 42, "一条信息的旅程", "从你讲出来，到导师提建议，每一步都由你确认。")
+    s = SVG(860, 470, theme, top=62); t = s.t
     cols = [
-        ("你来记录", "你、AI 助手", t["blue"], t["blue_bg"], 1, None,
-         ["你随口讲一段经历", "助手过滤、复述并追问", "你回复「确认」才保存", "写进档案，告诉你没记什么"], 2),
-        ("导师提建议", "导师、AI 助手（可选）", t["orange"], t["orange_bg"], 0.75, None,
-         ["导师说「我是导师 + 名字」", "助手介绍你的整体情况", "导师提意见，助手澄清意图", "导师确认后留下署名意见"], None),
-        ("你来决定", "你、AI 助手", t["green"], t["green_bg"], 1, "green",
-         ["下次打开时提醒你有新意见", "逐条：采纳 / 不采纳 / 回答", "采纳的内容更新进档案", "意见和回复都会保留"], 1),
+        ("You record", "You + AI assistant", t["blue"], t["blue_bg"], 1, None,
+         ["You talk about your work", "AI filters, recaps and asks", "Reply “confirm” to save", "Saved; skipped items listed"], 2),
+        ("Mentor reviews", "Mentor + AI assistant (optional)", t["orange"], t["orange_bg"], 0.75, None,
+         ["Mentor says who they are", "AI gives an overview of you", "Mentor comments, AI clarifies", "Signed comment, once agreed"], None),
+        ("You decide", "You + AI assistant", t["green"], t["green_bg"], 1, "green",
+         ["Reminded of new comments", "Accept, decline or answer", "Accepted edits go in", "Comments and replies are kept"], 1),
     ]
     W, G, X0, Y0, H = 256, 20, 24, 86, 316
     for i, (title, who, c, bg, op, glow, steps, hl) in enumerate(cols):
@@ -268,8 +273,8 @@ def journey(theme):
         s.topbar(x, Y0, W, c)
         s.raw(f'<circle cx="{x+30}" cy="{Y0+38}" r="14" fill="{c}"/>')
         s.text(x + 30, Y0 + 43, str(i + 1), 14, "#ffffff", 700, anchor="middle")
-        s.text(x + 54, Y0 + 44, title, 16, t["fg"], 700)
-        s.text(x + 54, Y0 + 66, who, 12, t["muted"])
+        s.text(x + 54, Y0 + 44, title, 16, t["fg"], 700, maxw=W - 66)
+        s.text(x + 54, Y0 + 66, who, 12, t["muted"], maxw=W - 66)
         for j, st in enumerate(steps):
             y = Y0 + 96 + j * 52
             if j == hl:
@@ -278,94 +283,93 @@ def journey(theme):
                 s.raw(f'<line x1="{x+18}" y1="{y-5}" x2="{x+W-18}" y2="{y-5}" stroke="{t["divider"]}"/>')
             s.raw(f'<circle cx="{x+30}" cy="{y+21}" r="10" fill="{bg}" stroke="{c}" stroke-width="1"/>')
             s.text(x + 30, y + 25.5, str(j + 1), 11, c, 700, anchor="middle")
-            s.fit(st, 13, 700 if j == hl else 400, W - 64)
-            s.text(x + 48, y + 26, st, 13, t["fg"], 700 if j == hl else 400)
+            s.text(x + 48, y + 26, st, 13, t["fg"], 700 if j == hl else 400, maxw=W - 64)
         s.end()
-    s.note(24, 446, "导师不会直接改你的档案：建议以意见的形式保留，由你决定是否采纳。")
+    s.note(24, 446, "Mentors never edit your records: their suggestions stay as comments until you accept them.")
     return s
 
 
 def sync(theme):
-    s = SVG(860, 464, theme); t = s.t
-    s.title(24, 42, "获取新版本，分享你的改进", "bragbook 只包含规则、模板和脚本，不含任何人的资料。")
+    s = SVG(860, 464, theme, top=68); t = s.t
     s.rect(24, 92, 812, 64, glow="green", stroke=t["green"], sw=1.5)
     s.dot(48, 118, t["green"])
     s.text(62, 123, "bragbook", 16, t["fg"], 700)
-    s.text(44, 144, "规则、模板、脚本，不含任何个人数据", 12.5, t["muted"])
-    repos = [(24, "你的私有素材库", "同步时保留你改过的规则，有冲突会逐个问你", 1, "blue"),
-             (442, "其他人的私有素材库", "每个人各自一份，互相看不到", 0.7, None)]
+    s.text(44, 144, "Rules, templates and scripts. No personal data.", 12.5, t["muted"], maxw=772)
+    repos = [(24, "Your career library", "Sync keeps your own rule edits and asks about each conflict", 1, "blue"),
+             (442, "Other people's career libraries", "One per person, and no one can see the others", 0.7, None)]
     for (x, name, sub, op, glow) in repos:
         s.group(op)
         a, b = x + 90, x + 250
         s.arrow(a, 160, a, 268, t["green"])
-        s.text(a + 12, 206, "获取新版本", 12.5, t["green"], 700)
+        s.text(a + 12, 206, "Get updates", 12.5, t["green"], 700, maxw=b - a - 20)
         s.text(a + 12, 226, "/bb-sync", 12, t["muted"], mono=True)
         s.arrow(b, 268, b, 160, t["purple"], dash=True)
-        s.text(b + 12, 206, "分享改进", 12.5, t["purple"], 700)
+        s.text(b + 12, 206, "Share back", 12.5, t["purple"], 700, maxw=x + 394 - b - 20)
         s.text(b + 12, 226, "/bb-contribute", 12, t["muted"], mono=True)
         s.rect(x, 272, 394, 72, glow=glow, stroke=t["blue"] if glow else None, sw=1.5 if glow else 1)
         s.lock(x + 20, 289, t["blue"])
-        s.text(x + 44, 303, name, 15, t["fg"], 700)
-        s.text(x + 20, 326, sub, 12.5, t["muted"])
+        s.text(x + 44, 303, name, 15, t["fg"], 700, maxw=334)
+        s.text(x + 20, 326, sub, 12.5, t["muted"], maxw=354)
         s.end()
     s.raw(f'<rect x="24" y="372" width="812" height="72" rx="12" fill="{t["purple_bg"]}" stroke="{t["purple"]}" stroke-width="1.2" filter="url(#glow-purple)"/>')
     s.raw(f'<g transform="translate(44,392)" fill="none" stroke="{t["purple"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2l12 4.5v9c0 6.7-5.1 12.4-12 13.5C9.1 27.9 4 22.2 4 15.5v-9L16 2z"/><path d="M10.5 15.5l4 4 7-7.5"/></g>')
-    s.text(88, 402, "你的资料永远留在你的私有仓库", 14, t["fg"], 700)
-    s.text(88, 425, "同步和分享只涉及规则与模板；分享前先做隐私扫描，PR 内容由你确认。", 12.5, t["muted"])
+    s.text(88, 402, "Your data never leaves your private repo", 14, t["fg"], 700, maxw=732)
+    s.text(88, 425, "Only rules and templates are synced or shared. Sharing runs a privacy scan first, and you approve the PR.", 12.5, t["muted"], maxw=732)
     return s
 
 
 def files(theme):
-    s = SVG(860, 10, theme); t = s.t
-    s.title(24, 42, "文件分三类", "清单 .bragbook/workflow-paths 决定哪些是“工作流文件”；同步和分享只处理这一类。")
+    s = SVG(860, 10, theme, top=75); t = s.t
     L, M, R, CW, PAD = 24, 294, 566, 270, 18
     mx = (M + R) / 2
     up_chips = ["README", "BRAGBOOK.md", "CHANGELOG", "examples/", "templates/init/"]
     me_chips = ["data/", "inbox/", "memory/", "mentor/", ".bragbook/config.md"]
     wf_chips = ["CLAUDE.md", "AGENTS.md", ".claude/skills/", ".bragbook/scripts/", ".bragbook/templates/"]
-    s.dot(L + 8, 104, t["green"]); s.text(L + 22, 109, "bragbook 上游", 14, t["fg"], 700)
-    s.dot(R + 8, 104, t["blue"]); s.text(R + 22, 109, "使用者的私有素材库", 14, t["fg"], 700)
-    # 第一行：高度取两张卡片内容的较大者
+    s.dot(L + 8, 104, t["green"]); s.text(L + 22, 109, "bragbook (upstream)", 14, t["fg"], 700, maxw=CW - 22)
+    s.dot(R + 8, 104, t["blue"]); s.text(R + 22, 109, "User's private repo", 14, t["fg"], 700, maxw=CW - 22)
+    # row 1: height is the taller of the two cards
     y1 = 128
     left_bottom = s.chips(L + PAD, y1 + 68, up_chips, CW - 2 * PAD, draw=False)
     right_bottom = s.chips(R + PAD, y1 + 48, me_chips, CW - 2 * PAD, draw=False) + 12 + 26
     h1 = max(left_bottom, right_bottom) - y1 + PAD
     s.group(0.75)
     s.rect(L, y1, CW, h1)
-    s.text(L + PAD, y1 + 30, "仅上游", 15, t["fg"], 700)
-    s.text(L + PAD, y1 + 52, "创建仓库时带上，初始化后删除", 12.5, t["muted"])
+    s.text(L + PAD, y1 + 30, "Upstream only", 15, t["fg"], 700)
+    s.text(L + PAD, y1 + 52, "Removed during setup", 12.5, t["muted"], maxw=CW - 2 * PAD)
     s.chips(L + PAD, y1 + 68, up_chips, CW - 2 * PAD)
     cy = y1 + h1 / 2
-    s.text(mx, cy - 24, "Use this template", 12, t["muted"], anchor="middle")
-    s.text(mx, cy - 6, "+ /bb-setup，用完即删", 12, t["muted"], anchor="middle")
+    s.text(mx, cy - 24, "Use this template", 12, t["muted"], anchor="middle", maxw=R - M - 20)
+    s.text(mx, cy - 6, "+ /bb-setup, then deleted", 12, t["muted"], anchor="middle", maxw=R - M - 20)
     s.arrow(M + 10, cy + 8, R - 10, cy + 8, t["arrow"])
     s.end()
     s.rect(R, y1, CW, h1, glow="blue", stroke=t["blue"], sw=1.5)
     s.lock(R + PAD, y1 + 17, t["blue"])
-    s.text(R + PAD + 24, y1 + 31, "仅使用者", 15, t["fg"], 700)
+    s.text(R + PAD + 24, y1 + 31, "User only", 15, t["fg"], 700)
     bottom = s.chips(R + PAD, y1 + 48, me_chips, CW - 2 * PAD)
-    pw = s.width("永远不会离开私有仓库", 12, 700) + 26
-    s.pill(R + PAD + pw / 2, bottom + 12 + 13, "永远不会离开私有仓库", size=12, check=False)
-    # 第二行
+    label = "Never leaves the private repo"
+    pw = s.width(label, 12, 700) + 26
+    s.fit(label, 12, 700, CW - 2 * PAD - 26)
+    s.pill(R + PAD + pw / 2, bottom + 12 + 13, label, size=12, check=False)
+    # row 2
     y2 = y1 + h1 + 20
     wf_bottom = s.chips(L + PAD, y2 + 86, wf_chips, CW - 2 * PAD, draw=False)
     h2 = max(wf_bottom - y2 + PAD, 176)
     s.rect(L, y2, CW, h2, stroke=t["green"], sw=1.2)
-    s.text(L + PAD, y2 + 30, "工作流文件", 15, t["fg"], 700)
-    s.text(L + PAD, y2 + 52, "规则、技能、脚本与模板", 12.5, t["muted"])
-    s.text(L + PAD, y2 + 70, "不含任何个人信息", 12.5, t["muted"])
+    s.text(L + PAD, y2 + 30, "Workflow files", 15, t["fg"], 700)
+    s.text(L + PAD, y2 + 52, "Rules, skills, scripts, templates", 12.5, t["muted"], maxw=CW - 2 * PAD)
+    s.text(L + PAD, y2 + 70, "No personal information", 12.5, t["muted"], maxw=CW - 2 * PAD)
     s.chips(L + PAD, y2 + 86, wf_chips, CW - 2 * PAD)
     s.rect(R, y2, CW, h2, stroke=t["green"], sw=1.2)
-    s.text(R + PAD, y2 + h2 / 2 - 4, "工作流文件（副本）", 15, t["fg"], 700)
-    s.text(R + PAD, y2 + h2 / 2 + 18, "与上游同步，也可以在本地修改", 12.5, t["muted"])
+    s.text(R + PAD, y2 + h2 / 2 - 4, "Workflow files (copy)", 15, t["fg"], 700, maxw=CW - 2 * PAD)
+    s.text(R + PAD, y2 + h2 / 2 + 18, "Synced with upstream, editable here", 12.5, t["muted"], maxw=CW - 2 * PAD)
     c2 = y2 + h2 / 2
     s.text(mx, c2 - 46, "/bb-sync", 12.5, t["green"], 700, anchor="middle")
-    s.text(mx, c2 - 28, "三方合并，保留本地修改", 12, t["muted"], anchor="middle")
+    s.text(mx, c2 - 28, "3-way merge keeps local edits", 12, t["muted"], anchor="middle", maxw=R - M - 20)
     s.arrow(M + 10, c2 - 14, R - 10, c2 - 14, t["green"])
     s.arrow(R - 10, c2 + 18, M + 10, c2 + 18, t["purple"], dash=True)
     s.text(mx, c2 + 40, "/bb-contribute", 12.5, t["purple"], 700, anchor="middle")
-    s.text(mx, c2 + 58, "只带工作流文件", 12, t["muted"], anchor="middle")
-    s.text(mx, c2 + 75, "隐私扫描后提 PR", 12, t["muted"], anchor="middle")
+    s.text(mx, c2 + 58, "Workflow files only", 12, t["muted"], anchor="middle", maxw=R - M - 20)
+    s.text(mx, c2 + 75, "PR after a privacy scan", 12, t["muted"], anchor="middle", maxw=R - M - 20)
     s.h = int(y2 + h2 + 16)
     return s
 
