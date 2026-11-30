@@ -13,7 +13,8 @@ VISIBILITY = {"private", "public-ok", "ask"}
 # Both vocabularies are accepted (zh-CN and en), also mixed in one header
 MENTOR_TYPES = {"提问", "建议", "建议改为", "注意", "question", "suggestion", "rewrite", "note"}
 MENTOR_STATUS = {"待处理", "已采纳", "部分采纳", "未采纳", "已回复", "pending", "accepted", "partial", "declined", "answered"}
-PROJECTS_HEADING = r"^## (?:主要项目|Projects)\n"  # experience heading that lists its projects
+PROJECTS_HEADINGS = ("主要项目", "Projects")  # experience heading that lists its projects
+PROJECTS_HEADING = r"^## (?:" + "|".join(PROJECTS_HEADINGS) + r")\n"
 ID_RE = r"M-[0-9]{8}-[0-9]{2}"
 EXP_KEYS = ["type", "company", "title", "start", "end", "location", "employment", "tags", "visibility", "sources", "updated"]
 PROJ_KEYS = ["type", "name", "experience", "role", "start", "end", "team_size", "tech", "tags", "visibility", "sources", "updated"]
@@ -253,6 +254,17 @@ if UPSTREAM:
                        "in English whatever language we use"]:
             if phrase not in prompt:
                 err(try_md, f"prompt (```text block) is missing a key constraint: \"{phrase}\"")
+    # every fixed string check.py parses, and every English template heading, must be in the vocabulary
+    vocab_file = os.path.join(ROOT, ".bragbook/vocabulary.md")
+    vocab = read(vocab_file) if os.path.isfile(vocab_file) else ""
+    tokens = set(MENTOR_TYPES) | MENTOR_STATUS | set(PROJECTS_HEADINGS)
+    tdir = os.path.join(ROOT, ".bragbook/templates")
+    for fn in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
+        if fn.endswith(".md") and not fn.endswith(".zh-CN.md"):
+            tokens |= {h for h in re.findall(r"^#{1,6} (.+?)\s*$", read(os.path.join(tdir, fn)), re.M) if not h.startswith("M-")}
+    for tok in sorted(tokens):
+        if not re.search(r"\|\s*`?" + re.escape(tok) + r"`?\s", vocab):
+            err(vocab_file, f"fixed string missing from the vocabulary table: {tok!r}")
     # examples/<language>/ each hold a sample library in that language
     for lang_dir in bragbook.LANGUAGES:
         ex = os.path.join(ROOT, "examples", lang_dir)
