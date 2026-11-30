@@ -14,7 +14,7 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用
 
 ### 整体架构
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="整体架构" width="860"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="860"></picture></p>
 
 ### 一条信息的旅程
 
