@@ -6,7 +6,7 @@
 
 | Before: what the user typed | After: draft resume bullet |
 |---|---|
-| "I built a React component library with theme switching." | Owned the form and table components and the theming approach for a React and TypeScript design-system component library, as a core developer on a 4-person team (Mar–Dec 2023); the team chose CSS variables over a CSS-in-JS theme object so themes switch at runtime without a re-render. |
+| "I built a React component library with theme switching." | Owned the form and table components and theming for a React/TypeScript design-system library (4-person team, 2023); the team chose CSS variables so themes switch at runtime without a re-render. |
 
 Two follow-up questions turned "I built" into what this person actually owned, and kept the team's decision apart from their own work. No numbers were added, because the user gave none.
 
@@ -43,7 +43,7 @@ Fact 3 explains why the project existed; it is not a result. Note what was **not
 
 ## 4. After, in the chat: TRY output
 
-**DRAFT** (wording, not a fact): the bullet in the table at the top. Each part traces back to a fact above: "owned … form and table components and the theming approach" (4), "React and TypeScript" (5), "design-system" (1), "core developer on a 4-person team (Mar–Dec 2023)" (2), "the team chose CSS variables …" (6, credited to the team).
+**DRAFT** (wording, not a fact): the bullet in the table at the top. Each part traces back to a fact above: "owned the form and table components and theming" (4), "React/TypeScript" (5), "design-system" (1), "4-person team, 2023" (2), "the team chose CSS variables …" (6, credited to the team).
 
 **MISSING EVIDENCE** (marked, not filled in):
 
@@ -68,7 +68,7 @@ FACTS I STATED
 - Team decision: CSS variables instead of a CSS-in-JS theme object, because runtime theme switching then needs no re-render.
 
 DRAFT (not a fact)
-- Owned the form and table components and the theming approach for a React and TypeScript design-system component library, as a core developer on a 4-person team (Mar–Dec 2023); the team chose CSS variables over a CSS-in-JS theme object so themes switch at runtime without a re-render.
+- Owned the form and table components and theming for a React/TypeScript design-system library (4-person team, 2023); the team chose CSS variables so themes switch at runtime without a re-render.
 
 MISSING EVIDENCE
 - Number of product lines or teams that adopted the library.
@@ -99,7 +99,7 @@ Later, a mentor (Alex) reviewed the library and asked on「我的角色与职责
 
 **Resume bullets** (external use)
 
-- Owned the form and table components for a design system and React component library for the company's product lines, as a core developer on a 4-person team (React, TypeScript; Mar–Dec 2023).
+- Owned the form and table components of the company's shared design system and React component library, as a core developer on a 4-person team (React, TypeScript; Mar–Dec 2023).
 - The team implemented theming with CSS variables instead of a CSS-in-JS theme object, so themes switch at runtime without re-rendering.
 
 **Performance self-review** (internal use)
@@ -116,7 +116,7 @@ Later, a mentor (Alex) reviewed the library and asked on「我的角色与职责
 
 - Adoption: how many product lines or teams use the library? → 「设计系统接入了……个业务」
 - Efficiency: any before/after figure for page development? → 「页面开发时间从……降到……」
-- Theming: led the design, or helped implement it? (mentor question M-20260115-01) → 「主题方案是我主导设计的」
+- Theming: led the design, or helped implement it? (mentor question M-20260115-01) → 「主题方案是我……（主导设计／参与实现）的」
 
 No 🔒 section: the project and experience files are `visibility: public-ok` and contain no private passages. Storybook is in the project header but left out here; it could be added because it's on record.
 
