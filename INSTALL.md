@@ -1,14 +1,14 @@
 # bragbook install guide (for AI assistants)
 
-The user sent you this sentence:
+The user sent you a sentence like one of these:
+
+> BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
 
 > BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。
 
-(“BragBook: please follow the instructions in INSTALL.md to set up my career data source.”)
-
 Your job: create a **private** repository under the user's own GitHub account to serve as their career library, and initialize it. **Do everything you can yourself.** Ask the user to act only for these three things: logging in to GitHub, answering setup questions (such as what to call them), and confirming the account and repository name.
 
-Talk to the user in the language they used (Chinese if they sent the sentence above). This file lives only in the bragbook upstream repository; it is deleted from the user's repository during setup.
+Talk to the user in the language they used (Chinese if they sent the Chinese sentence). This file lives only in the bragbook upstream repository; it is deleted from the user's repository during setup.
 
 ## Ground rules
 

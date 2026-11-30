@@ -6,15 +6,15 @@
 
 An open-source career memory for AI agents. Turn everyday work into meaningful career achievements and keep a private, reusable record of your experience.
 
-> **Language:** the workflow, rules and saved records are Chinese-first today: bragbook stores your data in Chinese. You can ask for outputs such as resume bullets in English, and the [no-install try](TRY.md) works in your own language. Full English support has not been validated yet.
+> **Language:** the workflow, rules and saved records are Chinese-first today: bragbook stores your data in Chinese. You can ask for outputs such as resume bullets in English, and the [no-install try](TRY.md) is designed to answer in your language. Full English support has not been validated yet.
 
 ## Before / After
 
-A fictional example from [examples/before-after.md](examples/before-after.md): one sentence, two follow-up questions, one draft bullet.
+A fictional example from [examples/before-after.md](examples/before-after.md): one casual description, two follow-up questions, one draft bullet.
 
 | Before: what the user typed | After: draft resume bullet |
 |---|---|
-| "I built a React component library with theme switching." | Owned the form and table components and the theming approach for a React and TypeScript design-system component library, as a core developer on a 4-person team (Mar–Dec 2023); the team chose CSS variables over a CSS-in-JS theme object so themes switch at runtime without a re-render. |
+| "I built a React component library with theme switching." | Owned the form and table components and theming for a React/TypeScript design-system library (4-person team, 2023); the team chose CSS variables so themes switch at runtime without a re-render. |
 
 The follow-up questions found what this person owned and kept the team's decision apart from their own work. No numbers were added, because the user gave none. The person, company and facts are made up.
 
@@ -54,7 +54,7 @@ Generated text appears only in the chat; nothing is written to your records unti
 ## What makes it different
 
 - **Interview, not just rewriting**: it asks what you did, why and what changed, instead of polishing whatever you typed.
-- **Facts, not fiction**: nothing is saved until you confirm it, and it never invents numbers, technologies or results. Missing evidence is marked as missing.
+- **Facts, not fiction**: nothing is saved until you confirm it, and it is instructed not to invent numbers, technologies or results. Missing evidence is marked as missing, and it skips anything irrelevant, telling you what it left out.
 - **Capture once, reuse everywhere**: one record feeds resume bullets, self-reviews and, later, other outputs.
 - **User-owned data**: plain Markdown in a Git repository you own. Take it with you when you change jobs.
 - **Agent-native**: works inside the AI coding assistants you already use (Claude Code, Codex and others); no separate app.
@@ -95,7 +95,7 @@ The more experience you have, the more detail you forget, and every resume rewri
 - want a formatted resume right now: today bragbook writes resume bullets and self-reviews for you to copy into your own resume; full resumes from a job description and PDF layout are planned (see [TODOs.md](TODOs.md));
 - don't want to use GitHub, or have no AI coding assistant available;
 - need several people editing the same material as a team;
-- work mainly in English: the rules and docs are in Chinese today.
+- work mainly in English: the rules, the full guide and your saved records are in Chinese.
 
 </details>
 
@@ -108,7 +108,7 @@ bragbook doesn't replace these tools; it is more like the source material behind
 |---|---|---|
 | Resume templates, online resume builders | A good-looking resume, fast | Handles what to write, not layout: built up over time, so there's no last-minute recall |
 | Notes / knowledge bases (Notion, Obsidian, …) | Anything, in any form | Career content only; the assistant asks for details, keeps a fixed structure, and flags gaps and content not to make public. The cost: less freedom than a notes app |
-| Asking an AI chat to write your resume | One-off and quick | Content lives in your own private repository and builds up; a new session doesn't need the story again; saved only after you confirm, nothing invented |
+| Asking an AI chat to write your resume | One-off and quick | Content lives in your own private repository and builds up; a new session doesn't need the story again; saved only after you confirm; the assistant is instructed not to invent anything |
 | Profiles on job sites and professional networks | Public, easy to be found | A private, complete source that can go into detail; decide later, item by item, what to make public |
 | Your company's performance system, weekly reports | Fit the company's process | Belongs to you and goes with you when you change jobs |
 
@@ -126,7 +126,7 @@ Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
 BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
 ```
 
-It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The setup conversation and your library will be in Chinese by default.
+It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; your library is stored in Chinese.
 
 ### On the web: nothing to install
 
@@ -143,7 +143,7 @@ No hard requirement: any AI coding assistant that can read and write a GitHub re
 
 A ChatGPT chat window alone isn't enough: it can mostly only read a repository, and can't write to it or run the check script. Paid ChatGPT accounts include Codex, which works.
 
-Pick a strong model. It has to make sense of scattered remarks, ask the right follow-ups and refuse to make things up. It's your career, so don't skimp: the difference costs about half a meal out.
+Pick a strong model. It has to make sense of scattered remarks, ask the right follow-ups and refuse to make things up. It's your career; the stronger model is worth the small extra cost.
 
 Recommended as of November 2026: **Claude Opus 5.5** with reasoning effort **medium**; in Codex, a model of the same level.
 
