@@ -8,7 +8,7 @@ Validate the core career-memory loop with real users: do they come back, without
 
 ## P0: release readiness
 
-- Test with real agents (Claude Code first, Codex if available) and keep a pass/fail log: Quick Try, quick capture, interview, resume import, handoff import (including duplicate, conflicting and malicious blocks), resume bullets, self-review, gap check, private content in outside materials.
+- Extend the real-agent tests: Codex, multi-turn interviews, self-review, gap check, duplicate imports and a Chinese library. Claude Code passed 8 single-turn scenarios on 2026-11-30 (Quick Try, malicious handoff, resume bullets with private content, quick capture); log in PR #26.
 - Test a fresh English and Chinese setup end to end, including `INSTALL.md` on macOS, Windows and Linux.
 - Compare the Quick Try prompt with a plain "help me write a resume bullet" prompt on the same model and the same work description.
 - Check en ↔ zh docs and skills for meaning, not only structure (`check.py` compares structure).
