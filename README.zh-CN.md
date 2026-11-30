@@ -8,7 +8,7 @@
 
 ## 前后对比
 
-来自 [examples/before-after.zh-CN.md](examples/before-after.zh-CN.md) 的虚构示例：一段随口的描述、两个追问、一条简历要点草稿。
+来自 [examples/zh-CN/before-after.md](examples/zh-CN/before-after.md) 的虚构示例：一段随口的描述、两个追问、一条简历要点草稿。
 
 | 之前：用户随口说的 | 之后：简历要点草稿 |
 |---|---|
@@ -93,7 +93,6 @@
 - 只想马上得到一份排好版的简历：bragbook 目前能把素材写成简历要点和绩效自评（复制到你自己的简历里），“按岗位描述生成整份简历”和 PDF 排版还在计划中（见 [TODOs.md](TODOs.md)）。
 - 不想使用 GitHub，或身边没有可用的 AI 编程助手。
 - 需要多人同时编辑同一份资料的团队场景。
-- 以英文为主：目前规则、完整使用说明和你保存的资料都是中文。
 
 </details>
 
@@ -124,16 +123,16 @@ bragbook 不替代下面这些工具，它更像是它们的“素材底稿”�
 BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。
 ```
 
-剩下的它来办：检查环境、在你的 GitHub 账号下建一个**私有**仓库、完成初始化。你只需要做三件事：还没登录 GitHub 的话，按提示在浏览器里点一下授权；确认账号和仓库名；回答几个问题（比如怎么称呼你）。助手会用你的语言回复；素材库以中文保存。
+剩下的它来办：检查环境、在你的 GitHub 账号下建一个**私有**仓库、完成初始化。你只需要做三件事：还没登录 GitHub 的话，按提示在浏览器里点一下授权；确认账号和仓库名；回答几个问题（比如怎么称呼你）。助手会用你的语言回复；素材库用中文还是英文保存，初始化时由你选定。
 
 ### 网页版：什么都不用装
 
 1. 打开 [从模板新建仓库](https://github.com/new?template_name=bragbook&template_owner=oluul)，可见性选 **Private**，点 **Create repository**。
    > ⚠️ 不要直接 fork：公开仓库的 fork 也是公开的。
 2. 打开网页版 Claude Code（<https://claude.ai/code>），选中刚建的仓库。
-3. 说「初始化」：助手会问你的称呼，建好目录。
+3. 说「初始化」：助手会先确认素材库用中文还是英文，再问你的称呼，建好目录。
 
-装好以后，开始讲你的经历，或者说「我有一份旧简历，帮我导入」。之后你可以这样说：「采访我关于某某项目」「还差哪些？」「把某某项目写成简历要点」「帮我写今年的绩效自评」「看看导师的意见」。完整说明见 [BRAGBOOK.md](BRAGBOOK.md)，示例见 [examples/](examples/)。
+装好以后，开始讲你的经历，或者说「我有一份旧简历，帮我导入」。之后你可以这样说：「采访我关于某某项目」「还差哪些？」「把某某项目写成简历要点」「帮我写今年的绩效自评」「看看导师的意见」。完整说明见 [BRAGBOOK.zh-CN.md](BRAGBOOK.zh-CN.md)，示例见 [examples/](examples/)。
 
 ### 选哪个 AI 助手？
 
@@ -184,10 +183,10 @@ BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.
 
 ## 文档
 
-- [BRAGBOOK.md](BRAGBOOK.md)：完整使用说明：更多图示（一条信息从讲出来到写进档案的过程、角色分工、升级与分享）、怎么打开仓库、可以怎么说、导师、MCP、升级。
-- 数据结构：[BRAGBOOK.md](BRAGBOOK.md) 第一节（仓库里有什么），以及 [CLAUDE.md](CLAUDE.md) 第 3～5 节（目录地图、文件格式、公开性标识）。
+- [BRAGBOOK.zh-CN.md](BRAGBOOK.zh-CN.md)：完整使用说明：更多图示（一条信息从讲出来到写进档案的过程、角色分工、升级与分享）、怎么打开仓库、可以怎么说、导师、MCP、升级、素材库的语言。
+- 数据结构：[BRAGBOOK.zh-CN.md](BRAGBOOK.zh-CN.md) 第一节（仓库里有什么），以及 [CLAUDE.md](CLAUDE.md)（英文）第 3～5 节（目录地图、文件格式、公开性标识）。
 - 架构：[CONTRIBUTING.md](CONTRIBUTING.md)（工作流文件、同步与贡献的工作原理）。
-- 示例：[examples/](examples/)，一个虚构人物的示例素材库；[前后对比演示](examples/before-after.zh-CN.md)。
+- 示例：[examples/zh-CN/](examples/zh-CN/README.md)，一个虚构人物的中文示例素材库；[前后对比演示](examples/zh-CN/before-after.md)。另一位虚构人物的英文示例见 [examples/en/](examples/en/README.md)。
 - [CONTRIBUTING.md](CONTRIBUTING.md)：参与贡献，包括维护者与 AI 助手在本仓库中的开发方式。
 - [CHANGELOG.md](CHANGELOG.md)：版本变化。[TODOs.md](TODOs.md)：后续计划。
 

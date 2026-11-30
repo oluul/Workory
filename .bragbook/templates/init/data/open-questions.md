@@ -4,14 +4,14 @@ visibility: private
 updated:
 ---
 
-# 待补充问题
+# Open questions
 
-全库的信息缺口汇总。回答后移到“已解决”并注明写入了哪个文件。
+All information gaps in the library. Once answered, move an item to "Resolved" and note which file it went into.
 
-## 高优先级
+## High priority
 
-## 中优先级
+## Medium priority
 
-## 低优先级
+## Low priority
 
-## 已解决
+## Resolved

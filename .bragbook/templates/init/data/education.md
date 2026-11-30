@@ -4,10 +4,10 @@ visibility: private
 updated:
 ---
 
-# 教育、证书与培训
+# Education, certifications and training
 
-## 教育
+## Education
 
-## 证书
+## Certifications
 
-## 培训
+## Training

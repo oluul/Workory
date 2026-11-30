@@ -1,6 +1,6 @@
-# Python 缓存
+# Python cache
 __pycache__/
 *.pyc
 
-# 依赖（例如重新生成图示时安装的字体与 Playwright）
+# Dependencies (e.g. fonts and Playwright installed to regenerate the diagrams)
 node_modules/

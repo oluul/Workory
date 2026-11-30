@@ -1,21 +1,21 @@
 ---
 date:               # YYYY-MM-DD
-mentor:             # 导师名（声明身份时给出的称呼）
-topic:              # 本次审阅主题，如：整体审阅、某段经历审阅
-scope: []           # 本次审阅的文件
+mentor:             # mentor name (as given when they introduced themselves)
+topic:              # topic of this review, e.g. Overall review, Review of one experience
+scope: []           # files reviewed this time
 ---
 
-# <主题>
+# <topic>
 
-## 总结
-<!-- 导师本次的总体看法：亮点、主要问题、下一步建议。 -->
+## Summary
+<!-- The mentor's overall view this time: strengths, main issues, suggested next steps. -->
 
-## 整体意见
-<!-- 不针对某一段的意见，每条一个小标题：
-### M-YYYYMMDD-NN · <提问|建议|建议改为|注意> · 待处理 · <导师名>
-意见内容。
-理由：……
-用户处理后在条目末尾追加：**<用户称呼>回复（YYYY-MM-DD）**：…… 并改状态。 -->
+## General comments
+<!-- Comments not tied to one passage, one sub-heading each:
+### M-YYYYMMDD-NN · <question|suggestion|rewrite|note> · pending · <mentor>
+Comment text.
+Reason: …
+Once the user handles it, append at the end of the entry: **Reply from <owner_name> (YYYY-MM-DD)**: … and update the status. -->
 
-## 本次在原文旁留下的意见
-<!-- 清单，每行：- M-YYYYMMDD-NN → data/…/xxx.md「小标题」 -->
+## Inline comments in this review
+<!-- List, one per line: - M-YYYYMMDD-NN → data/…/xxx.md "Heading" -->

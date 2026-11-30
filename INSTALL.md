@@ -68,7 +68,7 @@ You may run the install command for the user once they agree. If it needs an adm
 ## Step 4: initialize
 
 1. Read the new repository's `CLAUDE.md` in full: once initialized, it is the rulebook for this repository.
-2. Follow the steps in `.claude/skills/bb-setup/SKILL.md` (its privacy check is already done above). Ask about the name, mentors and other settings one question at a time. This includes setting the session title as described in `CLAUDE.md` section 12, if your tool lets you.
+2. Follow the steps in `.claude/skills/bb-setup/SKILL.md` (its privacy check is already done above). Confirm the library's language (English or Chinese, usually the one the user is writing in), then ask about the name, mentors and other settings one question at a time. This includes setting the session title as described in `CLAUDE.md` section 12, if your tool lets you.
 3. Push: `git push origin main`.
 
 ## Step 5: wrap up

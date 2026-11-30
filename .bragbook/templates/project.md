@@ -1,54 +1,54 @@
 ---
 type: project
-name:               # 项目名称
-experience:         # 所属经历文件名（data/experiences/ 下，不含 .md）；个人/副业项目写 personal
-role:               # 你在项目中的角色
+name:               # project name
+experience:         # file name of the experience it belongs to (under data/experiences/, without .md); personal or side projects use personal
+role:               # your role in the project
 start:              # YYYY-MM
-end:                # YYYY-MM，进行中写 present
-team_size:          # 团队人数
-tech: []            # 技术栈
+end:                # YYYY-MM, or present if ongoing
+team_size:          # number of people on the team
+tech: []            # tech stack
 tags: []
 visibility: private # private | public-ok | ask
-sources: []         # 来源 inbox 文件
+sources: []         # source inbox files
 updated:            # YYYY-MM-DD
 ---
 
-# <项目名称>
+# <project name>
 
-## 一句话概述
-<!-- 一句话说清楚这是什么项目、解决什么问题。简历上项目标题下的那一行。 -->
+## Summary
+<!-- One sentence on what the project is and what problem it solves. The line under the project title on a resume. -->
 
-## 背景与问题
-<!-- 为什么要做：业务背景、当时的痛点、不做会怎样。体现你理解业务。 -->
+## Background and problem
+<!-- Why it was needed: business context, the pain at the time, what would happen without it. Shows you understand the business. -->
 
-## 目标
-<!-- 要达成什么，最好有可衡量的指标。 -->
+## Goals
+<!-- What it set out to achieve, ideally with measurable targets. -->
 
-## 我的角色与职责
-<!-- 你具体负责什么、和谁协作。区分“团队做的”和“我做的”，简历最看重这一节。 -->
+## My role
+<!-- What exactly you owned and who you worked with. Separate "what the team did" from "what I did"; resumes care about this section most. -->
 
-## 方案
-<!-- 整体方案、架构、关键流程。 -->
+## Approach
+<!-- Overall approach, architecture, key flows. -->
 
-## 关键决策
-<!-- 每条一个小标题，格式：
-### 决策：<标题> {#d-<slug>}
-- 选项：当时有哪些选择
-- 选择：最后选了什么
-- 理由：为什么
-- 事后看：现在回头看是否正确、有何教训
-面试中“讲一个你做过的技术决策”就从这里来。 -->
+## Key decisions
+<!-- One sub-heading per decision, in this format:
+### Decision: <title> {#d-<slug>}
+- Options: what the choices were at the time
+- Choice: what was chosen
+- Reason: why
+- In hindsight: looking back, was it right, and what was the lesson
+"Tell me about a technical decision you made" in interviews comes from here. -->
 
-## 难点与解决
-<!-- 遇到的最难的问题、怎么排查、怎么解决。 -->
+## Challenges
+<!-- The hardest problems you hit, how you investigated them, how you solved them. -->
 
-## 成果与数据
-<!-- 每条一个小标题，格式：
-### 成果：<标题> {#r-<slug>}
-尽量量化（性能、成本、效率、收入、用户数等），写明前后对比与口径。 -->
+## Results
+<!-- One sub-heading per result, in this format:
+### Result: <title> {#r-<slug>}
+Quantify where you can (performance, cost, efficiency, revenue, users, etc.), with before/after and how it was measured. -->
 
-## 反思与收获
-<!-- 学到了什么、哪里可以做得更好。 -->
+## Reflection
+<!-- What you learned and what could have gone better. -->
 
-## 待补充
-<!-- 缺失的信息，同步到 data/open-questions.md。 -->
+## Open questions
+<!-- Missing information; keep in sync with data/open-questions.md. -->

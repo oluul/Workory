@@ -1,36 +1,36 @@
 ---
 type: experience
-company:            # 公司全称；对外可能用的简称写在正文
-title:              # 职位名称（最后一个职位；晋升过程写在正文）
+company:            # full company name; short names used publicly go in the body
+title:              # job title (the latest one; promotions go in the body)
 start:              # YYYY-MM
-end:                # YYYY-MM，在职写 present
+end:                # YYYY-MM, or present if you still work there
 location:
 employment:         # full-time | part-time | contract | intern | freelance
 tags: []
 visibility: private # private | public-ok | ask
-sources: []         # 来源 inbox 文件
+sources: []         # source inbox files
 updated:            # YYYY-MM-DD
 ---
 
-# <公司> · <职位>
+# <company> · <title>
 
-## 公司与团队
-<!-- 公司做什么、规模、所在部门/团队、团队规模。帮助读者理解你做事的环境。 -->
+## Company and team
+<!-- What the company does, its size, your department/team and team size. Helps readers understand the setting you worked in. -->
 
-## 职位与职责
-<!-- 职级、汇报对象、带不带人、日常负责什么。晋升/转岗按时间写清。 -->
+## Role and responsibilities
+<!-- Level, who you reported to, whether you managed people, what you owned day to day. Lay out promotions and transfers in order. -->
 
-## 主要项目
-<!-- 列出本段经历中的项目，链接到 data/projects/ 下的文件。 -->
+## Projects
+<!-- List the projects from this job, linking to files under data/projects/. -->
 
-## 主要成果
-<!-- 跨项目的整体成果，尽量量化。简历的“经历要点”主要从这里和项目成果中挑。 -->
+## Key results
+<!-- Results across projects, quantified where you can. Resume bullets for this job are mostly picked from here and from project results. -->
 
-## 加入与离开
-<!-- 为什么加入、为什么离开。面试常被问，也帮助梳理职业主线。 -->
+## Joining and leaving
+<!-- Why you joined and why you left. Often asked in interviews, and it helps trace your career path. -->
 
-## 收获与反思
-<!-- 这段经历让你成长了什么、如果重来会怎么做。 -->
+## Reflection
+<!-- How this job helped you grow, and what you would do differently. -->
 
-## 待补充
-<!-- 缺失的信息，同步到 data/open-questions.md。 -->
+## Open questions
+<!-- Missing information; keep in sync with data/open-questions.md. -->

@@ -1,21 +1,21 @@
-## 动机
+## Motivation
 
-<!-- 遇到了什么问题，或者想改进什么。不要引用任何个人资料。 -->
+<!-- What problem did you hit, or what do you want to improve? Do not quote any personal material. -->
 
-## 改动
+## Changes
 
-<!-- 改了哪些文件、做了什么。 -->
+<!-- Which files changed and what you did. -->
 
-## 对现有用户的影响
+## Impact on existing users
 
-<!-- 是否不兼容？已有数据是否需要迁移？迁移步骤是否已写进 CHANGELOG.md 的“迁移：”？ -->
+<!-- Is it breaking? Does existing data need migrating? Are the migration steps written into a **Migration:** note in CHANGELOG.md? -->
 
-## 验证
+## Verification
 
-- [ ] `python3 .bragbook/scripts/check.py` 通过
-<!-- 还做了哪些测试 -->
+- [ ] `python3 .bragbook/scripts/check.py` passes
+<!-- Any other testing you did -->
 
-## 隐私确认
+## Privacy
 
-- [ ] 改动只涉及工作流文件（`.bragbook/workflow-paths` 所列）
-- [ ] 已运行 `python3 .bragbook/scripts/bragbook.py privacy`，不含姓名、导师名、公司、联系方式等个人信息
+- [ ] The change only touches workflow files (listed in `.bragbook/workflow-paths`)
+- [ ] Ran `python3 .bragbook/scripts/bragbook.py privacy`; no names, mentor names, companies, contact details or other personal information

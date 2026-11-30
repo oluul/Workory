@@ -5,6 +5,7 @@ mentors: [Alex]
 upstream: oluul/bragbook
 upstream_synced:
 workflow_version: 0.1.0
+language: zh-CN
 ---
 
 # bragbook 个人配置（示例）

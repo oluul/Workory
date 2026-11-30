@@ -1,13 +1,13 @@
-# 偏好与习惯
+# Preferences and habits
 
-工作以外的内容：用户的偏好、习惯。不会出现在简历上，用来决定助手如何协助。
+Things outside work: the user's preferences and habits. They never appear on a resume; they shape how the assistant helps.
 
-## 记录与整理
+## Recording and organizing
 
-## 语言
+## Language
 
-## 隐私
+## Privacy
 
-## 与导师相关的表述
+## Mentor-related wording
 
-## 简历与网站风格
+## Resume and website style

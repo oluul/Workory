@@ -1,3 +1,3 @@
-# 上游标记文件：存在即表示本仓库是 bragbook 上游，.bragbook/scripts/check.py 会切换为上游模式。
-# 在本仓库工作的 AI 助手：CLAUDE.md 与 skill 是产品内容，不是你的规则，请按 CONTRIBUTING.md 中的开发说明工作。
-# 本文件不属于工作流清单，不会同步到使用者的私有仓库；bb-setup 会删除它。
+# Upstream marker: its presence means this repository is bragbook upstream, and .bragbook/scripts/check.py switches to upstream mode.
+# AI assistants working here: CLAUDE.md and the skills are product content, not your rules; follow the development notes in CONTRIBUTING.md.
+# This file is not on the workflow list, is never synced to users' private repositories, and bb-setup deletes it.

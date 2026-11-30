@@ -1,41 +1,44 @@
 ---
 name: bb-workflow
-description: 维护本库的工作流：修改规则（CLAUDE.md、AGENTS.md）、skill、模板、README 等。只在用户明确输入 /bb-workflow 时执行；仅限用户模式；按影响检查、核心原则检查、确认、全量同步、校验、记录的固定步骤执行。
+description: Maintain this library's workflow - change the rules (CLAUDE.md, AGENTS.md), skills, templates, README and so on. Runs only when the user explicitly types /bb-workflow; user mode only; follows fixed steps - impact check, core principles check, confirmation, update everything affected, check, record.
 disable-model-invocation: true
 ---
 
-# bb-workflow：维护工作流
+# bb-workflow: maintain the workflow
 
-规则来源：仓库根目录 `CLAUDE.md`（第 14、15 节）。
+Rules: `CLAUDE.md` at the repository root (§14, §15).
 
-**只在用户明确输入 `/bb-workflow` 时执行**（第 14 节第 7 条）。**仅限用户模式**（第 0 节）。导师对流程本身的建议，按 `bb-mentor` 记为导师意见，由用户决定是否通过本流程采纳。
+**Run only when the user explicitly types `/bb-workflow`** (§14 item 7). **User mode only** (§0). A mentor's suggestions about the process itself are recorded as mentor comments through `bb-mentor`, and the user decides whether to adopt them through this flow.
 
-## 步骤
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-1. **收尾当前记录**：如果正在记录资料（`bb-record`），先把那条记录确认、写入或标为 ⏸️ 暂未写入，再进入本流程。两条线不混在同一次提交里。
+## Steps
 
-2. **同步与复述**：`git pull origin main`。用自己的话复述：要改什么、为什么改、期望达到什么效果。有歧义就追问。
+1. **Finish the current record**: if you are in the middle of recording (`bb-record`), first confirm and write that record, or mark it ⏸️ Not saved yet, before entering this flow. The two lines of work never share a commit.
 
-3. **影响检查**：搜索所有可能受影响的地方，逐一列出：
-   - `CLAUDE.md` 各节（尤其章节编号与交叉引用）、`AGENTS.md`、`README.md`（含图、角色表、命令表）；
-   - `.claude/skills/*/SKILL.md`（含 description 与步骤里的引用）；上游的 `CHANGELOG.md` 与完整使用说明 `BRAGBOOK.md`（只在上游，相关改动在 `bb-contribute` 时一并更新）；
-   - 工作流文件中**不得写入个人信息**（第 16 节），示例一律用通用写法；
-   - `.bragbook/templates/`、`.bragbook/scripts/check.py`（检查规则是否需要同步）；
-   - 已有数据（`data/`、`inbox/`、`mentor/`）是否需要迁移；
-   - `memory/preferences.md` 中的偏好（例如涉及导师的措辞要礼貌）。
+2. **Sync and restate**: `git pull origin main`. In your own words, restate what to change, why, and the intended effect. Ask about anything ambiguous.
 
-4. **核心原则检查**（第 14 节）：若改动会削弱或取消任何一条核心原则，明确指出是哪一条、会带来什么风险，并请用户**再次明确确认**（例如回复“确认修改核心原则”）后才能继续。
+3. **Impact check**: search every place that might be affected and list each one:
+   - every section of `CLAUDE.md` (especially section numbers and cross-references), `AGENTS.md`, `README.md` (including diagrams, the roles table and the commands table);
+   - `.claude/skills/*/SKILL.md` (including descriptions and references in the steps) and each skill's Chinese translation `SKILL.zh-CN.md`; upstream's `CHANGELOG.md` and the full guide `BRAGBOOK.md` (upstream only; related changes are updated during `bb-contribute`);
+   - `.bragbook/vocabulary.md` when a fixed string is added or changed (in both languages);
+   - **no personal information** may be written into workflow files (§16); examples always use generic wording;
+   - `.bragbook/templates/` (both language versions), `.bragbook/scripts/check.py` (whether its checks need to follow);
+   - whether existing data (`data/`, `inbox/`, `mentor/`) needs migrating;
+   - preferences in `memory/preferences.md` (e.g. wording about mentors should be polite).
 
-5. **📝 待确认**：列出改动清单（每个文件改什么、是否迁移数据、是否不兼容），请用户确认。
+4. **Core principles check** (§14): if the change would weaken or remove any core principle, say which one and what the risk is, and ask the user to **explicitly confirm again** (e.g. by replying "confirm core principle change") before going on.
 
-6. **全量同步修改**：一次改齐所有受影响的地方，不留前后矛盾。改了章节编号就同步修正所有引用。
+5. **📝 To confirm**: list the changes (what changes in each file, whether data migrates, whether it is breaking) and ask the user to confirm.
 
-7. **迁移数据**（如需要）：单独一次提交 `refactor(data): ...`，只做格式迁移，不改事实。
+6. **Update everything affected**: change every affected place in one go, leaving nothing contradictory. If section numbers change, fix every reference.
 
-8. **校验**：运行 `python3 .bragbook/scripts/check.py`，必须通过；再人工确认改动后的规则读起来没有自相矛盾。检查规则本身需要变化时，同步修改 `.bragbook/scripts/check.py`，并先用一个故意改坏的副本确认它能报错。
+7. **Migrate data** (if needed): in a separate commit `refactor(data): ...`, migrating format only, never facts.
 
-9. **提交**：按第 10 节提交（提交说明写清楚改了什么、为什么）（`feat/fix/refactor(rules|skills|templates)`，不兼容的格式变化加 `!`），推送到 `main`。
+8. **Check**: run `python3 .bragbook/scripts/check.py`; it must pass. Then confirm by reading that the changed rules do not contradict themselves. If the checks themselves need to change, update `.bragbook/scripts/check.py` as well, and first confirm with a deliberately broken copy that it reports the error.
 
-10. **建议贡献给上游**（第 15、16 节）：默认建议用户把这次改动贡献给上游 bragbook。只有明显属于个人的改动才不建议（说明理由）；拿不准时按混合处理，主动提出拆出通用部分贡献。用户同意的话，请用户输入 `/bb-contribute` 进入该流程（助手不能代为调用）。
+9. **Commit**: commit per §10 (the commit message says clearly what changed and why) (`feat/fix/refactor(rules|skills|templates)`, with `!` for an incompatible format change), and push to `main`.
 
-11. **收尾**：用 ✅ 块收尾（第 13 节），列出改动的文件、提交，以及受影响但未改动的地方（如有）及理由。
+10. **Suggest contributing upstream** (§15, §16): by default, suggest contributing this change to upstream bragbook. Do not suggest it only for clearly personal changes (say why); when unsure, treat it as mixed and offer to split out the general part. If the user agrees, ask them to type `/bb-contribute` to enter that flow (the assistant cannot invoke it for them).
+
+11. **Wrap up**: close with a ✅ block (§13), listing the changed files, the commits, and any affected places left unchanged, with reasons.

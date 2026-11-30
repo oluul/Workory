@@ -1,12 +1,12 @@
 ---
 date:               # YYYY-MM-DD
-topic:              # 简短主题
-processed: false    # 是否已整理进 data/ 与 memory/
-routed_to: []       # 整理去向的文件路径
+topic:              # short topic
+processed: false    # whether it has been sorted into data/ and memory/
+routed_to: []       # paths of the files it was sorted into
 ---
 
-# <主题>
+# <topic>
 
-<!-- 经用户确认的润色记录，不是原话。
-     Claude 推测但用户未明确说过的内容标（待确认）。
-     敏感内容用段落级私密标记包住，格式见 CLAUDE.md「公开性标识」。 -->
+<!-- A polished record the user confirmed, not their exact words.
+     Mark anything Claude inferred but the user did not state as (unconfirmed).
+     Wrap sensitive content in paragraph-level private markers; see CLAUDE.md section 5 for the format. -->

@@ -4,10 +4,10 @@ visibility: private
 updated:
 ---
 
-# 成就
+# Achievements
 
-奖项、荣誉、公开成果（演讲、文章、专利、开源等）。
+Awards, honors and public work (talks, articles, patents, open source, etc.).
 
-## 奖项与荣誉
+## Awards and honors
 
-## 公开成果
+## Public work

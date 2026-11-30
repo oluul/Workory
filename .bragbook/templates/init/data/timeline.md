@@ -4,14 +4,14 @@ visibility: private
 updated:
 ---
 
-# 时间线
+# Timeline
 
-全部经历的总览与索引，按时间倒序。从这里进入阅读。
+Overview and index of all experience, newest first. Start reading here.
 
-| 时间 | 类型 | 名称 | 角色 | 档案 |
+| Period | Type | Name | Role | File |
 |---|---|---|---|---|
 
-## 项目
+## Projects
 
-| 时间 | 项目 | 所属 |
+| Period | Project | Experience |
 |---|---|---|

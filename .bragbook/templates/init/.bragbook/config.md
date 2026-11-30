@@ -1,6 +1,7 @@
 ---
 owner_name:
 owner_name_en:
+language: en        # en | zh-CN: language of this library's records, chosen at setup
 mentors: []
 upstream: oluul/bragbook
 upstream_synced:
@@ -9,13 +10,14 @@ privacy_extra: []
 privacy_allow: []
 ---
 
-# bragbook 个人配置
+# bragbook personal settings
 
-本文件只属于本库，不会进入上游 bragbook。规则中的“用户”指 `owner_name`；导师意见的回复署名为 `**<owner_name>回复（日期）**`。
+This file belongs to this library only and never goes upstream to bragbook. "The user" in the rules means `owner_name`; replies to mentor comments are signed `**Reply from <owner_name> (date)**`.
 
-- `owner_name` / `owner_name_en`：用户的中文称呼与英文名。
-- `mentors`：已知导师的称呼，用于识别身份与给意见署名；新导师声明身份后追加。
-- `upstream`：上游 bragbook 仓库。
-- `upstream_synced` / `workflow_version`：最近一次同步到的上游提交与版本，由 `bb-sync` 维护。
-- `privacy_extra`：额外的隐私词（同事姓名、内部系统名、昵称等），贡献给上游前会被扫描拦截。
-- `privacy_allow`：被误判为隐私的通用词。
+- `owner_name` / `owner_name_en`: the name the user goes by, and their English name.
+- `language`: the language records, templates and the README are written in (`en` or `zh-CN`). Chosen at setup; there is no command to switch it.
+- `mentors`: names of known mentors, used to recognize them and sign their comments; new mentors are added after they introduce themselves.
+- `upstream`: the upstream bragbook repository.
+- `upstream_synced` / `workflow_version`: the upstream commit and version last synced, maintained by `bb-sync`.
+- `privacy_extra`: extra private terms (colleague names, internal system names, nicknames, etc.); contributions to upstream are scanned and blocked on them.
+- `privacy_allow`: common words wrongly flagged as private.

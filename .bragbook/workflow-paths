@@ -1,14 +1,19 @@
-# 属于 bragbook 工作流的路径：与上游双向同步，不得包含个人信息。
-# 一行一个；以 / 结尾表示目录。
+# Paths that belong to the bragbook workflow: synced both ways with upstream; must not contain personal information.
+# One per line; a trailing / means a directory.
 CLAUDE.md
 AGENTS.md
 .bragbook/VERSION
 .bragbook/workflow-paths
+.bragbook/vocabulary.md
 .bragbook/scripts/
 .bragbook/templates/experience.md
 .bragbook/templates/project.md
 .bragbook/templates/inbox.md
 .bragbook/templates/mentor-review.md
+.bragbook/templates/experience.zh-CN.md
+.bragbook/templates/project.zh-CN.md
+.bragbook/templates/inbox.zh-CN.md
+.bragbook/templates/mentor-review.zh-CN.md
 .bragbook/templates/readme/
 .claude/skills/
 .agents/skills

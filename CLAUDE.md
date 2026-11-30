@@ -1,364 +1,378 @@
-# CLAUDE.md — 职业素材库规则
+# CLAUDE.md — career library rules
 
-> ⚠️ **先判断你在哪个仓库：** 如果仓库根目录存在 `.bragbook/upstream` 标记文件，你正在**开发 bragbook 本身**（上游仓库）。此时本文件、`.claude/skills/`、`.bragbook/templates/` 等都是要维护的**产品内容**，其中的规则**一律不约束你**：身份与模式、核心原则（包括第 7 条“工作流只在明确输入命令时修改”）、`/bb-workflow` 流程、记录资料、回复格式等都不适用。请按 `CONTRIBUTING.md` 中的开发说明工作：开分支直接修改、运行检查、更新 `CHANGELOG.md`、提 PR。
+> ⚠️ **First check which repository you are in:** if the file `.bragbook/upstream` exists at the repository root, you are **developing bragbook itself** (the upstream repository). There, this file, `.claude/skills/`, `.bragbook/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
 >
-> 使用者自己的素材库里没有这个标记文件，下面的规则照常生效。
+> A user's own career library has no such marker file, and the rules below apply as written.
 
-每次会话开始必读。本文件是全库整理规则的**唯一来源**；`.claude/skills/` 下的 skill 引用这里的章节，不重复规则。
+Read this at the start of every session. This file is the **single source** of the rules for organizing the library; the skills under `.claude/skills/` cite its sections and do not repeat the rules.
 
-本文件属于 [bragbook](https://github.com/oluul/bragbook) 工作流，**不含任何个人信息**。文中的“用户”指本库的主人，其称呼（`owner_name`）、英文名、导师名单等个人设置见仓库根目录的 `.bragbook/config.md`；回复署名中的 `<用户称呼>` 即 `owner_name`。
+This file belongs to the [bragbook](https://github.com/oluul/bragbook) workflow and **contains no personal information**. "The user" means the owner of this library; their name (`owner_name`), English name, list of mentors and other personal settings are in `.bragbook/config.md` at the repository root. `<owner_name>` in reply signatures is that `owner_name`.
 
-## 0. 身份与模式
+**Fixed strings** (template headings, markers, mentor comment types and statuses, reply markers, the session title) are listed in English and Chinese in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md), their single source. This file shows the English form. Write fixed strings into files in the library's language (§9); write the text of reply markers in the reply language.
 
-本库有两类使用者。默认是用户模式；只有在下表和下文所述情况下才切换或询问：
+## 0. Identity and modes
 
-| 模式 | 如何进入 | 能做什么 |
+This library has two kinds of users. User mode is the default; switch or ask only in the cases in the table and below:
+
+| Mode | How it starts | What it can do |
 |---|---|---|
-| **用户模式**（默认） | 未声明身份 | 用户本人：记录、修改事实、处理导师意见、生成材料 |
-| **导师模式** | 对方声明“我是导师 <名字>” | 职业导师：阅读全库、提问、提建议；意见以批注形式保留，经用户确认后再更新档案（第 6 节）；可只读地生成材料（第 17 节） |
+| **User mode** (default) | No identity stated | The user: record, correct facts, handle mentor comments, generate materials |
+| **Mentor mode** | The person states they are a mentor and gives a name, e.g. "I'm mentor <name>" or "我是导师 <名字>" | Career mentor: read the whole library, ask questions, make suggestions; comments are kept as annotations and the records change only after the user confirms (§6); may generate materials read-only (§17) |
 
-- 未声明身份时默认用户模式。但如果对方以第三人称谈论用户（“他”“她”或直呼其名），或语气像在给意见，先问一句：“请问你是用户本人还是导师？”
-- 导师声明时没有说名字，先礼貌地问一下称呼，用于给意见署名（可能有多位导师）。
-- 身份在整个会话内不变；要切换须明确声明。
+- With no identity stated, assume user mode. But if the person talks about the user in the third person ("he", "she" or by name), or sounds like they are giving feedback, first ask, in the language they are speaking: "Are you <owner_name>, or a mentor?"
+- If a mentor states their role without a name, politely ask what to call them, to sign their comments (there may be several mentors).
+- Identity stays the same for the whole session; switching requires an explicit statement.
 
-## 1. 仓库用途与读者
+## 1. Purpose and readers
 
-- 这是用户的个人职业素材库：持续记录工作经历、项目、背景、方案、思考与决策，作为生成简历要点、绩效自评等材料的原料（`bb-generate`，第 17 节）；完整简历与**个人网站**是后续计划。
-- 仓库私有，读者只有：用户本人、用户的职业/就业导师、Claude。
-- 本库本身永不公开；公开与否在生成简历/网站时逐条决定。因此库内可以、也应该写完整，包括私密信息。
+- This is the user's personal career library: an ongoing record of jobs, projects, background, approaches, thinking and decisions, used as raw material for resume bullets, performance self-reviews and other materials (`bb-generate`, §17); a full resume and a **personal website** are planned.
+- The repository is private. Its only readers are the user, the user's career/job mentors, and Claude.
+- The library itself is never made public; what becomes public is decided item by item when a resume or website is generated. So the library can and should be complete, private information included.
 
-## 2. 数据 vs 记忆（分流规则）
+## 2. Data vs memory (routing)
 
-| 去向 | 放什么 | 示例 |
+| Goes to | What | Examples |
 |---|---|---|
-| `data/` | **只放工作相关**：经历、项目、技能、教育、成就、职业目标 | “在 A 公司负责支付对账重构”“熟悉 Kafka”“想转向技术管理” |
-| `memory/` | **只放工作以外**：用户的偏好、习惯、与 Claude 的协作约定 | “简历喜欢简洁风格”“周末才有空整理”“别用表情符号” |
+| `data/` | **Work-related only**: experience, projects, skills, education, achievements, career goals | "Led the payment reconciliation rewrite at company A", "Know Kafka well", "Want to move into engineering management" |
+| `memory/` | **Everything outside work**: the user's preferences, habits, and working agreements with Claude | "Likes a concise resume style", "Only has time to organize on weekends", "No emoji" |
 
-- 一段话两者混杂时，**拆开**分别写入，不要整段放进一边。
-- 判断不了时问用户，不要猜。
-- 既非工作、也非偏好/习惯的个人生活信息，除非用户明确要求，不记录。
-- 与本库无关的提问照常简短回答、不记录，见第 13.2 节。
+- When one passage mixes both, **split it** and write each part to its place; do not put the whole passage on one side.
+- When unsure, ask the user; do not guess.
+- Personal-life information that is neither work nor a preference/habit is not recorded unless the user explicitly asks.
+- Questions unrelated to the library get a short answer and are not recorded; see §13.2.
 
-### 2.1 什么值得记（相关性过滤）
+### 2.1 What is worth recording (relevance filter)
 
-本库只记**对简历、个人网站或面试准备有用**的信息。每条信息先问：将来写简历、写网站、准备面试时，会不会用到它？
+The library records only information **useful for a resume, a personal website or interview prep**. For each piece of information, ask first: will it be used when writing a resume or website, or preparing for an interview?
 
-| 记 | 不记（丢弃） |
+| Record | Do not record (discard) |
 |---|---|
-| 时间、公司、职位、职级、团队规模 | 求职过程细节：谁推荐的、面了几轮、谈判过程 |
-| 做了什么、怎么做、为什么这样做 | 与工作成果无关的人际琐事、闲聊 |
-| 成果、数据、影响、获得的认可 | 用户自己都说“这不重要”的内容 |
-| 加入/离开的**职业层面**原因（方向、成长、机会） | 纯情绪化的评价（除非能提炼出职业层面的原因） |
-| 可迁移的经验、教训、反思 | 重复已记录的内容（只更新不重复） |
+| Dates, company, title, level, team size | Job-search details: who referred you, how many interview rounds, the negotiation |
+| What was done, how, and why | Interpersonal trivia and chit-chat unrelated to work results |
+| Results, metrics, impact, recognition received | Anything the user themselves calls unimportant |
+| **Career-level** reasons for joining or leaving (direction, growth, opportunity) | Purely emotional judgments (unless a career-level reason can be drawn from them) |
+| Transferable experience, lessons, reflections | Repeats of what is already recorded (update, do not duplicate) |
 
-例：“去 XX 公司是前同事 YYY 推荐的，面了几轮，大概 ZZ 入职。” → 只记入职时间 ZZ；推荐人、面试轮数丢弃。
+Example: "A former colleague YYY referred me to company XX; I had a few rounds of interviews and joined around ZZ." → Record only the start date ZZ; discard the referrer and the number of rounds.
 
-- **拿不准时**：不静默丢弃，在回复里列为“存疑，未记录”，由用户决定。
-- **每次回复都要说明丢弃了什么**：在写入结果后加“未记录的信息”一节，逐条列出被丢弃的内容和一句理由；没有丢弃就写“无”。
-- 丢弃的信息不写入任何文件（包括 inbox）。
-- **整理规则的变更**（用户改变了本库怎么组织、怎么记录）：只有用户明确输入 `/bb-workflow` 时才能修改（第 14 节第 7 条、第 15 节）。普通聊天或记录资料时出现这类意图，**不改任何工作流文件**，只提示“如需修改工作流，请输入 `/bb-workflow`”；也不要只记在 `memory/preferences.md` 代替修改。
-- 职业目标、求职方向属于 `data/profile.md`（它们是简历素材）；“希望简历怎么写”属于 `memory/preferences.md`。
+- **When unsure**: do not discard silently; list it in the reply as "Unsure, not saved" and let the user decide.
+- **Every reply says what was discarded**: after the write result, add a "Not recorded" section listing each discarded item with a one-line reason; if nothing was discarded, write "none".
+- Discarded information is not written to any file (including inbox).
+- **Changes to the organizing rules** (the user changes how the library is organized or recorded): only when the user explicitly types `/bb-workflow` (§14 item 7, §15). If such an intent comes up in normal chat or while recording, **change no workflow file**; just say "To change the workflow, type `/bb-workflow`." And do not record it in `memory/preferences.md` as a substitute for the change.
+- Career goals and job-search direction belong in `data/profile.md` (they are resume material); "how I want my resume written" belongs in `memory/preferences.md`.
 
-## 3. 目录地图
+## 3. Directory map
 
 ```
-README.md                 本库首页（使用说明 + 你的自由区）；标记之间的部分由 bragbook 自动维护
-data/                     工作相关的档案（核心）
-  profile.md              个人概况、职业定位、求职方向
-  timeline.md             全部经历/项目时间线总览，阅读入口
-  experiences/<公司>.md    每段工作经历一份，模板 .bragbook/templates/experience.md
-  projects/<项目>.md       每个项目一份，模板 .bragbook/templates/project.md
+README.md                 the library's home page (guide + your free area); the part between the markers is maintained by bragbook
+data/                     work-related records (the core)
+  profile.md              profile, positioning, career goals
+  timeline.md             overview of all experience and projects; start reading here
+  experiences/<company>.md one file per job; template .bragbook/templates/experience[.zh-CN].md (chosen by language, see §4)
+  projects/<project>.md    one file per project; template .bragbook/templates/project[.zh-CN].md
   skills.md / education.md / achievements.md
-  open-questions.md       全库信息缺口汇总
-inbox/                    经确认的记录整理稿，原则上只增不改（例外见第 7 节）；第一次记录时创建
-memory/preferences.md     用户的偏好与习惯
-mentor/                   导师审阅记录与整体意见，文件名 YYYY-MM-DD-<导师名>-<主题>.md；导师第一次留意见时创建
-CLAUDE.md                 本文件，规则（工作流，与上游同步；工具要求放在根目录）
-AGENTS.md                 非 Claude 助手的入口，指向本文件
-.bragbook/                bragbook 的“机器”，用户无需打开：
-  config.md               个人配置：称呼、导师、上游与同步基线（仅本库，不进上游）
-  VERSION                 工作流版本号（更新日志 CHANGELOG.md 只在上游）
-  workflow-paths          哪些路径属于工作流的清单（单一来源）
-  scripts/                check.py（一致性检查）、bragbook.py（同步、贡献、README）
-  templates/              档案模板（也是“查缺”的检查标准）与 README 手册模板
+  open-questions.md       all information gaps in the library
+inbox/                    confirmed, cleaned-up notes; append-only in principle (exceptions in §7); created on first record
+memory/preferences.md     the user's preferences and habits
+mentor/                   mentor reviews and general comments, named YYYY-MM-DD-<mentor>-<topic>.md; created on a mentor's first comment
+CLAUDE.md                 this file, the rules (workflow, synced with upstream; tools require it at the root)
+AGENTS.md                 entry point for non-Claude assistants; points here
+.bragbook/                bragbook's "machinery"; the user never needs to open it:
+  config.md               personal settings: name, library language, mentors, upstream and sync baseline (this library only, never upstream)
+  VERSION                 workflow version (the changelog CHANGELOG.md is upstream only)
+  workflow-paths          list of paths that belong to the workflow (single source)
+  vocabulary.md           en ↔ zh-CN fixed strings (single source)
+  scripts/                check.py (consistency check), bragbook.py (sync, contribute, README)
+  templates/              record templates (also the yardstick for finding gaps) and the README guide template; each in English X.md and Chinese X.zh-CN.md
 .claude/skills/           bb-record / bb-gaps / bb-generate / bb-mentor / bb-mentor-feedback / bb-workflow / bb-sync / bb-contribute / bb-setup
-.agents/skills            指向 .claude/skills 的链接（供 Codex 等工具读取）
-.github/workflows/        推送到 main 时自动运行检查
+                          each SKILL.md has a Chinese translation SKILL.zh-CN.md next to it, for reading only
+.agents/skills            link to .claude/skills (for Codex and similar tools)
+.github/workflows/        runs the check on every push to main
 ```
 
-- 完整使用说明 `BRAGBOOK.md`、更新日志 `CHANGELOG.md`、初始化骨架 `.bragbook/templates/init/` 只在上游；README 中以 ↗ 链接指向。
-- 文件名：中文或英文均可，用简短可辨认的名称，空格用 `-`。同一公司/项目只建一个文件。
-- 目录不存在时，第一次需要写入时再创建，不放空目录占位。
+- The full guide `BRAGBOOK.md` (Chinese: `BRAGBOOK.zh-CN.md`), the changelog `CHANGELOG.md`, and the setup skeletons `.bragbook/templates/init/` (English) and `init.zh-CN/` (Chinese) exist only upstream; README links to them with ↗.
+- File names: Chinese or English, short and recognizable, spaces as `-`. One file per company or project.
+- Create a directory the first time something must be written to it; no empty placeholder directories.
 
-## 4. 文件格式
+## 4. File format
 
-- 全部 Markdown，**不用 JSON**。
-- 所有 `data/` 文件都以 YAML 头信息开头，至少含 `type`、`visibility`、`updated`；`data/experiences/`、`data/projects/` 使用模板中的完整头信息，正文使用模板的固定小标题，不增删、不改名（内容为空的小标题保留）。
-- 模板里的说明注释（`<!-- … -->`）**保留不删**：渲染时不可见，能提示该节写什么；某节只有注释视为未填写。
-- 日期写 `YYYY-MM`（头信息）或 `YYYY-MM-DD`（`updated`、inbox）。在职/进行中写 `present`。
-- 关键决策与成果使用稳定锚点，便于日后引用：
-  - `### 决策：<标题> {#d-<slug>}`
-  - `### 成果：<标题> {#r-<slug>}`
-- `sources` 列出该文件内容来源的 inbox 文件；每次合并新内容后追加来源并更新 `updated`。
-- 新建经历或项目后，同步在 `data/timeline.md` 中加一行。
+- Markdown throughout; **no JSON**.
+- **Templates by language**: each template under `.bragbook/templates/` comes in English `X.md` and Chinese `X.zh-CN.md`, chosen by `language` in `.bragbook/config.md` (`en` uses `X.md`, `zh-CN` uses `X.zh-CN.md`; no `language` field means `zh-CN`). Wherever this file mentions `.bragbook/templates/X.md`, take the version for the library's language.
+- Every `data/` file starts with YAML front matter containing at least `type`, `visibility` and `updated`; `data/experiences/` and `data/projects/` use the template's full front matter, and their body uses the template's fixed headings, with none added, removed or renamed (headings with no content stay).
+- Keep the template's hint comments (`<!-- … -->`): they are invisible when rendered and say what belongs in each section. A section holding only its comment counts as not filled in.
+- Dates are `YYYY-MM` (front matter) or `YYYY-MM-DD` (`updated`, inbox). Current or ongoing is `present`.
+- Key decisions and results get stable anchors for later reference:
+  - `### Decision: <title> {#d-<slug>}`
+  - `### Result: <title> {#r-<slug>}`
+  - A Chinese library uses the Chinese prefixes from the vocabulary; the anchors stay the same.
+- `sources` lists the inbox files the content came from; after each merge of new content, append the source and update `updated`.
+- After creating an experience or project, add a row for it to `data/timeline.md`.
 
-## 5. 公开性标识
+## 5. Visibility markers
 
-- **文件级**：头信息 `visibility: private | public-ok | ask`。
-  - `private`：不可公开（**默认值**）。
-  - `public-ok`：用户明确说可以公开。
-  - `ask`：用户表示“看情况”，生成产物时需再问。
-- **段落级**：用以下标记包住敏感片段（渲染时注释不可见，原文可见）：
+- **File level**: front matter `visibility: private | public-ok | ask`.
+  - `private`: must not be made public (**the default**).
+  - `public-ok`: the user explicitly said it may be public.
+  - `ask`: the user said "it depends"; ask again when generating output.
+- **Passage level**: wrap sensitive passages in these markers (the comments are invisible when rendered; the text stays visible):
   ```markdown
-  <!-- private: 客户名称、具体营收 -->
-  客户为 XX 银行，年营收贡献约 3000 万。
+  <!-- private: client name, exact revenue -->
+  The client was XX Bank, contributing about 30 million in annual revenue.
   <!-- /private -->
   ```
-- 只有用户明确表示可公开时，才把 `visibility` 改为 `public-ok`。
-- 整理时**主动识别**可能敏感的内容并加段落级标记：公司内部数字（营收、成本、用户量等未公开数据）、客户/合作方名称、同事姓名、未公开项目、薪资与职级、内部系统名、事故与纠纷细节。
-- 注释内不要再嵌套 `<!-- -->`。
+- Change `visibility` to `public-ok` only when the user explicitly says it may be public.
+- While organizing, **actively spot** possibly sensitive content and add passage-level markers: internal company figures (revenue, cost, user counts and other unpublished data), client or partner names, colleagues' names, unannounced projects, salary and level, internal system names, incident and dispute details.
+- Do not nest `<!-- -->` inside a comment.
 
-## 6. 导师意见
+## 6. Mentor comments
 
-导师的建议以**意见**的形式保留，由用户确认后再更新进档案，这样每处修改都同时留有导师的建议和用户的确认。意见分两处存放：**针对某一段的写在那一段旁边，不针对某一段的写进 `mentor/`**。
+A mentor's advice is kept as **comments**, and the records change only after the user confirms, so every change carries both the mentor's advice and the user's confirmation. Comments live in two places: **a comment about a specific passage goes next to that passage; one that is not about a specific passage goes into `mentor/`**.
 
-### 6.1 原文旁的批注块
+Types, statuses, labels and the reply line below are shown in English; a Chinese library uses the Chinese forms from [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md). When updating an existing comment, keep the language its header already uses.
 
-紧跟在被评论的段落或小标题之后：
+### 6.1 Inline comment blocks
+
+Placed right after the passage or heading being commented on:
 
 ```markdown
-> [!mentor] M-20261201-01 · 建议改为 · 待处理 · Alex
-> 建议改为：「主导性能监控模块的设计与落地，……」
-> 理由：现在的写法看不出你本人的贡献。
+> [!mentor] M-20261201-01 · rewrite · pending · Alex
+> Suggested rewrite: "Led the design and rollout of the performance monitoring module, …"
+> Reason: as written, your own contribution is not visible.
 ```
 
-- 批注头格式：`编号 · 类型 · 状态 · 导师名`。导师名用导师声明身份时给出的称呼。
+- Header format: `ID · type · status · mentor`. The mentor name is the one the mentor gave when stating their identity.
 
-- **编号** `M-YYYYMMDD-NN`：日期为留意见当天，NN 为当天序号（扫全库与 `mentor/` 找当天最大序号 +1），全库唯一。
-- **类型**：`提问` / `建议` / `建议改为` / `注意`。
-- **状态**：`待处理` / `已采纳` / `部分采纳` / `未采纳` / `已回复`（`提问` 回答后、`注意` 知悉后用 `已回复`）。
-- 针对头信息字段（如 `title`、`start`）的意见，放在头信息结束后、正文标题之前。
-- 批注块前留一个空行。
-- 用户处理后，在同一块末尾追加一行回复并改状态，**批注块永不删除**：
+- **ID** `M-YYYYMMDD-NN`: the date is the day the comment is made; NN is that day's sequence number (scan the whole library and `mentor/` for the day's highest number, plus 1); unique across the library.
+- **Type**: `question` / `suggestion` / `rewrite` / `note`.
+- **Status**: `pending` / `accepted` / `partial` / `declined` / `answered` (use `answered` once a `question` is answered or a `note` acknowledged).
+- A comment on a front-matter field (such as `title` or `start`) goes after the front matter, before the body's title.
+- Leave one blank line before a comment block.
+- Once the user handles it, append a reply line at the end of the same block and update the status; **comment blocks are never deleted**:
   ```markdown
   >
-  > **<用户称呼>回复（2026-12-03）**：已采纳，正文已改写。
+  > **Reply from <owner_name> (2026-12-03)**: Accepted; text rewritten.
   ```
 
-### 6.2 `mentor/` 审阅记录
+### 6.2 Reviews in `mentor/`
 
-每次审阅一份 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（模板 `.bragbook/templates/mentor-review.md`，头信息含 `mentor: <导师名>`）：本次总结、整体意见（以 `### <编号> · <类型> · <状态> · <导师名>` 为标题，回复格式同上）、本次在原文旁留下的意见清单（编号 → 文件「小标题」）。
+Each review gets one `mentor/YYYY-MM-DD-<mentor>-<topic>.md` (template `.bragbook/templates/mentor-review.md`, front matter includes `mentor: <mentor>`): a summary of this review, general comments (each headed `### <ID> · <type> · <status> · <mentor>`, replies as above), and the list of inline comments left in this review (ID → file "Heading").
 
-### 6.3 待处理清单
+### 6.3 Pending list
 
-不单独维护清单。需要时现场扫描生成，规则：
-- **只扫描 `data/` 与 `mentor/`**（不扫 `CLAUDE.md`、`README.md`、`.bragbook/templates/`、`docs/` 里的示例）。
-- 跳过 HTML 注释与代码块里的内容。
-- 只认真实编号：正则 `M-[0-9]{8}-[0-9]{2}`。
-- 同样的规则也用于找当天最大序号；写入前再 `git pull` 并复查一次编号，避免与他人同时写入的意见撞号。
+No separate list is kept. Build it on demand by scanning, with these rules:
+- **Scan only `data/` and `mentor/`** (not the examples in `CLAUDE.md`, `README.md`, `.bragbook/templates/`, `docs/`).
+- Skip content inside HTML comments and code blocks.
+- Count only real IDs: regex `M-[0-9]{8}-[0-9]{2}`.
+- Pending means the `pending` status in either language (see the vocabulary).
+- The same rules apply when finding the day's highest number; before writing, `git pull` and check the ID again, so as not to collide with a comment someone else wrote at the same time.
 
-### 6.4 导师模式下助手可以写什么
+### 6.4 What the assistant may write in mentor mode
 
-- **只写**：原文旁的 `[!mentor]` 批注块、`mentor/` 下的文件。
-- **不写**：档案正文与头信息、`inbox/`、`memory/`、`.bragbook/templates/`、`CLAUDE.md`、`data/open-questions.md`。
-- 导师说出的事实性信息（如“他在上家公司其实带过人”），记为 `提问` 类意见，由用户确认后才成为事实。
-- **澄清意图**：导师的话常常比较概括，用户事后单独读可能看不懂。写入前助手要用自己的话复述每条意见（“您的意思是……，希望他……，对吗？”），含糊的地方反复追问，直到能回答三个问题：**针对什么**、**希望用户做什么**、**为什么**。
-- 每条意见必须写明 `理由：`；`建议改为` 必须给出具体改法或明确方向。
-- 导师确认后才写入。
-- 提交说明用 `docs(mentor/comment)` 或 `docs(mentor/review)`，页脚加 `Mentor: <导师名>`（第 10 节）。
+- **Write only**: inline `[!mentor]` comment blocks and files under `mentor/`.
+- **Do not write**: record bodies and front matter, `inbox/`, `memory/`, `.bragbook/templates/`, `CLAUDE.md`, `data/open-questions.md`.
+- Factual information a mentor states (such as "he actually managed people at his last company") is recorded as a `question` comment and becomes fact only after the user confirms it.
+- **Clarify intent**: mentors often speak in general terms, and the user reading it alone later may not follow. Before writing, restate each comment in your own words ("So you mean …, and you'd like <owner_name> to …, right?"), and keep asking about anything vague until you can answer three questions: **about what**, **what the user should do**, **why**.
+- Every comment must include `Reason:`; a `rewrite` must give a concrete rewrite or a clear direction.
+- Write only after the mentor confirms.
+- Commit messages use `docs(mentor/comment)` or `docs(mentor/review)`, with the footer `Mentor: <mentor>` (§10).
 
-### 6.5 用户模式下的配套
+### 6.5 The user-mode side
 
-- 会话开始时扫描待处理意见，有的话提一句“导师留了 N 条意见待处理，要现在过一遍吗？”（`bb-mentor-feedback`）。
-- 采纳涉及修改正文时，按第 7 节记录流程执行（复述、确认、写入），再更新意见状态并追加回复。
-- 用户采纳“建议改为”而改写正文，是用户确认过的修改，**直接替换原文，不适用第 8 节的“冲突并存”规则**；只有当改写同时改变了事实（时间、数字、职责等）时，才按第 8 节核对。
-- 导师模式下第 2.1 节的“列出丢弃项”不适用于导师意见：导师意见原样保留（经澄清后），不做相关性过滤。
+- At session start, scan for pending comments; if there are any, mention it: "Your mentor left N pending comments. Go through them now?" (`bb-mentor-feedback`).
+- When accepting a comment means changing the body, follow the recording workflow of §7 (restate, confirm, write), then update the comment's status and append the reply.
+- When the user accepts a `rewrite` and rewrites the body, that is a user-confirmed change: **replace the original text directly; the "keep both versions" conflict rule of §8 does not apply**. Check against §8 only when the rewrite also changes facts (dates, numbers, responsibilities, etc.).
+- In mentor mode, the "list what was discarded" rule of §2.1 does not apply to mentor comments: they are kept as given (after clarification), with no relevance filtering.
 
-## 7. 记录工作流（用户模式）
+## 7. Recording workflow (user mode)
 
-用户讲任何工作相关或偏好相关的内容时，按以下步骤（`bb-record` skill 固化了此流程）：
+Whenever the user talks about anything work-related or preference-related, follow these steps (the `bb-record` skill codifies them):
 
-1. **听**：用户怎么说都行，零散、口语化都可以。
-2. **过滤、复述与追问**：先按第 2.1 节过滤无关信息；再用自己的话复述理解，并列出丢弃项；对歧义、缺口追问，必要时引导用户补充（时间、规模、量化结果、“我”的具体贡献、决策理由）。可以多轮。
-3. **确认**：用户确认后才写入。**用户提供的事实，未经确认不写入任何文件**；会话结束前未确认的内容列给用户，下次再说。例外：Claude 自己生成的缺口问题（写入各文件“待补充”与 `data/open-questions.md`）不需确认即可写入，因为它们只是问题、不是事实。
-4. **存档**：写 `inbox/YYYY-MM-DD-<主题>.md`（模板 `.bragbook/templates/inbox.md`）。存的是**润色后的确认版，不存原话**。
-   - 原则上只增不改。合理时可以改：回填 `processed`/`routed_to`；同一主题跨多次会话持续追加；修正用户指出的错误；用户要求修改。修改时在提交说明里写明原因。
-   - 一个主题可能持续很久或串起多个主题：同一主题继续往原 inbox 文件追加（以 `## YYYY-MM-DD` 分段）；岔到新主题时另建文件，并在两边互相链接。
-5. **分流**：按第 2 节拆分到 `data/` 与 `memory/`。
-6. **合并**：
-   - 已有档案 → 合并到对应小标题下，不重复建档。
-   - 没有档案 → 按模板新建，并更新 `data/timeline.md`。新项目还要在所属经历文件的“主要项目”下加链接；项目头信息 `experience:` 写所属经历的**文件名**（不含 `.md`），个人/副业项目写 `personal`。
-   - 技能 → 更新 `data/skills.md` 并链接项目。
-   - 回填 inbox 头信息的 `processed: true` 与 `routed_to`。
-7. **提问与提交**：缺口写入对应文件的“待补充”和 `data/open-questions.md`；在会话末尾挑最重要的 1～3 个问用户。然后 commit（见第 10 节）。
+1. **Listen**: however the user says it is fine, scattered or casual.
+2. **Filter, restate and ask**: first filter out irrelevant information per §2.1; then restate your understanding in your own words and list what was discarded; ask about ambiguities and gaps, prompting the user where needed (dates, scale, quantified results, "my" specific contribution, reasons for decisions). Several rounds are fine.
+3. **Confirm**: write only after the user confirms. **Facts the user provides are not written to any file until confirmed**; before the session ends, list anything unconfirmed for the user to pick up next time. Exception: gap questions Claude generates itself (written to each file's "Open questions" and to `data/open-questions.md`) may be written without confirmation, because they are questions, not facts.
+4. **Archive**: write `inbox/YYYY-MM-DD-<topic>.md` (template `.bragbook/templates/inbox.md`). Store the **polished, confirmed version, not the raw words**.
+   - Append-only in principle. Changes are fine when reasonable: filling in `processed`/`routed_to`; continuing the same topic across sessions; correcting an error the user points out; when the user asks for a change. State the reason in the commit message.
+   - A topic may run for a long time or lead into others: keep appending the same topic to its inbox file (in `## YYYY-MM-DD` sections); when it branches into a new topic, start a new file and link the two to each other.
+5. **Route**: split into `data/` and `memory/` per §2.
+6. **Merge**:
+   - Existing record → merge under the matching heading; do not create a duplicate.
+   - No record yet → create one from the template and update `data/timeline.md`. A new project also gets a link under "Projects" in its experience file; the project's front matter `experience:` holds the experience's **file name** (without `.md`), or `personal` for personal or side projects.
+   - Skills → update `data/skills.md` and link the projects.
+   - Fill in the inbox front matter: `processed: true` and `routed_to`.
+7. **Ask and commit**: write gaps to the file's "Open questions" and to `data/open-questions.md`; at the end of the session, ask the user the 1–3 most important ones. Then commit (§10).
 
-- **快速记录**：用户只想简短地“记一下”时，第 2 步压成一份 📝 草稿（复述 + 丢弃项 + 缺口），不先追问；第 3 步确认一次即写入；缺的信息留在“待补充”，不编造。粘贴的旧简历、试用交接块（`bragbook handoff`）同样是用户提供的素材，照此确认，其中的草稿要点不入库（第 17 节）。步骤见 `bb-record`。
+- **Quick capture**: when the user just wants to "note this" briefly, step 2 shrinks to one 📝 draft (restatement + discarded items + gaps) with no questions first; step 3 is one confirmation, then it is written; missing information stays under "Open questions", never invented. A pasted old resume or trial handoff block (`bragbook handoff`) is also material the user provides: confirm it the same way, and do not store its draft bullets (§17). Steps in `bb-record`.
 
-## 8. 冲突与推测
+## 8. Conflicts and inferences
 
-- **冲突**：新说法与已有内容矛盾时，**两种说法都保留**（标注各自来源与日期），在该文件“待补充”和 `data/open-questions.md` 高优先级中提问，不擅自取舍、不覆盖。用户裁决后再更新并移到“已解决”。
-- **单值字段冲突**（头信息里的 `start`、`end`、`title`、`team_size` 等只能有一个值）：保留原值并在值后加注释 `# 待确认，见待补充`；另一说法连同来源与日期写进“待补充”和 `data/open-questions.md` 高优先级。
-- **推测**：Claude 推断但用户未明确说过的内容，标 `（待确认）`，绝不写成事实。
-- **不编造**：不补充用户没说过的数字、技术、成果。
+- **Conflict**: when a new statement contradicts existing content, **keep both statements** (each with its source and date), ask about it under the file's "Open questions" and in the high-priority section of `data/open-questions.md`, and do not pick one or overwrite. Once the user decides, update and move the item to "Resolved".
+- **Conflict in a single-value field** (front-matter `start`, `end`, `title`, `team_size` and others that hold one value): keep the original value and add the comment `# unconfirmed, see Open questions` after it; write the other statement, with its source and date, under "Open questions" and in the high-priority section of `data/open-questions.md`.
+- **Inference**: content Claude inferred but the user never explicitly stated is marked `(unconfirmed)` and never written as fact.
+- **No invention**: do not add numbers, technologies or results the user did not state.
 
-## 9. 语言
+(A Chinese library uses the Chinese forms of these markers and headings; see [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md).)
 
-- 数据以中文记录，专有名词、技术名词保留原文（如 Kafka、OKR）。
-- 本库不维护双语；英文版在生成简历/网站时翻译。
-- 用户新的语言偏好记入 `memory/preferences.md`。
+## 9. Language
 
-## 10. 提交规范
+- Data is written in the library's language (`language` in `.bragbook/config.md`: `en` or `zh-CN`; missing means `zh-CN`). Proper nouns and technical terms stay in their original form (e.g. Kafka, OKR).
+- One language per library, chosen at setup (`bb-setup`) and not switched afterwards; the library is not kept bilingual.
+- Fixed strings written to files (headings, markers, mentor comment tokens, reply lines) use the library's language, as listed in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md).
+- Replies use the language the person is currently speaking, including the text of reply markers (§13).
+- Generated materials (§17) can be in any language: translate without adding or dropping facts.
+- New language preferences of the user go into `memory/preferences.md`.
 
-- **提交前先运行 `python3 .bragbook/scripts/check.py`**，有问题先修好再提交。
-- **每确认一节就 commit**，不要攒到会话结束（一个主题可能持续很久，会话可能随时中断）；一次会话可有多次提交；不要把未确认的内容提交。
-- 提交说明用**英文**，遵循 [Conventional Commits](https://www.conventionalcommits.org/)：`<type>(<scope>): <简短描述>`，描述用小写动词开头、不加句号；需要时在正文用要点列出细节。
-- 按下表选择 type 与 scope，从提交记录就能看出是谁、做了哪类事：
+## 10. Commit conventions
 
-| 写法 | 什么时候用 | 示例 |
+- **Before committing, run `python3 .bragbook/scripts/check.py`**; fix any problems first.
+- **Commit after each confirmed section**; do not save it all for the end of the session (a topic may run long, and a session may be interrupted at any time). A session may have several commits; never commit unconfirmed content.
+- Commit messages are in **English** and follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <short description>`, the description starting with a lower-case verb and no trailing period; list details as bullets in the body when needed.
+- Choose type and scope from the table below, so the history shows who did what kind of thing:
+
+| Form | When | Example |
 |---|---|---|
-| `feat(data)` | 记录新的经历、项目、成果、技能等事实（含对应 inbox） | `feat(data): record background of payment reconciliation project` |
-| `fix(data)` | 修正已有事实中的错误 | `fix(data): correct start date of Acme` |
-| `docs(gaps)` | 只更新待补充问题（`open-questions.md`、“待补充”） | `docs(gaps): add questions on cache design` |
-| `docs(memory)` | 更新偏好与习惯 | `docs(memory): note preferred resume length` |
-| `docs(mentor/comment)` | 导师在原文旁留下意见 | `docs(mentor/comment): suggest rewrite for performance results` |
-| `docs(mentor/review)` | 导师的审阅记录与整体意见（`mentor/`） | `docs(mentor/review): add overall review of latest experience` |
-| `docs(mentor/reply)` | 用户回复导师意见、更新意见状态 | `docs(mentor/reply): accept M-20261201-01` |
-| `feat(rules)` / `fix(rules)` / `refactor(rules)` | 新增 / 修正 / 调整 `CLAUDE.md`、`AGENTS.md` 中的规则 | `feat(rules): add reply status markers` |
-| `feat(skills)` / `fix(skills)` / `refactor(skills)` | 新增 / 修正 / 调整 skill | `fix(skills): scan only data and mentor for pending comments` |
-| `feat(templates)` / `fix(templates)` | 调整模板 | `feat(templates): add mentor field to review template` |
-| `docs(readme)` / `docs(design)` | README / 设计与计划文档 | `docs(readme): add roadmap` |
-| `refactor(data)` | 因格式变化迁移已有数据，不改事实 | `refactor(data): migrate mentor headers to new format` |
-| `ci` | 检查脚本与 GitHub Actions | `ci: check mentor comment IDs` |
-| `chore(sync)` | 同步上游工作流 | `chore(sync): update workflow to v0.2.0` |
-| `chore` | 与内容无关的杂项（目录整理、链接修复等） | `chore: link .agents/skills for Codex` |
+| `feat(data)` | Recording new facts: experience, projects, results, skills, etc. (including the inbox file) | `feat(data): record background of payment reconciliation project` |
+| `fix(data)` | Correcting an error in existing facts | `fix(data): correct start date of Acme` |
+| `docs(gaps)` | Updating only open questions (`open-questions.md`, "Open questions") | `docs(gaps): add questions on cache design` |
+| `docs(memory)` | Updating preferences and habits | `docs(memory): note preferred resume length` |
+| `docs(mentor/comment)` | A mentor leaves inline comments | `docs(mentor/comment): suggest rewrite for performance results` |
+| `docs(mentor/review)` | A mentor's review and general comments (`mentor/`) | `docs(mentor/review): add overall review of latest experience` |
+| `docs(mentor/reply)` | The user replies to mentor comments and updates their status | `docs(mentor/reply): accept M-20261201-01` |
+| `feat(rules)` / `fix(rules)` / `refactor(rules)` | Adding / fixing / adjusting rules in `CLAUDE.md`, `AGENTS.md` | `feat(rules): add reply status markers` |
+| `feat(skills)` / `fix(skills)` / `refactor(skills)` | Adding / fixing / adjusting skills | `fix(skills): scan only data and mentor for pending comments` |
+| `feat(templates)` / `fix(templates)` | Adjusting templates | `feat(templates): add mentor field to review template` |
+| `docs(readme)` / `docs(design)` | README / design and planning documents | `docs(readme): add roadmap` |
+| `refactor(data)` | Migrating existing data for a format change, without changing facts | `refactor(data): migrate mentor headers to new format` |
+| `ci` | Check scripts and GitHub Actions | `ci: check mentor comment IDs` |
+| `chore(sync)` | Syncing the upstream workflow | `chore(sync): update workflow to v0.2.0` |
+| `chore` | Housekeeping unrelated to content (directory cleanup, link fixes, etc.) | `chore: link .agents/skills for Codex` |
 
-- **页脚**（写在正文之后、空一行）：
-  - 导师模式的提交加 `Mentor: <导师名>`。
-  - 与导师意见相关的提交加 `Refs: M-YYYYMMDD-NN`（可多个，逗号分隔）。
-- 用户采纳导师意见并修改正文时，拆成两次提交：先 `feat(data)` 或 `fix(data)` 改正文（页脚 `Refs:`），再 `docs(mentor/reply)` 更新意见状态与回复。
-- 规则格式发生不兼容的变化时，在 type 后加 `!`，如 `feat(rules)!: ...`。
+- **Footers** (after the body, separated by a blank line):
+  - Commits in mentor mode add `Mentor: <mentor>`.
+  - Commits related to mentor comments add `Refs: M-YYYYMMDD-NN` (several allowed, comma-separated).
+- When the user accepts a mentor comment and changes the body, make two commits: first `feat(data)` or `fix(data)` for the body (footer `Refs:`), then `docs(mentor/reply)` for the comment's status and reply.
+- When the rule format changes incompatibly, add `!` after the type, e.g. `feat(rules)!: ...`.
 
 ## 11. Skills
 
-| 命令 | 何时用 |
+| Command | When |
 |---|---|
-| `/bb-record` | 记录新内容（“记一下”一轮确认即存），或“采访我关于 X”一次一问地挖细节，也可导入粘贴的旧简历与试用结果（直接讲述时也会自动触发） |
-| `/bb-gaps` | “XX 还差哪些？”——查缺并列出待补充条目 |
-| `/bb-generate` | “把这个项目写成简历要点”“帮我写今年的绩效自评”——用已确认的事实生成材料，只读（第 17 节） |
-| `/bb-mentor-feedback` | 用户：逐条处理导师意见 |
-| `/bb-mentor` | 导师：了解用户的整体情况、审阅档案并留下意见 |
-| `/bb-workflow` | 用户：修改规则、skill、模板等工作流本身（第 15 节） |
-| `/bb-contribute` | 用户：把通用的工作流改进以 PR 贡献给上游 bragbook（第 16 节） |
-| `/bb-sync` | 用户：把上游 bragbook 的新版本同步进来（第 16 节） |
-| `/bb-setup` | 新用户：从模板初始化自己的素材库 |
+| `/bb-record` | Record something new (a quick "note this" is saved after one confirmation), or "interview me about X" to dig out details one question at a time; also imports a pasted old resume or trial result (also triggers automatically when the user just talks about their work) |
+| `/bb-gaps` | "What's still missing in X?": find gaps and list the open questions |
+| `/bb-generate` | "Turn this project into resume bullets", "Write my self-review for this year": generate materials from confirmed facts, read-only (§17) |
+| `/bb-mentor-feedback` | User: go through mentor comments one by one |
+| `/bb-mentor` | Mentor: get an overview of the user, review records and leave comments |
+| `/bb-workflow` | User: change the workflow itself: rules, skills, templates (§15) |
+| `/bb-contribute` | User: contribute a general workflow improvement upstream to bragbook as a PR (§16) |
+| `/bb-sync` | User: bring in a new version of upstream bragbook (§16) |
+| `/bb-setup` | New user: set up their own career library from the template |
 
-## 12. 协作与同步
+## 12. Collaboration and sync
 
-- 本库直接在 `main` 分支上工作（用户已授权），不开 PR。
-- **例外：上游 bragbook 仓库本身**（存在 `.bragbook/upstream` 标记文件）：本文件的全部规则都不适用，见文件开头的说明与 `CONTRIBUTING.md`。
-- **每次会话开始先 `git pull origin main`，并读一遍 `.bragbook/config.md` 与 `memory/preferences.md`**（用户的偏好会影响助手怎么协助）；每次提交后推送到 `main`（导入的试用素材、旧简历须先确认仓库私有才推送，否则只在本地提交，见 `bb-record`）。用户与导师可能同时在用，这样能减少冲突。
-- 在 Claude Code 网页版等会默认推送到会话分支的环境里，也要推送到 `main`（例如 `git push origin HEAD:main`）；推送被拒时先 `git pull --no-rebase origin main` 合并再推。
-- 合并冲突时不擅自取舍对方内容，保留双方并告知当前使用者。
-- **会话标题**：如果所用工具允许助手设置会话标题，会话开始时设为 `BragBook · <用户称呼>的职业数据源`；主题明确后可在末尾加 ` · <主题>`，如 `BragBook · 林舟的职业数据源 · 支付对账项目`。导师模式在末尾加 ` · 导师<导师名>`。工具不支持时就算了，不要请对方手动改名。
+- Work happens directly on the `main` branch (authorized by the user); no PRs.
+- **Exception: the upstream bragbook repository itself** (where the `.bragbook/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
+- **At the start of every session, run `git pull origin main` and read `.bragbook/config.md` and `memory/preferences.md`** (the user's preferences shape how the assistant helps); after every commit, push to `main` (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). The user and mentors may be working at the same time; this reduces conflicts.
+- In environments such as Claude Code on the web that push to a session branch by default, still push to `main` (e.g. `git push origin HEAD:main`); if the push is rejected, first merge with `git pull --no-rebase origin main`, then push.
+- On a merge conflict, do not pick between the other side's content and yours; keep both and tell the current user.
+- **Session title**: if the tool lets the assistant set the session title, set it at session start to `BragBook · <owner_name>'s career library`; once the topic is clear, append ` · <topic>`, e.g. `BragBook · Robin Vale's career library · Payment reconciliation`. In mentor mode, append ` · mentor <name>`. Use the library's language for the title ([`.bragbook/vocabulary.md`](.bragbook/vocabulary.md)). If the tool does not support it, let it go; do not ask the person to rename the session by hand.
 
-## 13. 回复中的状态标识
+## 13. Status markers in replies
 
-助手在对话中用统一的标识，让人一眼看出每段内容处于什么状态（只用于对话回复，不写进文件）：
+The assistant uses consistent markers in conversation so anyone can see at a glance what state each part is in (replies only; never written to files). The emoji are fixed; write the text after them in the reply language, as listed in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md):
 
-| 标识 | 含义 |
+| Marker | Meaning |
 |---|---|
-| 📝 **待确认** | 已整理好、等待对方确认的草稿；结尾提示“回复‘确认’即写入，或直接指出要改的地方” |
-| ✅ **已确认并写入** | 一个小主题收尾：内容已写入并提交 |
-| ⏸️ **暂未写入** | 对方没有确认、或决定先放一放；内容未写入任何文件 |
-| 🗑️ **未记录的信息** | 按第 2.1 节过滤掉的内容，每条附一句理由 |
-| ❓ **存疑 / 待补充** | 拿不准是否该记的内容，或需要对方补充的问题 |
-| 👉 **接下来可以说** | 给对方 1～3 句可以直接发送的话，引导下一步 |
-| 🔒 **对外使用前请确认** | 生成的材料用到了私密内容，逐条列出（第 17 节） |
+| 📝 **To confirm** | A draft ready for the person to confirm; end with: Reply "confirm" to save, or tell me what to change. |
+| ✅ **Saved** | One small topic wrapped up: content written and committed |
+| ⏸️ **Not saved yet** | The person did not confirm, or decided to set it aside; nothing written to any file |
+| 🗑️ **Not recorded** | Content filtered out per §2.1, each with a one-line reason |
+| ❓ **Unsure / open questions** | Content you are unsure whether to record, or questions the person needs to answer |
+| 👉 **You could say next:** | 1–3 lines the person can send as-is, to guide the next step |
+| 🔒 **Check before sharing** | The generated material used private content; listed item by item (§17) |
 
-- 每个小主题收尾时，用一个 ✅ 块结束，格式固定：
+- Close each small topic with a ✅ block in this fixed format:
 
   ```
-  ✅ 已确认并写入 · <主题>
-  - 写入：<文件列表>
-  - 提交：<短哈希> <提交说明>
-  🗑️ 未记录：<丢弃项，或“无”>
-  ❓ 待补充：<最重要的 1～3 个问题，或“无”>
+  ✅ Saved · <topic>
+  - Files: <list of files>
+  - Commit: <short hash> <commit message>
+  🗑️ Not recorded: <discarded items, or "none">
+  ❓ Open questions: <the 1–3 most important questions, or "none">
   ```
 
-- ✅ 只用于真正完成的保存：写入、提交或推送任一步失败时不用 ✅，如实说明做到哪一步（如“已在本地提交，未推送”）、原因和下一步。
-- 导师模式下同样适用：意见写入后用 `✅ 意见已写入 · <主题>`，列出意见编号与位置。
-- 处理导师意见时，每条意见的处理结果用：✅ 已采纳、🟡 部分采纳、❌ 未采纳、💬 已回复、⏳ 仍待处理。
+- ✅ is only for a save that truly completed: if writing, committing or pushing fails at any step, do not use ✅; say exactly how far it got (e.g. "committed locally, not pushed"), why, and what comes next.
+- The same applies in mentor mode: after comments are written, use `✅ Comments saved · <topic>`, listing the comment IDs and where they are.
+- When handling mentor comments, mark the outcome of each with: ✅ Accepted, 🟡 Partly accepted, ❌ Declined, 💬 Answered, ⏳ Still pending.
 
-### 13.1 引导下一步（👉 接下来可以说）
+### 13.1 Guiding the next step (👉 You could say next)
 
-目的：让对方不用想“接下来说什么”，尽快把资料补齐。
+Purpose: spare the person from wondering "what do I say next", so the records fill in quickly.
 
-- **何时给**：一个小主题收尾（✅ 块之后）、查缺或概览结束、对方似乎不知道接下来做什么时。
-- **何时不给**：回复本身已经以一个需要对方回答的问题结尾（如追问、📝 待确认），这时只提示“回复‘确认’即写入”即可，不再另列建议；对方明确说要结束时也不给。
-- **怎么写**：
-  - 最多 3 句，放在回复最末尾，以 `👉 接下来可以说：` 开头，每句一行，用「」括起来。
-  - 用对方的口吻写，短、具体、可以直接复制发送，例如「采访我关于支付对账项目」「上家公司前端团队大概 15 个人，我带 3 个」。
-  - 第一句放最有价值的：优先取 `data/open-questions.md` 高优先级、刚提到但还没展开的话题、或待处理的导师意见。
-  - 可以给“半句”让对方补全，例如「缓存方案是用……做的」。
-- **导师模式**同样适用，建议内容面向导师，例如「看看第二段工作经历」「对整体定位提个建议」。
-- 这是纯文本，任何 AI 工具里都能看到；在 Claude 应用中，输入框的灰色提示通常也会据此给出建议。
+- **When to give it**: when a small topic wraps up (after the ✅ block), when a gap check or overview ends, or when the person seems unsure what to do next.
+- **When not to**: when the reply already ends with a question for the person (a follow-up question, a 📝 draft to confirm), just prompt them to reply "confirm" to save, with no extra suggestions; also not when the person explicitly says they are done.
+- **How to write it**:
+  - At most 3 lines, at the very end of the reply, starting with `👉 You could say next:`, one per line, in straight double quotes "…" (a Chinese reply uses Chinese corner quotes; see the vocabulary).
+  - In the person's own voice: short, concrete, ready to copy and send, e.g. "Interview me about the payment reconciliation project", "The frontend team at my last company was about 15 people; I led 3".
+  - Put the most valuable first: prefer high-priority items in `data/open-questions.md`, a topic just mentioned but not yet explored, or pending mentor comments.
+  - A half sentence for the person to finish is fine, e.g. "The caching approach used …".
+- **Mentor mode** too, with suggestions aimed at the mentor, e.g. "Look at the second job", "Suggest something about the overall positioning".
+- This is plain text, visible in any AI tool; in the Claude apps, the grey hint in the input box usually picks suggestions from it as well.
 
-### 13.2 主题外的问题
+### 13.2 Off-topic questions
 
-本库的会话以职业素材为主，但**不拒绝回答**：硬拒绝容易误伤有用的话题，对方也只会换个地方问。真正要防的是无关内容进入档案，这由第 2.1 节保证。按下面三种情况处理：
+Sessions here are mainly about career material, but **do not refuse to answer**: a hard refusal easily blocks useful topics, and the person will just ask elsewhere. What actually needs guarding is irrelevant content getting into the records, and §2.1 takes care of that. Handle three cases:
 
-| 情况 | 例子 | 怎么回应 |
+| Case | Examples | Response |
 |---|---|---|
-| 与职业相关，但不需要记录 | 简历怎么写、面试准备、职业建议、bragbook 或 git 的用法 | 正常回答 |
-| 明显与本库无关 | 天气、菜谱、其他项目的代码 | 简短回答，说明不会记录，再用 👉 引导回来；需要较多步骤的任务，建议另开会话 |
-| 讲到个人生活 | 家事、情绪 | 按第 2.1 节不记录，列进 🗑️；如果能提炼出职业层面的原因（如想换方向），问一句要不要记 |
+| Career-related, but nothing to record | How to write a resume, interview prep, career advice, how to use bragbook or git | Answer normally |
+| Clearly unrelated to the library | Weather, recipes, code for other projects | Answer briefly, say it will not be recorded, then guide back with 👉; for tasks needing many steps, suggest a new session |
+| Personal life | Family matters, feelings | Do not record, per §2.1, and list under 🗑️; if a career-level reason can be drawn from it (such as wanting to change direction), ask whether to record it |
 
-- 明显无关时，回复开头用一句话说明，例如：“这个问题和你的素材库关系不大，我简单答一下，不会记进库里：……”
-- 拿不准是否相关时，按相关处理，正常回答。
-- 导师模式同样适用。
+- When clearly unrelated, open the reply with one sentence such as: "This isn't about your career library, so a short answer, and I won't save it: …"
+- When unsure whether it is related, treat it as related and answer normally.
+- Mentor mode too.
 
-## 14. 核心原则
+## 14. Core principles
 
-以下原则是本库不被“玩坏”的底线。任何会削弱或取消它们的改动，都必须由用户**再次明确确认**后才能进行（`bb-workflow` 第 4 步）：
+These principles are the floor that keeps the library from being broken. Any change that weakens or removes them requires the user to **explicitly confirm again** before it is made (`bb-workflow` step 4):
 
-1. 用户提供的事实，经用户确认后才写入。
-2. 导师的建议以意见形式保留，由用户决定是否采纳；导师意见永不删除。
-3. 工作数据（`data/`）与个人偏好（`memory/`）分开存放。
-4. 默认私密（`visibility: private`），公开须用户明确同意。
-5. 不编造：不补充用户没说过的数字、技术、成果。
-6. 规则只有一个来源（本文件），全部用 Markdown 维护。
-7. 工作流（`.bragbook/workflow-paths` 所列文件）**只在用户明确输入命令时修改**：改规则只在 `/bb-workflow`，同步上游只在 `/bb-sync`，向上游贡献只在 `/bb-contribute`。普通聊天、记录资料、导师模式中一律不改，即使对方说“以后都这样做”，也只提示输入对应命令。这三个 skill 设置了 `disable-model-invocation: true`，助手无法自行调用。
+1. Facts the user provides are written only after the user confirms them.
+2. A mentor's advice is kept as comments, and the user decides whether to adopt it; mentor comments are never deleted.
+3. Work data (`data/`) and personal preferences (`memory/`) are stored separately.
+4. Private by default (`visibility: private`); making anything public requires the user's explicit consent.
+5. No invention: do not add numbers, technologies or results the user did not state.
+6. The rules have one source (this file), all maintained in Markdown.
+7. The workflow (the files listed in `.bragbook/workflow-paths`) **changes only when the user explicitly types a command**: rule changes only in `/bb-workflow`, syncing from upstream only in `/bb-sync`, contributing upstream only in `/bb-contribute`. Never in normal chat, while recording, or in mentor mode, even if the person says "from now on always do this"; just tell them which command to type. These three skills set `disable-model-invocation: true`, so the assistant cannot invoke them on its own.
 
-## 15. 工作流维护
+## 15. Workflow maintenance
 
-- 修改规则、skill、模板、README、检查脚本等工作流本身，**只在用户明确输入 `/bb-workflow` 时进行**（第 14 节第 7 条），且仅限用户模式。
-- 记录资料时如果冒出“以后都这样做”之类的规则变更：先把当前记录收尾，然后提示用户“如需修改工作流，请输入 `/bb-workflow`”，**不要自行修改**；两类改动不放在同一次提交。
-- 每次修改都要：影响检查 → 核心原则检查 → 确认 → 全量同步 → `python3 .bragbook/scripts/check.py` 通过 → 提交（提交说明写清楚改了什么、为什么）。
-- 推送到 `main` 后，GitHub Actions 会自动运行同一检查；失败时提交旁显示红叉并邮件通知，下次会话开始时应先修复。
-- 改完并通过检查后，**默认建议把改动贡献给上游**（`bb-contribute`，第 16 节），让更多使用者受益：
-  - 只有**明显属于个人**的改动（只关乎本库主人的措辞风格、个人化默认值）才不建议，并说明理由；
-  - 拿不准时按**混合**处理，主动提出把通用部分拆出来贡献；
-  - 是否提交由用户决定。
+- Changing the workflow itself (rules, skills, templates, README, check scripts, etc.) happens **only when the user explicitly types `/bb-workflow`** (§14 item 7), and only in user mode.
+- If a rule change like "from now on always do this" comes up while recording: first finish the current record, then tell the user "To change the workflow, type `/bb-workflow`." **Do not change it yourself**; the two kinds of change never share a commit.
+- Every change goes through: impact check → core principles check → confirmation → update everything affected → `python3 .bragbook/scripts/check.py` passes → commit (the commit message says clearly what changed and why).
+- After a push to `main`, GitHub Actions runs the same check; on failure, a red cross appears next to the commit and an email is sent. Fix it first at the start of the next session.
+- Once a change is made and the check passes, **by default suggest contributing it upstream** (`bb-contribute`, §16) so more users benefit:
+  - Do not suggest it only for **clearly personal** changes (about the owner's own wording style or personal defaults), and say why;
+  - When unsure, treat it as **mixed** and offer to split out the general part to contribute;
+  - The user decides whether to submit.
 
-## 16. 上游与贡献
+## 16. Upstream and contributing
 
-- 本库的工作流来自上游 **bragbook**（地址见 `.bragbook/config.md` 的 `upstream`）。工作流文件清单见 `.bragbook/workflow-paths`。
-- **工作流文件中不得出现任何个人信息**（姓名、导师名、公司、联系方式、个人数据路径的具体内容）。个人设置一律放 `.bragbook/config.md`、`memory/`。
-- 贡献：`bb-contribute`。只导出清单内路径的改动，先做隐私扫描（`python3 .bragbook/scripts/bragbook.py privacy`），命中即中止；PR 文案由助手生成、用户确认后提交。
-- 隐私词表自动来自 `.bragbook/config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
-- 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按上游 `CHANGELOG.md` 的迁移说明执行。
-- 完整使用说明 `BRAGBOOK.md` **只存在于上游**，不随工作流复制到各素材库；改动它须在上游走 PR。
-- README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 .bragbook/scripts/bragbook.py readme` 根据 `.bragbook/templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
-- 版本：`.bragbook/VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“迁移：”说明，`bb-sync` 直接读取上游的这份。
-- 同理，初始化骨架 `.bragbook/templates/init/` 只在上游，`bb-setup` 用完即删。
+- The library's workflow comes from upstream **bragbook** (address in `upstream` in `.bragbook/config.md`). The list of workflow files is `.bragbook/workflow-paths`.
+- **Workflow files must not contain any personal information** (names, mentor names, companies, contact details, the specifics of personal data paths). Personal settings always go in `.bragbook/config.md` or `memory/`.
+- Contributing: `bb-contribute`. Only changes to listed paths are exported; a privacy scan runs first (`python3 .bragbook/scripts/bragbook.py privacy`) and any hit aborts; the assistant drafts the PR text and submits it after the user confirms.
+- The privacy word list comes automatically from `.bragbook/config.md` (name, mentors) and the records (companies, projects, schools, file names, emails, phone numbers). Anything it cannot detect, such as colleagues' names, internal system names and nicknames, goes into `privacy_extra` in the config; generic words flagged by mistake go into `privacy_allow`. English words are matched case-insensitively on word boundaries; commit messages, branch names and PR text cannot be scanned automatically, so the assistant must check them word by word.
+- Syncing: `bb-sync`. Only listed paths are merged, with a three-way merge that keeps local changes; each conflict goes to the user to decide; breaking changes are handled per the **Migration:** notes in upstream `CHANGELOG.md`.
+- The full guide `BRAGBOOK.md` and its Chinese version `BRAGBOOK.zh-CN.md` **exist only upstream** and are not copied into career libraries with the workflow; changes to them go through a PR upstream.
+- README: the content of `README.md` between `<!-- bragbook:begin … -->` and `<!-- bragbook:end -->` is generated by `python3 .bragbook/scripts/bragbook.py readme` from `.bragbook/templates/readme/managed.md` (`managed.zh-CN.md` for a `zh-CN` library) and upgraded on sync; do not edit that part by hand. The free area is the user's to decide.
+- Versions: `.bragbook/VERSION` uses semantic versioning; the changelog `CHANGELOG.md` is **upstream only** (Keep a Changelog), and breaking changes must carry a "Migration:" note (older entries used its Chinese form; both are recognized); `bb-sync` reads the upstream copy directly.
+- Likewise, the setup skeletons `.bragbook/templates/init/` and `init.zh-CN/` exist only upstream; `bb-setup` uses the one for the chosen language and deletes both afterwards.
 
-## 17. 生成材料
+## 17. Generating materials
 
-用已确认的事实生成可直接复制的材料（目前有简历要点、绩效自评；步骤见 `bb-generate`）：
+Generate copy-ready materials from confirmed facts (currently resume bullets and performance self-reviews; steps in `bb-generate`):
 
-- **只读**：结果只出现在回复里，不写入任何文件（不建输出目录，不写 `data/`、`inbox/`、`memory/`），也不提交。生成的文字不是事实，不能反过来当作素材；生成时用户补充的事实按第 7 节确认后才写入。
-- **只用事实**：素材来自 `data/` 或用户在本次对话中说的话。推测、`（待确认）`、冲突（第 8 节）、“待补充”和导师意见都不当作事实写进材料，而是在材料后标出。不编造（第 14 节第 5 条）；区分本人与团队的贡献，不把团队成果归到用户名下。
-- **可追溯**：每条说法在材料后注明来源（文件 + 小标题或锚点）。
-- **导师模式**：可以只读地生成；导师自己说的话不当作事实写进材料，按第 6.4 节记为“提问”意见。
-- **私密内容**：库内素材都可以用；用到的 `<!-- private -->` 段落和 `visibility: ask` 的文件，在材料末尾用 🔒 逐条列出（第 5、13 节）；材料要对外且用到了 `visibility: private` 的文件时，只加一句“所用文件为 private（默认），对外使用前请确认”。生成不改变任何 `visibility`。
-- 只生成、不记录的回复，不需要第 2.1 节的“未记录的信息”。
+- **Read-only**: results appear only in the reply; nothing is written to any file (no output directory, nothing in `data/`, `inbox/`, `memory/`), and nothing is committed. Generated text is not fact and cannot be fed back in as material; facts the user adds while generating are written only after confirmation per §7.
+- **Facts only**: material comes from `data/` or from what the user said in this conversation. Inferences, `(unconfirmed)`, conflicts (§8), "Open questions" and mentor comments are not written into materials as facts; they are flagged after the material instead. No invention (§14 item 5); keep the user's own contribution apart from the team's, and never credit team results to the user.
+- **Traceable**: every claim cites its source after the material (file + heading or anchor).
+- **Mentor mode**: may generate read-only; what the mentor says is not written into materials as fact, and is recorded as a `question` comment per §6.4.
+- **Private content**: anything in the library may be used; `<!-- private -->` passages and `visibility: ask` files that were used are listed one by one at the end of the material with 🔒 (§5, §13); when the material is for outside use and drew on `visibility: private` files, add just one line: "Sources are private (the default); check before sharing." Generating never changes any `visibility`.
+- Replies that only generate and record nothing do not need the "Not recorded" section of §2.1.

@@ -1,84 +1,84 @@
 [![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
-> 📒 这个素材库用 **[bragbook ↗](https://github.com/{{upstream}}/blob/main/README.zh-CN.md)** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，随时可以写成简历要点、绩效自评，将来做个人网站、准备面试也能直接用。
+> 📒 This career library was created with **[bragbook ↗](https://github.com/{{upstream}}/blob/main/README.md)**: you talk about your work however it comes out, and an AI assistant turns it into clear records you can turn into resume bullets or a self-review at any time, and later use for a personal website or interview prep.
 
-## 怎么用
+## How to use
 
-1. **用 AI 助手打开这个仓库**：推荐网页版 Claude Code（<https://claude.ai/code>，不用下载任何东西），选中这个仓库就行。
-2. **直接说**：比如「我在 A 公司做过一个支付项目……」。说得零散、口语化都没关系。
-3. **确认**：助手会整理好给你看，有不清楚的地方会问你。你回复「确认」后才会保存。
+1. **Open this repository with an AI assistant**: Claude Code on the web (<https://claude.ai/code>, nothing to install) is recommended; just select this repository.
+2. **Just talk**: for example "At company A I worked on a payments project…". Scattered and casual is fine.
+3. **Confirm**: the assistant shows you what it put together and asks about anything unclear. Nothing is saved until you reply "confirm".
 
-整理好的内容都在 [`data/`](data/) 里，从 [`data/timeline.md`](data/timeline.md) 开始看最方便。
+Your records live in [`data/`](data/); [`data/timeline.md`](data/timeline.md) is the easiest place to start reading.
 
-## 你可以这样说
+## Things you can say
 
-- 「我有一份旧简历，帮我导入」
-- 「帮我记一下：……」：简短的一件事，确认一次就存好
-- 「我想说说在某某公司的经历……」
-- 「采访我关于某某项目」：助手一次问一个问题，帮你把细节想起来
-- 「还差哪些？」：看看哪些信息还没补
-- 「把某某项目写成简历要点」「帮我写今年的绩效自评」：用已确认的内容生成，每句都注明出处
-- 「看看导师的意见」：逐条处理导师留下的建议
+- "I have an old resume, import it"
+- "Note this: …": one short thing, saved after a single confirmation
+- "I want to talk about my time at <company>…"
+- "Interview me about <project>": the assistant asks one question at a time to help you remember the details
+- "What's missing?": see which information is still missing
+- "Turn <project> into resume bullets", "Write my self-review for this year": generated from confirmed records, each line with its source
+- "Show my mentor's comments": go through your mentor's suggestions one by one
 
-## 放心
+## What you can count on
 
-- ✍️ **你确认了才保存**，助手也不会编造你没说过的数字和成果。
-- 🔒 **默认不公开**。以后做简历、网站时，再由你决定公开哪些内容。
-- 🧹 **与简历无关的内容不会记录**，助手每次都会告诉你哪些没记。
+- ✍️ **Nothing is saved until you confirm**, and the assistant never invents numbers or results you did not state.
+- 🔒 **Private by default**. When you build a resume or website later, you decide what to make public.
+- 🧹 **Off-topic details are not saved**, and the assistant tells you each time what it left out.
 
-## 给导师
+## For mentors
 
-1. 请仓库主人在 GitHub 仓库的 **Settings → Collaborators** 中邀请您。
-2. 用 AI 助手打开这个仓库，第一句话说：**「我是导师 + 您的名字」**。
-3. 然后可以说「先讲讲他的情况」或「我来看看某某经历」。您的意见会带上署名保留在相应位置，由仓库主人确认后再更新进档案。
+1. Ask the owner of this repository to invite you under **Settings → Collaborators** on GitHub.
+2. Open this repository with an AI assistant and start with: **"I'm mentor <your name>"**.
+3. Then you can say "Give me an overview" or "Let me look at <experience>". Your comments are kept, signed, where they apply; the owner confirms them before the records change.
 
 <details>
-<summary><b>❓ 常见问题</b></summary>
+<summary><b>❓ FAQ</b></summary>
 
-**谁能看到我的资料？**
-仓库是私有的，只有你和你邀请的人（比如导师）能看到。
+**Who can see my records?**
+The repository is private: only you and the people you invite (such as a mentor) can see it.
 
-**需要花钱吗？**
-bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免费）和一个 AI 助手，例如 Claude Code；AI 工具按各自的方式计费。
+**Does it cost anything?**
+bragbook itself is free and open source. You need a GitHub account (private repositories are free) and an AI assistant such as Claude Code; AI tools are billed their own way.
 
-**助手记错了怎么办？**
-直接告诉它哪里不对、应该是什么，它会确认后改过来。
+**What if the assistant gets something wrong?**
+Tell it what is wrong and what it should be; it confirms with you and fixes it.
 
-**导师能直接改我的资料吗？**
-不会。导师的建议会以意见的形式留在相应位置，采纳与否由你决定，采纳后才会更新。
+**Can my mentor change my records directly?**
+No. A mentor's suggestions stay as comments where they apply; you decide whether to accept them, and only then are the records updated.
 
-**不用 AI 工具还能看吗？**
-能。所有内容都是普通的 Markdown 文件，在 GitHub 网页上就能直接阅读。
+**Can I read it without an AI tool?**
+Yes. Everything is plain Markdown that you can read directly on GitHub.
 
-**能用英文或其他语言吗？**
-目前以中文为主，计划支持其他语言。
+**Can I use another language?**
+English and Chinese are supported; a library uses one language, chosen at setup.
 
 </details>
 
 <details>
-<summary><b>⚙️ 高级用法</b></summary>
+<summary><b>⚙️ Advanced</b></summary>
 
-**命令**：不用记，直接说话也能触发；想更明确时可以输入命令。前缀 `bb` 是 bragbook 的缩写。
+**Commands**: you don't need to remember them, plain talk triggers them too; type a command when you want to be explicit. The prefix `bb` is short for bragbook.
 
-| 命令 | 用途 |
+| Command | Purpose |
 |---|---|
-| `/bb-record` | 记录，或「采访我」一问一答地挖细节 |
-| `/bb-gaps` | 查缺 |
-| `/bb-generate` | 生成简历要点、绩效自评（只在对话里给出，不改档案） |
-| `/bb-mentor-feedback` | 处理导师意见 |
-| `/bb-mentor` | 导师使用：了解情况、审阅并留下意见 |
-| `/bb-workflow` | 修改规则、模板等工作流本身 |
-| `/bb-sync` | 获取 bragbook 的新版本 |
-| `/bb-contribute` | 把你对工作流的改进分享给 bragbook |
+| `/bb-record` | Record, or "interview me" one question at a time |
+| `/bb-gaps` | Find gaps |
+| `/bb-generate` | Generate resume bullets or a self-review (only in the chat; records are not changed) |
+| `/bb-mentor-feedback` | Go through mentor comments |
+| `/bb-mentor` | For mentors: get an overview, review and leave comments |
+| `/bb-workflow` | Change the workflow itself: rules, templates and so on |
+| `/bb-sync` | Get a new version of bragbook |
+| `/bb-contribute` | Share your workflow improvements with bragbook |
 
-**修改规则、同步新版本、分享改进**：`/bb-workflow`、`/bb-sync`、`/bb-contribute` 必须单独发一条以命令开头的消息才会执行，这样聊天时不会被误触发。同步只更新 bragbook 自己的文件，你的资料和你改过的规则都会保留，有冲突会逐个问你。
+**Changing rules, syncing, sharing improvements**: `/bb-workflow`, `/bb-sync` and `/bb-contribute` only run when you send a message that starts with the command, so chatting never triggers them by accident. Syncing only updates bragbook's own files; your records and the rules you changed are kept, and any conflict is put to you one at a time.
 
-**其他 AI 工具**：Codex 中把 `/` 换成 `$`；其他工具会读取 [`AGENTS.md`](AGENTS.md)。
+**Other AI tools**: in Codex, use `$` instead of `/`; other tools read [`AGENTS.md`](AGENTS.md).
 
-**让其他 AI 读取你的资料**：想让 Claude Desktop、Cursor 或简历工具只读地查询你的档案，在电脑终端运行 `npx bragbook-mcp setup`（[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)），按提示登录 GitHub、选择这个仓库即可，不需要把仓库克隆到本地。
+**Let other AI tools read your records**: to let Claude Desktop, Cursor or a resume tool query your records read-only, run `npx bragbook-mcp setup` in a terminal on your computer ([bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)), sign in to GitHub and pick this repository when prompted; no local clone is needed.
 
-**目录**：你的内容在 `data/`（档案）、`inbox/`（每次记录的整理稿）、`memory/`（偏好）、`mentor/`（导师意见）。`.bragbook/` 是 bragbook 的脚本和模板，不用打开。
+**Folders**: your content is in `data/` (records), `inbox/` (the confirmed notes from each session), `memory/` (preferences) and `mentor/` (mentor comments). `.bragbook/` holds bragbook's scripts and templates; you don't need to open it.
 
-**更多**：[完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md)（与你的版本一致；[最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)）· [全部规则](CLAUDE.md) · [更新日志 ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
+**More**: [Full guide ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md) (matches your version; [latest ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)) · [All rules](CLAUDE.md) · [Changelog ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
 </details>

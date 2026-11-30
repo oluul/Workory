@@ -1,21 +1,23 @@
 ---
 name: bb-mentor-feedback
-description: 帮用户逐条处理导师留下的意见（采纳、部分采纳、不采纳或回答提问），并更新状态与回复。当用户说“看看导师的意见/处理导师批注/导师说了什么”时使用，或会话开始发现有待处理意见时提议使用。仅限用户模式。
+description: Help the user go through comments their mentor left, one by one (accept, partly accept, decline, or answer a question), and update each comment's status and reply. Use when the user, in any language, asks to see, handle or respond to their mentor's comments or feedback, or asks what the mentor said; also offer it when pending comments are found at session start. User mode only.
 ---
 
-# bb-mentor-feedback：处理导师意见
+# bb-mentor-feedback: handle mentor comments
 
-规则来源：仓库根目录 `CLAUDE.md`（第 6、7 节）。
+Rules: `CLAUDE.md` at the repository root (§6, §7).
 
-## 步骤
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`). When updating an existing comment, keep the language its header already uses (CLAUDE.md §6).
 
-1. **确认身份与同步**：确认是用户模式（CLAUDE.md 第 0 节）；`git pull origin main`。
-2. **生成清单**：按 CLAUDE.md 第 6.3 节的扫描规则（只扫 `data/` 与 `mentor/`、跳过注释与代码块、只认真实编号），找出状态为 `待处理` 的批注头与 `mentor/` 中的 `###` 标题。按文件分组列出：编号、类型、一句话摘要。先给出总数，并附导师最近一次审阅记录的“总结”摘要。
-3. **逐条处理**（一次一条，用户可以跳过或随时停）：
-   - 展示意见全文与它评论的原文段落。
-   - **提问**：用户回答 → 有价值的信息按 `bb-record` 流程（过滤、复述、确认、写入）进档案 → 状态改 `已回复`。
-   - **建议 / 建议改为**：用户决定采纳、部分采纳或不采纳。采纳或部分采纳且涉及正文修改时，按 `bb-record` 流程复述改后内容、确认后**直接替换原文**（这是用户确认的修改，不适用 CLAUDE.md 第 8 节的冲突并存规则；改写若同时改变事实，才按第 8 节核对） → 状态改 `已采纳` / `部分采纳`。不采纳时问一句理由（可选）→ 状态改 `未采纳`。
-   - **注意**：用户知悉或回应 → 状态改 `已回复`。
-   - 追加回复：原文旁的批注块要在块内追加以 `>` 开头的两行（一行 `>` 空行，一行 `> **<用户称呼>回复（YYYY-MM-DD）**：…`），否则回复会跑到引用块外；`mentor/` 中的 `###` 条目直接在条目末尾加一行 `**<用户称呼>回复（YYYY-MM-DD）**：…`。同时修改头部状态。**不删除意见。**
-4. **提交**：每处理完一条（或一小批）即 commit，改正文用 `feat(data)`/`fix(data)`，更新状态与回复用 `docs(mentor/reply)`，页脚都加 `Refs: <编号>`（CLAUDE.md 第 10 节），推送到 `main`。每条处理结果用 ✅ / 🟡 / ❌ / 💬 / ⏳ 标识（第 13 节）。
-5. **收尾**：汇总已处理 / 剩余条数；按 CLAUDE.md 第 2.1 节列出本次未记录的信息。
+## Steps
+
+1. **Confirm identity and sync**: make sure this is user mode (CLAUDE.md §0); `git pull origin main`.
+2. **Build the list**: using the scan rules of CLAUDE.md §6.3 (scan only `data/` and `mentor/`, skip comments and code blocks, count only real IDs), find comment headers and `###` headings in `mentor/` whose status is `pending`. List them grouped by file: ID, type, one-line summary. Give the total first, plus a short summary of the "Summary" in the mentor's most recent review.
+3. **Handle them one at a time** (the user can skip or stop at any time):
+   - Show the full comment and the passage it comments on.
+   - **question**: the user answers → useful information goes into the records through the `bb-record` flow (filter, restate, confirm, write) → status `answered`.
+   - **suggestion / rewrite**: the user decides to accept, partly accept, or decline. When accepting or partly accepting changes the body, restate the revised content through the `bb-record` flow and, after confirmation, **replace the original text directly** (this is a user-confirmed change, so the keep-both conflict rule of CLAUDE.md §8 does not apply; check against §8 only if the rewrite also changes facts) → status `accepted` / `partial`. When declining, ask for a reason (optional) → status `declined`.
+   - **note**: the user acknowledges or responds → status `answered`.
+   - Appending a reply: for an inline comment block, append two lines starting with `>` inside the block (one line with just `>`, one line `> **Reply from <owner_name> (YYYY-MM-DD)**: …`), otherwise the reply falls outside the quote block; for a `###` entry in `mentor/`, add one line `**Reply from <owner_name> (YYYY-MM-DD)**: …` at the end of the entry. Update the status in the header too. **Never delete a comment.**
+4. **Commit**: commit after each comment (or small batch); body changes use `feat(data)`/`fix(data)`, status and reply updates use `docs(mentor/reply)`, all with the footer `Refs: <ID>` (CLAUDE.md §10); push to `main`. Mark the outcome of each comment with ✅ / 🟡 / ❌ / 💬 / ⏳ (§13).
+5. **Wrap up**: summarize how many were handled and how many remain; list what was not recorded this time, per CLAUDE.md §2.1.

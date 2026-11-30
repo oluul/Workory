@@ -8,13 +8,13 @@ An open-source career memory for AI agents. Turn everyday work into meaningful c
 
 ## Before / After
 
-A fictional example from [examples/before-after.md](examples/before-after.md): one casual description, two follow-up questions, one draft bullet.
+A fictional example from [examples/en/before-after.md](examples/en/before-after.md): one casual description, two follow-up questions, one draft bullet.
 
 | Before: what the user typed | After: draft resume bullet |
 |---|---|
-| "I built a React component library with theme switching." | Owned the form and table components and theming for a React/TypeScript design-system library (4-person team, 2023); the team chose CSS variables so themes switch at runtime without a re-render. |
+| "I worked on moving our shipment tracking from nightly batches to real time." | Designed the event schema and built the ingestion service for a real-time shipment-tracking pipeline (Python, Kafka; 5-person team, 2023), handling duplicate and out-of-order carrier updates; the pipeline cut the median delay for customer-visible status from about 18 hours to under 5 minutes. |
 
-The follow-up questions found what this person owned and kept the team's decision apart from their own work. No numbers were added, because the user gave none. The person, company and facts are made up.
+The follow-up questions found what this person built and kept the pipeline's result apart from their own work. The only numbers are the ones the user gave; an internal support figure was flagged and left out. The person, company and facts are made up.
 
 ## Try in 2 minutes
 
@@ -41,7 +41,7 @@ Think of it this way: **the AI assistant is your assistant, a private GitHub rep
 | "Write resume bullets for project X" | **Resume bullets**: 1–3 bullets from confirmed facts, each claim with its source |
 | "Write my self-review for this year" | **Performance self-review** for one project or a time range |
 | "What's still missing?" | **Gap check**: lists missing details, each with a question you can answer |
-| A mentor opens with `我是导师 <name>` ("I'm mentor …") | **Mentor review**: the mentor reads and leaves comments; you decide what to accept |
+| A mentor opens with "I'm mentor <name>" (in English or Chinese) | **Mentor review**: the mentor reads and leaves comments; you decide what to accept |
 | Run `npx bragbook-mcp setup` | **Read-only MCP access** for Claude Desktop, Cursor and similar tools |
 | `/bb-sync` | **Sync**: get new bragbook versions while keeping your own rule edits |
 
@@ -92,8 +92,7 @@ The more experience you have, the more detail you forget, and every resume rewri
 
 - want a formatted resume right now: today bragbook writes resume bullets and self-reviews for you to copy into your own resume; full resumes from a job description and PDF layout are planned (see [TODOs.md](TODOs.md));
 - don't want to use GitHub, or have no AI coding assistant available;
-- need several people editing the same material as a team;
-- work mainly in English: the rules, the full guide and your saved records are in Chinese.
+- need several people editing the same material as a team.
 
 </details>
 
@@ -124,14 +123,14 @@ Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
 BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
 ```
 
-It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; your library is stored in Chinese.
+It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; during setup you choose whether your library is stored in English or Chinese.
 
 ### On the web: nothing to install
 
 1. Open [create a repository from the template](https://github.com/new?template_name=bragbook&template_owner=oluul), set visibility to **Private**, and click **Create repository**.
    > ⚠️ Don't fork: a fork of a public repository is public too.
 2. Open Claude Code on the web (<https://claude.ai/code>) and pick the new repository.
-3. Say "初始化" (initialize): the assistant asks what to call you and creates the folders.
+3. Say "set up": the assistant confirms your library's language (English or Chinese), asks what to call you and creates the folders.
 
 Once set up, start describing your work, or say "I have an old resume, import it for me". After that you can say: "interview me about project X", "what's still missing?", "write resume bullets for project X", "write my self-review for this year", "show me my mentor's comments". The full guide is [BRAGBOOK.md](BRAGBOOK.md); examples are in [examples/](examples/).
 
@@ -184,10 +183,10 @@ Plain language works; type a command when you want to be explicit. `bb` is short
 
 ## Docs
 
-- [BRAGBOOK.md](BRAGBOOK.md): the full guide (in Chinese): more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates.
+- [BRAGBOOK.md](BRAGBOOK.md): the full guide: more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates, your library's language.
 - Data structure: [BRAGBOOK.md](BRAGBOOK.md), first section (what's in the repository) and [CLAUDE.md](CLAUDE.md) sections 3–5 (folder map, file format, visibility).
 - Architecture: [CONTRIBUTING.md](CONTRIBUTING.md) (how the workflow files, sync and contribution work).
-- Examples: [examples/](examples/), a fictional sample library; [before / after walkthrough](examples/before-after.md).
+- Examples: [examples/en/](examples/en/README.md), a fictional sample library in English; [before / after walkthrough](examples/en/before-after.md). A Chinese sample with a different fictional person is in [examples/zh-CN/](examples/zh-CN/README.md).
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute, including how maintainers and AI assistants work in this repository.
 - [CHANGELOG.md](CHANGELOG.md): version history. [TODOs.md](TODOs.md): plans.
 

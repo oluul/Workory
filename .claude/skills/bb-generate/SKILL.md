@@ -1,80 +1,82 @@
 ---
 name: bb-generate
-description: 把素材库里已确认的事实写成可直接复制的材料：简历要点、绩效自评。当用户说“把这个项目写成简历要点/写几条 bullet/帮我写今年的绩效自评/总结一下这半年做了什么/翻译成英文简历要点”时使用。只读：结果只在回复里给出，附每条说法的来源、待补证据和对外使用前要检查的私密内容，不写任何文件。
+description: Turn confirmed facts in the career library into copy-ready materials - resume bullets and performance self-reviews. Use when the user asks, in any language, to write, draft, rewrite, shorten or translate materials from their records, e.g. "turn this project into resume bullets", "write a few bullets", "write my self-review for this year", "summarize what I did in the last six months", "translate into English resume bullets". Read-only - the result appears only in the reply, with the source of every claim, missing evidence, and private content to check before sharing; no files are written.
 ---
 
-# bb-generate：生成材料
+# bb-generate: generate materials
 
-规则来源：仓库根目录 `CLAUDE.md`（第 5、7、8、9、14、17 节）。本 skill 只规定步骤，规则冲突时以 CLAUDE.md 为准。
+Rules: `CLAUDE.md` at the repository root (§5, §7, §8, §9, §14, §17). This skill only sets out the steps; where it conflicts with CLAUDE.md, CLAUDE.md wins.
 
-**只读**：本流程不写任何文件、不提交（第 17 节）。用户模式与导师模式都可以用。导师模式下，导师自己说的话不当作事实写进材料，下面“本次对话（未入库）”“直接讲给你”的做法只适用于用户本人；导师补充的事实改用 `bb-mentor` 记为“提问”意见（第 6.4 节）。
+Fixed strings are shown in English; reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-## 共同步骤
+**Read-only**: this flow writes no files and makes no commits (§17). Both user mode and mentor mode may use it. In mentor mode, what the mentor says is not written into materials as fact, and the "this conversation (not saved)" and "tell you directly" options below apply only to the user; facts a mentor adds are recorded as `question` comments through `bb-mentor` instead (§6.4).
 
-1. **明确要什么**：从用户的话判断
-   - 类型：简历要点 / 绩效自评（见下方各节）；
-   - 范围：某个项目、某段经历，或一个时间范围（如“今年”“2023 下半年”，换算成 `YYYY-MM` 起止）；
-   - 可选：语言、读者（对外投递 / 公司内部）、长度、语气。没说的用默认值，不追问。
+## Common steps
 
-   只有多个同样可能的对象、无法判断用户指哪个时才问一句；库里找不到对应内容时按第 3 步处理；其他情况直接起草。
+1. **Work out what is wanted** from the user's words:
+   - type: resume bullets / performance self-review (see the sections below);
+   - scope: a project, a job, or a time range (e.g. "this year", "the second half of 2023", converted to `YYYY-MM` start and end);
+   - optional: language, audience (outside applications / inside the company), length, tone. Use defaults for anything not stated; do not ask.
 
-2. **找素材**：先看 `data/timeline.md` 定位，再读范围内的 `data/projects/`、`data/experiences/`，需要时看 `data/skills.md`、`data/achievements.md`、`data/profile.md`；`memory/preferences.md` 里关于写法的偏好（如“简历一页以内”）照做。只有只读的 bragbook-mcp 工具时，用 `get_timeline`、`list_projects`、`search`、`get_document` 读取，不绕过它的访问级别。
-   - 用户本人在本次对话中直接说的事实也可以用，来源记为“本次对话（未入库）”（导师说的不算）。
-   - 用户自己说是编的、估的或“随便写个”的数字不是事实：不写进正文，说明原因，在 ❓ 里问真实数字和口径。
-   - **不当作事实**的内容：标 `（待确认）` 的推测、第 8 节的冲突（两种说法并存、头信息里 `# 待确认` 的值）、“待补充”里的问题、导师批注与 `mentor/` 的意见、HTML 注释里的模板说明。它们可以提醒你哪里缺证据，但不能写进材料正文。
+   Ask once only when several targets are equally likely and you cannot tell which one the user means; if the library has nothing matching, go to step 3; otherwise start drafting.
 
-3. **没有可用素材时**：直接说“库里还没有关于 X 的记录”，不起草、不用常识填充。给两个选择：「采访我关于 X」（`bb-record` 访谈），或「直接讲给你」——用户讲完后，问最多两个最关键的问题（先问本人贡献，再问结果或证据），然后用用户说的内容起草，来源记为“本次对话（未入库）”，最后提议保存。
+2. **Find the material**: locate it in `data/timeline.md` first, then read the `data/projects/` and `data/experiences/` files in scope, and `data/skills.md`, `data/achievements.md`, `data/profile.md` when needed; follow writing preferences in `memory/preferences.md` (e.g. "resume within one page"). When only the read-only bragbook-mcp tools are available, read with `get_timeline`, `list_projects`, `search` and `get_document`, without going around their access level.
+   - Facts the user states directly in this conversation may also be used, with the source "this conversation (not saved)" (not what a mentor says).
+   - Numbers the user says are made up, estimated, or "just put something" are not facts: leave them out of the text, say why, and ask for the real number and how it was measured under ❓.
+   - **Not facts**: inferences marked `(unconfirmed)`, conflicts per §8 (two statements side by side, front-matter values marked `# unconfirmed`), questions under "Open questions", mentor comments inline and in `mentor/`, and template hints in HTML comments. They can show you where evidence is missing, but never go into the body of the material.
 
-4. **逐条核对**（起草前，对每一句想写的话）：
-   - **有来源**：能指到某个文件的某个小标题或锚点（`{#r-…}`、`{#d-…}`），或本次对话中用户的原话。找不到来源的不写。
-   - **不加料**：不补来源里没有的数字、技术、规模、成果；不把“背景/目标”写成已达成的结果（来源写“重复开发多”，只能写“为解决…”，不能写“减少了重复开发”）。
-   - **分清本人与团队**：只有“我的角色与职责”或明确写了“我”的内容才算本人贡献；“方案”“关键决策”“成果”等未写明是谁做的（包括没写谁拍板的决策），写成项目或团队的结果（“所在团队…”“项目…”），不归到用户名下。动词按来源的程度用：来源写“负责”就不写“主导”。
-   - **冲突与疑问**：涉及冲突、`（待确认）` 或有待处理导师提问的说法，不写进正文；对材料很关键时，可以给出两个版本让用户选，并在 ❓ 中说明。
-   - **私密**：记下用到的 `<!-- private -->` 段落和 `visibility: ask` 的文件（逐条）；用途对外（简历默认对外，绩效自评默认对内，用户说明对外的按对外）且用到了 `visibility: private` 的文件时，只记一句总提醒，不逐个列文件。
+3. **When there is no usable material**: say plainly "Your record has nothing on X yet."; do not draft, and do not fill in from general knowledge. Offer two choices: "Interview me about X" (a `bb-record` interview), or "tell you directly": once the user has told you, ask at most two key questions (first their own contribution, then the result or evidence), draft from what the user said with the source "this conversation (not saved)", and finally offer to save it.
 
-5. **起草**：按下方对应类型的要求写，语言按用户要求（默认跟随用户提问的语言；数据是中文时直接翻译，技术名词保留原文，翻译不增减事实）。
+4. **Check every claim** (before drafting, for each sentence you plan to write):
+   - **Has a source**: it points to a heading or anchor (`{#r-…}`, `{#d-…}`) in some file, or to the user's own words in this conversation. Anything without a source is not written.
+   - **Adds nothing**: no numbers, technologies, scale or results the source does not have; do not turn "background/goals" into achieved results (if the source says "lots of duplicated development", you may write "to address …", not "reduced duplicated development").
+   - **Keep the user apart from the team**: only "My role" or content that explicitly says "I" counts as the user's own contribution; "Approach", "Key decisions", "Results" and the like that do not say who did it (including decisions that do not say who made the call) are written as the project's or team's results ("the team …", "the project …"), not credited to the user. Match the verb to the source: if the source says "was responsible for", do not write "led".
+   - **Conflicts and doubts**: claims involving a conflict, `(unconfirmed)`, or a pending mentor question stay out of the body; when it matters a lot to the material, you may offer two versions for the user to choose, and explain under ❓.
+   - **Private**: note each `<!-- private -->` passage and `visibility: ask` file used (one by one); when the use is outside (resumes default to outside, self-reviews to inside, and whatever the user says is for outside counts as outside) and a `visibility: private` file was used, note one general reminder only, without listing the files.
 
-6. **回复格式**（轻量，不用 📝/✅ 块，因为什么都没写入）：
+5. **Draft**: following the requirements for the type below, in the language the user asks for (by default the language of the user's request; if the data is in another language, translate directly, keep technical terms in their original form, and add or drop no facts in translation).
+
+6. **Reply format** (light; no 📝/✅ blocks, since nothing was written):
 
    ```
-   <材料正文：可直接复制，不夹注释和编号>
+   <the material: ready to copy, no notes or numbering mixed in>
 
-   依据
-   - 要点 1：<说法> ← data/projects/<文件>.md「<小标题>」{#r-…}
-   - …（本次对话的事实写“本次对话（未入库）”）
+   Sources
+   - Point 1: <claim> ← data/projects/<file>.md "<heading>" {#r-…}
+   - … (facts from this conversation: "this conversation (not saved)")
 
-   ❓ 待补证据
-   - <缺什么，附一个可以直接回答的问题>（最多 3 条；没有就写“无”）
+   ❓ Evidence needed
+   - <what is missing, with one question that can be answered directly> (at most 3; "none" if there are none)
 
-   🔒 对外使用前请确认
-   - <用到的私密段落、ask 文件，逐条列出>
-   - 所用文件为 private（默认），对外使用前请确认（仅对外且用到 private 文件时加这一句）
-   （都没有就省略这一节）
+   🔒 Check before sharing
+   - <private passages and ask files used, one by one>
+   - Sources are private (the default); check before sharing. (only when the material is for outside use and drew on private files)
+   (omit this section if neither applies)
 
-   👉 接下来可以说：
-   「…」
+   👉 You could say next:
+   "…"
    ```
 
-   👉 的第一句优先给最关键的待补证据的回答开头（如「设计系统接入了……个业务」），也可以是「改成英文」「再短一点」「写成绩效自评」。
-   导师模式下 👉 面向导师（如「把这点记为提问」「看看待处理意见」），不给陈述事实的半句；导师补充的事实若回答了已有的待处理“提问”，附在那条意见上，不另建重复的意见（第 6.4、13.1 节）。
+   The first 👉 line preferably opens an answer to the most important missing evidence (e.g. "The design system was adopted by … teams"); it can also be "Make it English", "Shorter", "Make it a self-review".
+   In mentor mode, 👉 is aimed at the mentor (e.g. "Record this as a question", "Show the pending comments"), with no half sentences stating facts; if a fact the mentor adds answers an existing pending `question`, attach it to that comment instead of creating a duplicate (§6.4, §13.1).
 
-7. **之后**：
-   - 用户要求改长度、语气、语言：重新生成，事实与来源不变。
-   - 用户在这个过程中**补充或更正了事实**：先用在草稿里（来源记“本次对话（未入库）”），然后问要不要存进库；要存就按 `bb-record` 的流程复述、确认、写入、提交（第 7 节）。不要在生成流程里顺手写文件。
-   - 用户想把生成的文字本身存下来：说明生成结果不进库（第 17 节），请用户自己复制保存；其中的新事实可以走 `bb-record`。
+7. **Afterwards**:
+   - The user asks to change length, tone or language: regenerate, keeping facts and sources the same.
+   - The user **adds or corrects facts** during this: use them in the draft first (source "this conversation (not saved)"), then ask whether to save them to the library; if so, restate, confirm, write and commit through the `bb-record` flow (§7). Do not write files on the side within the generating flow.
+   - The user wants to save the generated text itself: explain that generated output does not go into the library (§17) and ask the user to copy it themselves; any new facts in it can go through `bb-record`.
 
-## 简历要点
+## Resume bullets
 
-- 1～3 条，每条一句，动词开头：**做了什么 + 关键技术或决策 + 已证实的影响**。简洁专业，可直接粘贴。
-- 有量化数据就用，写明口径；没有数据时用准确的定性表述，或只写行动与决策，**不写空泛的“显著提升”“大幅优化”**；缺的数据放进 ❓。
-- 一个项目默认 1～2 条；素材很少时宁可少写，不凑数。
-- 不承诺 ATS 分数或录用结果。按 JD 定制、排版成 PDF 不在本流程内（见上游 `TODOs.md`）。
+- 1–3 bullets, one sentence each, starting with a verb: **what was done + key technology or decision + proven impact**. Concise and professional, ready to paste.
+- Use quantified data when there is some, saying how it was measured; without data, use an accurate qualitative statement, or write only the action and decision; **never vague phrases like "significantly improved" or "greatly optimized"**; missing data goes under ❓.
+- One project gets 1–2 bullets by default; with little material, write fewer rather than padding.
+- Promise no ATS score or hiring outcome. Tailoring to a job description and PDF layout are outside this flow (see upstream `TODOs.md`).
 
-## 绩效自评
+## Performance self-review
 
-- **范围**：单个项目，或一个时间范围内的多个项目。按项目与成果的起止时间筛选；项目跨越范围边界、某项成果的时间又没记录时，可以写，但在依据里注明“时间未记录，请确认是否在本周期内”。起止时间本身有冲突或标了 `# 待确认`、因而说不准是否在范围内时，同样注明，并放进 ❓。
-- **不重复计算**：同一项成果在经历文件“主要成果”和项目文件“成果与数据”中都出现时，只算一次，依据里两处都列出。
-- **先在心里按四块整理**：贡献（我负责什么）、行动（怎么做、关键决策、协作或带人）、结果与影响（技术改善、业务影响）、待补证据。没有素材的块**不硬写**，相应缺口放进 ❓。
-- **输出**：一段可直接复制的自评（多个项目时可分 2～3 段），第一人称，默认约 200～300 字，素材少就写短，不凑字数；用户要更短、更长、更正式或更口语时照做。团队的结果写成“团队/项目…”，本人的写成“我…”。
+- **Scope**: one project, or several projects in a time range. Filter by the start and end dates of projects and results; when a project crosses the boundary of the range and a result has no recorded date, it may be included, but note in Sources "Date not recorded; confirm it falls in this period." Do the same, and add it under ❓, when the dates themselves conflict or are marked `# unconfirmed` so it is unclear whether they fall in the range.
+- **No double counting**: a result that appears both under "Key results" in the experience file and under "Results" in the project file counts once; list both places in Sources.
+- **First sort it mentally into four blocks**: contribution (what I was responsible for), actions (how, key decisions, collaboration or leading people), results and impact (technical improvement, business impact), evidence needed. **Do not force** a block with no material; put the gap under ❓.
+- **Output**: one copy-ready self-review paragraph (2–3 paragraphs for several projects), first person, about 120–200 words by default (200–300 characters in Chinese); with little material write less, never padding; follow requests for shorter, longer, more formal or more casual. Team results are written as "the team/project …", the user's own as "I …".
 
-<!-- 以后增加新的材料类型（如 STAR 面试故事、晋升材料）时，在这里加一个同样简短的小节，共同步骤不变。 -->
+<!-- When adding a new material type later (e.g. STAR interview stories, promotion materials), add an equally short section here; the common steps stay the same. -->

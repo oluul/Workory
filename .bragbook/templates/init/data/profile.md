@@ -4,14 +4,14 @@ visibility: private
 updated:
 ---
 
-# 个人概况
+# Profile
 
-<!-- 基本信息、职业定位、一句话介绍、求职方向。 -->
+<!-- Basics, positioning, one-line intro, career goals. -->
 
-## 基本信息
+## Basics
 
-## 职业定位
+## Positioning
 
-## 一句话介绍
+## One-line intro
 
-## 求职方向
+## Career goals
