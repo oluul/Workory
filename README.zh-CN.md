@@ -8,7 +8,7 @@
 
 ## 前后对比
 
-来自 [examples/before-after.zh-CN.md](examples/before-after.zh-CN.md) 的虚构示例：一段随口的描述、两个追问、一条简历要点草稿。
+来自 [examples/zh-CN/before-after.md](examples/zh-CN/before-after.md) 的虚构示例：一段随口的描述、两个追问、一条简历要点草稿。
 
 | 之前：用户随口说的 | 之后：简历要点草稿 |
 |---|---|
@@ -187,7 +187,7 @@ BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.
 - [BRAGBOOK.md](BRAGBOOK.md)：完整使用说明：更多图示（一条信息从讲出来到写进档案的过程、角色分工、升级与分享）、怎么打开仓库、可以怎么说、导师、MCP、升级。
 - 数据结构：[BRAGBOOK.md](BRAGBOOK.md) 第一节（仓库里有什么），以及 [CLAUDE.md](CLAUDE.md) 第 3～5 节（目录地图、文件格式、公开性标识）。
 - 架构：[CONTRIBUTING.md](CONTRIBUTING.md)（工作流文件、同步与贡献的工作原理）。
-- 示例：[examples/](examples/)，一个虚构人物的示例素材库；[前后对比演示](examples/before-after.zh-CN.md)。
+- 示例：[examples/zh-CN/](examples/zh-CN/README.md)，一个虚构人物的中文示例素材库；[前后对比演示](examples/zh-CN/before-after.md)。另一位虚构人物的英文示例见 [examples/en/](examples/en/README.md)。
 - [CONTRIBUTING.md](CONTRIBUTING.md)：参与贡献，包括维护者与 AI 助手在本仓库中的开发方式。
 - [CHANGELOG.md](CHANGELOG.md)：版本变化。[TODOs.md](TODOs.md)：后续计划。
 

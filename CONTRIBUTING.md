@@ -24,7 +24,7 @@ This repository has a `.bragbook/upstream` marker file at its root, which means 
 
 - The list `.bragbook/workflow-paths` decides which files belong to the workflow; sync and contribute only handle files on that list.
 - `.bragbook/scripts/bragbook.py` handles sync (a three-way merge using the last synced upstream commit as the base), contribute (exports only changes to listed files and scans for privacy), and generating the bragbook-maintained part of README.
-- `.bragbook/scripts/check.py` runs in both user repositories and this one: it checks format, links, mentor comment IDs and privacy; here it also checks `examples/` and makes sure there is no personal data.
+- `.bragbook/scripts/check.py` runs in both user repositories and this one: it checks format, links, mentor comment IDs and privacy; here it also checks both sample libraries (`examples/en/`, `examples/zh-CN/`) and makes sure there is no personal data.
 
 ### Three kinds of files
 
@@ -54,7 +54,7 @@ The list lives in [`.bragbook/workflow-paths`](.bragbook/workflow-paths) and is 
 
 ### Privacy
 
-- Workflow files and upstream-only files **must not contain any real personal information** (names, mentor names, companies, projects, schools, contact details). Use generic wording in examples, or Lin Zhou (林舟), the fictional person in [`examples/`](examples/).
+- Workflow files and upstream-only files **must not contain any real personal information** (names, mentor names, companies, projects, schools, contact details). Use generic wording in examples, or the fictional people of the sample libraries: Robin Vale in [`examples/en/`](examples/en/README.md) and Lin Zhou (林舟) in [`examples/zh-CN/`](examples/zh-CN/README.md).
 - Contributions from a career library should already have passed the `bb-contribute` privacy scan; still review the changes and commit messages by hand before merging.
 - Changes to the core principles (section 14 of `CLAUDE.md`) need a clearly stated reason.
 
