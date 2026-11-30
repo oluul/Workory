@@ -17,7 +17,7 @@ COPY = {
 
 def generate(lang, theme):
     c, t = COPY[lang], THEMES[theme]
-    o = ['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">', f'<title id="title">{escape(c["title"])}</title>', f'<desc id="desc">{escape(c["sub"])}. {escape(c["one"])} → {escape(c["two"])} → {escape(c["three"])}.</desc>', '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">']
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="543" viewBox="0 77 1200 543" role="img" aria-labelledby="title desc">', f'<title id="title">{escape(c["title"])}</title>', f'<desc id="desc">{escape(c["sub"])}. {escape(c["one"])} → {escape(c["two"])} → {escape(c["three"])}.</desc>', '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">']
     def rect(x, y, w, h, fill, stroke=None, r=12, sw=1):
         o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"' + (f' stroke="{stroke}" stroke-width="{sw}"' if stroke else '') + '/>')
     def text(x, y, value, size=18, color=None, weight=400, anchor=None):
@@ -35,8 +35,7 @@ def generate(lang, theme):
         o.append(f'<circle cx="{x+31}" cy="{136}" r="15" fill="{color}"/>')
         text(x+31, 142, str(number), 16, '#ffffff', 700, 'middle')
         text(x+56, 143, heading, 22, t['fg'], 700)
-    text(24, 43, c['title'], 30, t['fg'], 700)
-    text(24, 72, c['sub'], 16, t['muted'])
+    # Title and subtitle live in the README Markdown; the viewBox starts just above the cards.
     panel(24, 265, 1, c['one'], t['blue'])
     panel(308, 474, 2, c['two'], t['blue'])
     panel(801, 375, 3, c['three'], t['green'])
