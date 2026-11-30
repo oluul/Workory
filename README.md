@@ -41,7 +41,7 @@ bragbook 帮你用 AI 助手维护一个**私有的职业素材库**（career li
 
 **不太适合**：
 
-- 只想马上得到一份排好版的简历：bragbook 目前只负责积累和整理素材，“按岗位描述生成简历”还在计划中（见 [`TODOs.md`](TODOs.md)）。
+- 只想马上得到一份排好版的简历：bragbook 目前能把素材写成简历要点和绩效自评（复制到你自己的简历里），“按岗位描述生成整份简历”和 PDF 排版还在计划中（见 [`TODOs.md`](TODOs.md)）。
 - 不想使用 GitHub，或身边没有可用的 AI 编程助手。
 - 需要多人同时编辑同一份资料的团队场景。
 - 以英文为主：目前规则和文档都是中文。
@@ -100,7 +100,7 @@ BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.
 
 装好以后，开始讲你的经历，或者说「我有一份旧简历，帮我导入」。
 
-之后你可以这样说：「采访我关于某某项目」「还差哪些？」「看看导师的意见」。完整说明见 [`BRAGBOOK.md`](BRAGBOOK.md)，示例见 [`examples/`](examples/)。
+之后你可以这样说：「采访我关于某某项目」「还差哪些？」「把某某项目写成简历要点」「帮我写今年的绩效自评」「看看导师的意见」。完整说明见 [`BRAGBOOK.md`](BRAGBOOK.md)，示例见 [`examples/`](examples/)。
 
 ### 选哪个 AI 助手？
 
@@ -120,6 +120,7 @@ BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.
 | 命令 | 用途 |
 |---|---|
 | `/bb-record` · `/bb-gaps` | 记录（含访谈）、查缺 |
+| `/bb-generate` | 生成简历要点、绩效自评 |
 | `/bb-mentor` · `/bb-mentor-feedback` | 导师了解情况与审阅、处理导师意见 |
 | `/bb-setup` | 初始化 |
 | `/bb-workflow` · `/bb-sync` · `/bb-contribute` | 修改规则、获取新版本、分享改进（需单独发一条以命令开头的消息） |

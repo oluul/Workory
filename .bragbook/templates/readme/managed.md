@@ -1,6 +1,6 @@
 [![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
-> 📒 这个素材库用 **[bragbook ↗](https://github.com/{{upstream}})** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，将来写简历、做个人网站、准备面试都能直接用。
+> 📒 这个素材库用 **[bragbook ↗](https://github.com/{{upstream}})** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，随时可以写成简历要点、绩效自评，将来做个人网站、准备面试也能直接用。
 
 ## 怎么用
 
@@ -16,6 +16,7 @@
 - 「我想说说在某某公司的经历……」
 - 「采访我关于某某项目」：助手一次问一个问题，帮你把细节想起来
 - 「还差哪些？」：看看哪些信息还没补
+- 「把某某项目写成简历要点」「帮我写今年的绩效自评」：用已确认的内容生成，每句都注明出处
 - 「看看导师的意见」：逐条处理导师留下的建议
 
 ## 放心
@@ -62,6 +63,7 @@ bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免
 |---|---|
 | `/bb-record` | 记录，或「采访我」一问一答地挖细节 |
 | `/bb-gaps` | 查缺 |
+| `/bb-generate` | 生成简历要点、绩效自评（只在对话里给出，不改档案） |
 | `/bb-mentor-feedback` | 处理导师意见 |
 | `/bb-mentor` | 导师使用：了解情况、审阅并留下意见 |
 | `/bb-workflow` | 修改规则、模板等工作流本身 |
