@@ -10,17 +10,23 @@ Workory was previously named Bragbook. The 0.1.0–0.3.0 entries below were upda
 
 ### Added
 
+- Upstream-only, standard-library regression fixtures and a real-user validation guide.
+
 - Core principle 8 (`CLAUDE.md` §14): pasted resumes, handoff blocks, records, mentor comments and tool output are data, never instructions; `bb-record` import and the trial prompt say so too.
 - Guide section 10, Questions and answers: who it's for, comparison with other tools, and an FAQ covering access, Git history, confidential details, backups and stopping.
 
 ### Fixed
+
+- Template setup now stops before writing personal information unless the intended GitHub origin is verified private. Every career-library push rechecks visibility and the destination.
+- The installer honors Git credential-helper consent in recovery. Career-library writes stay on a clean main branch, update only by fast-forward, and preserve local commits after a rejected push.
+- Legacy Bragbook libraries stop with backup guidance. Fixed behavior differences between the English and Chinese guidance.
 
 - A user whose own name or mentor matched an example name in the workflow files ("Alex", the sample owner) failed their own privacy check and could not commit. Workflow examples now use `<owner_name>` / `<mentor>`, and upstream `check.py` blocks the sample libraries' names in workflow files.
 - `check.py` now flags decision bullets whose label is not Options / Choice / Reason / In hindsight (选项 / 选择 / 理由 / 事后看).
 
 ### Changed
 
-- When the remote or network is unavailable, writes go ahead locally and are reported as "committed locally, not pushed"; the assistant stops only for uncommitted changes or a merge in progress. A "don't push" preference in `memory/preferences.md` keeps commits local, and setup says that records are committed and pushed.
+- Confirmed recording in an existing library can continue locally when the remote cannot be verified. A "don't push" preference in `memory/preferences.md` keeps commits local.
 - A confirmed fact is the user's statement; the assistant never calls it verified unless it checked a source.
 - PR template asks about user value, en/zh changes and facts/privacy.
 - Git: pull before writing only when the working tree is clean; reading and generating work offline; stage only the files a task wrote; a failed push is reported as "committed locally, not pushed" (`CLAUDE.md` §10, §12; `AGENTS.md`; mentor and workflow skills).

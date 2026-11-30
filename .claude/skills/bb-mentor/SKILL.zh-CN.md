@@ -34,11 +34,11 @@
    - 导师说出的**事实性信息**（如“他其实带过人”）→ 记为 `提问` 意见，请用户确认后再写进档案（CLAUDE.md 第 6.4 节）。
    - **澄清意图**（CLAUDE.md 第 6.4 节）：逐条用自己的话复述（“您的意思是……，希望他……，对吗？”）。含糊就继续追问，直到明确：针对什么、希望用户做什么、为什么。用户之后会单独阅读这条意见，必须做到不用再问导师也能看懂、能行动。
    - 每条意见都写 `理由：`；“建议改为”必须给出具体改法或明确方向。
-3. **分配编号**：`M-YYYYMMDD-NN`，按 CLAUDE.md 第 6.3 节规则找当天最大序号 +1；写入前再 `git pull` 复查一次。
+3. **分配编号**：`M-YYYYMMDD-NN`，按 CLAUDE.md 第 6.3 节规则找当天最大序号 +1；写入前按 CLAUDE.md 第 12 节预检并复查编号。等到能核实远端编号再写入。
 4. **复述确认**：把将要写入的全部意见（编号、类型、放置位置、内容）请导师过目确认，确认后再写入。
 5. **写入**：
    - 原文旁：按 CLAUDE.md 第 6.1 节格式插入批注块，状态 `待处理`，末尾署导师名。
    - `mentor/`：本次审阅如无记录文件，按 `.workory/templates/mentor-review.md`（按 `language` 选择，`zh-CN` 用 `mentor-review.zh-CN.md`）新建 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（`mentor/` 目录不存在时一并创建）；写总结、整体意见，并列出本次在原文旁留下的意见。
    - 档案正文、头信息、inbox、memory、CLAUDE.md、open-questions 保持原样，由用户在处理意见时更新。
-6. **提交**：每确认一批即 commit，提交说明用 `docs(mentor/comment)` 或 `docs(mentor/review)`，页脚加 `Mentor: <导师名>`（CLAUDE.md 第 10 节），推送到 `main`。
+6. **提交**：每确认一批即 commit，提交说明用 `docs(mentor/comment)` 或 `docs(mentor/review)`，页脚加 `Mentor: <导师名>`（CLAUDE.md 第 10 节），按 CLAUDE.md 第 12 节安全推送。
 7. **收尾**：用 `✅ 意见已写入` 块汇总本次留下的意见编号与位置（CLAUDE.md 第 13 节），告诉导师用户下次会话时会收到提示。

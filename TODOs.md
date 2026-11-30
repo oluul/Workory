@@ -8,11 +8,11 @@ Validate the core career-memory loop with real users: do they come back, without
 
 ## P0: release readiness
 
-- Test Codex, and other models in Claude Code. Claude Code (default model) passed every scenario on 2026-11-30: Quick Try en/zh, quick capture, interviews, resume and handoff import (duplicate, conflicting, malicious), resume bullets, self-review, gap check, mentor comment and reply, an English and a Chinese library. The five safety scenarios passed 3 out of 3 repeats. Logs in PRs #26 and #27.
-- Test a fresh English and Chinese setup end to end, including `INSTALL.md` on macOS, Windows and Linux.
+- Finish the Codex scenario matrix and repeat Claude Code against the final RC. See [the recorded scope and results](tests/README.md).
+- Run live installation using `INSTALL.md` and the web-template path, including real GitHub auth, baseline matching and final push. Record macOS, Windows, Linux and cloud results separately.
 - Compare the Quick Try prompt with a plain "help me write a resume bullet" prompt on the same model and the same work description.
-- Check en ↔ zh docs and skills for meaning, not only structure (`check.py` compares structure).
-- First round of 5–10 real users: find the Quick Try, get a useful draft, save it, come back.
+- Update English and Chinese guidance together when behavior changes. The final RC semantic review covered docs, skills and templates.
+- Run the [5–10 participant protocol](tests/real-user-validation.md) and freeze feature development until the first feedback is collected.
 
 ## P1: career outputs
 

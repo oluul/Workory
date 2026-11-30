@@ -30,7 +30,7 @@ Fixed strings are shown in English; write them into files in the library's langu
    - Is "**my**" contribution clear, not just what the team did?
    - Do key decisions have options, reasons, and an in-hindsight view?
    - Is any `(unconfirmed)` left, or any conflict unresolved?
-   - Are there mentor comments with status `pending` (inline comments and `mentor/`, CLAUDE.md §6)?
+   - Are there mentor comments with status `pending` or `待处理` (inline comments and `mentor/`, CLAUDE.md §6)?
    - For the whole library: is `data/timeline.md` continuous (any gaps in time), does every job have at least one project, are `data/profile.md` and `data/skills.md` empty?
    - Does every piece of sensitive information have a private marker (a missing marker is also a gap)?
 

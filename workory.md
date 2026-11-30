@@ -53,7 +53,7 @@ CLAUDE.md      rules for the AI assistant (English); AGENTS.md for other AI tool
 **Manual install** (for example, if you only use the web):
 
 1. Open the [Workory](https://github.com/oluul/Workory) repository, click **Use this template** and create a **private** repository. (Don't fork: a fork of a public repository is public too.)
-2. Open the new repository with an AI assistant and say "set up" (or 「初始化」). The assistant first confirms whether your library will be in English or Chinese, then asks what to call you, creates the folders and connects to Workory.
+2. Open the new repository with an AI assistant and say "set up" (or 「初始化」). The assistant verifies the repository is private before confirming whether your library will be in English or Chinese, then asks what to call you, creates the folders and connects to Workory.
 3. Start describing your work, or say "I have an old resume, import it for me".
 
 ## 3. Opening the repository
@@ -67,7 +67,7 @@ CLAUDE.md      rules for the AI assistant (English); AGENTS.md for other AI tool
 | Other AI tools (Codex, Cursor and so on) | Clone and open it; the tool reads `AGENTS.md`. In Codex, commands are written `$bb-record`. |
 | GitHub website only | You can read everything; **editing by hand is not recommended**: it easily breaks the format and skips confirmation. |
 
-Claude Code on the web pushes changes to a temporary branch by default. The rules tell it to push straight to `main`; if it doesn't, remind it.
+Workory writes require a clean `main` checkout and verify the private origin before each push. If your web session only provides a temporary branch, use an environment that can open the private repository on `main`.
 
 ## 4. For users
 
@@ -161,7 +161,7 @@ Workory doesn't replace these; it is the source material behind them.
 
 **Which AI assistants work?** Keeping a library needs an assistant that can read and write your repository and run the Python check script, such as Claude Code or Codex; other tools read `AGENTS.md`. The [trial](TRY.md) works in any chat. Output quality depends on the model. Workory is free; your AI tool is billed its own way.
 
-**Do I have to use GitHub? Can it stay on my computer only?** Setup, the privacy check before pushing imported material, and updates all assume a private GitHub repository. The records are plain files in a Git repository, but a local-only or other-host setup is not a supported path yet.
+**Do I have to use GitHub? Can it stay on my computer only?** Setup, the privacy check before every push, and updates all assume a private GitHub repository. The records are plain files in a Git repository, but a local-only or other-host setup is not a supported path yet.
 
 **Does Workory have its own database? Is my data sent to an AI provider?** Workory has no server or database. What your assistant reads is processed by your AI provider, and your repository by your Git host, under their own policies.
 

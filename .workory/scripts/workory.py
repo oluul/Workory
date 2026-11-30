@@ -13,6 +13,10 @@ Usage:
                                                        three-way merge this repo's BASE..HEAD workflow changes into upstream clone DIR
 """
 import os, re, subprocess, sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+from career_git import git_value, reject_legacy, require_clean_main, require_main
 
 # The repo the script lives in (not the current directory), so privacy terms always come from this repo
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # two levels above .workory/scripts/
@@ -91,6 +95,8 @@ def manifest_patterns(text):
 
 
 def in_manifest(path, patterns):
+    if path == "tests" or path.startswith("tests/"):
+        return False
     return any(path == p or (p.endswith("/") and path.startswith(p)) for p in patterns)
 
 
@@ -287,7 +293,8 @@ def blob_bytes(blob):
     return git("cat-file", "-p", blob, binary=True).stdout if blob else None
 
 
-PENDING = os.path.join(ROOT, ".git", "workory-sync", "pending")
+def sync_dir():
+    return Path(ROOT) / git_value("rev-parse", "--git-path", "workory-sync")
 
 
 def find_baseline(ref):
@@ -309,22 +316,46 @@ def cmd_baseline(args):
     write = "--write" in args
     rest = [a for a in args if a != "--write"]
     ref = rest[0] if rest else "upstream/main"
-    best = find_baseline(ref)
+    if write and rest:
+        if not re.fullmatch(r"[a-fA-F0-9]{7,64}", ref):
+            sys.exit("To confirm a non-matching baseline, pass its commit ID, not a branch name.")
+        sha = git("rev-parse", "--verify", f"{ref}^{{commit}}").stdout.strip()
+        patterns = sorted(set(patterns_at(None)) | set(patterns_at(sha)))
+        ours, theirs = workflow_files(None, patterns), workflow_files(sha, patterns)
+        best = (sha, sum(ours.get(p) != theirs.get(p) for p in set(ours) | set(theirs)))
+    else:
+        best = find_baseline(ref)
     if not best:
         sys.exit("No upstream commit found.")
     sha, diff = best
     version = version_at(sha)
     print(f"Sync baseline: {sha[:7]} (version {version or 'unknown'}), {diff} file(s) differ from the local workflow")
     if write:
+        if diff and not rest:
+            sys.exit("The workflow differs. Review the differences and confirm the exact baseline commit before writing.")
         write_config({"upstream_synced": sha, "workflow_version": version})
         print(f"Written to {config_path()}")
 
 
 def cmd_sync_resolved():
-    if not os.path.exists(PENDING):
+    require_main(allow_pending=True)
+    pending = sync_dir() / "pending"
+    if not pending.exists():
         sys.exit("No sync in progress.")
-    lines = open(PENDING, encoding="utf-8").read().split("\n")
+    lines = pending.read_text(encoding="utf-8").split("\n")
     sha, version, files = lines[0], lines[1], [l for l in lines[2:] if l]
+    allowed_file = sync_dir() / "allowed"
+    changed = {
+        entry[3:] for entry in git("status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames").stdout.split("\0") if entry
+    }
+    if allowed_file.exists():
+        allowed = set(allowed_file.read_text(encoding="utf-8").splitlines())
+        unrelated = changed - allowed
+    else:
+        patterns = patterns_at(None) + patterns_at(sha)
+        unrelated = {path for path in changed if path not in files and not in_manifest(path, patterns)}
+    if unrelated:
+        sys.exit("Unrelated changes are present. Preserve them and resolve the sync in its original working tree.")
     bad = []
     for f in files:
         full = os.path.join(ROOT, f)
@@ -333,19 +364,25 @@ def cmd_sync_resolved():
     if bad:
         sys.exit("These files still have conflict markers; resolve them first:\n  " + "\n  ".join(bad))
     for f in files:
-        git("add", "-A", "--", f, check=False)
+        if f in changed:
+            git("add", "--", f)
     write_config({"upstream_synced": sha, "workflow_version": version})
     git("add", "--", config_path())
-    os.remove(PENDING)
+    pending.unlink()
+    if allowed_file.exists():
+        allowed_file.unlink()
     print(f"Conflicts resolved; sync baseline updated to {sha[:7]} (version {version}). Run python3 .workory/scripts/check.py, then commit.")
 
 
 def cmd_sync(args):
     if "--resolved" in args:
         return cmd_sync_resolved()
-    if os.path.exists(PENDING):
+    pending = sync_dir() / "pending"
+    if pending.exists():
         sys.exit("The last sync still has unresolved conflicts: resolve them, then run sync --resolved.")
     apply = "--apply" in args
+    if apply:
+        require_clean_main()
     rest = [a for a in args if a != "--apply"]
     theirs_ref = rest[0] if rest else "upstream/main"
     cfg = read_config()
@@ -399,7 +436,7 @@ def cmd_sync(args):
         # both sides changed
         if o and t and b and o[0] == t[0] == "100644":
             if apply:
-                tmp = os.path.join(ROOT, ".git", "workory-sync")
+                tmp = sync_dir()
                 os.makedirs(tmp, exist_ok=True)
                 fb, ft = os.path.join(tmp, "base"), os.path.join(tmp, "theirs")
                 open(fb, "wb").write(blob_bytes(b[1]))
@@ -429,8 +466,10 @@ def cmd_sync(args):
         print("\n(Preview only; add --apply to run it.)")
         return
     if report["Conflicts"]:
-        os.makedirs(os.path.dirname(PENDING), exist_ok=True)
-        open(PENDING, "w", encoding="utf-8").write("\n".join([theirs_sha, version] + report["Conflicts"]))
+        pending.parent.mkdir(parents=True, exist_ok=True)
+        allowed = set().union(*(report[key] for key in ("Updated", "Added", "Removed", "Merged", "Conflicts")))
+        (pending.parent / "allowed").write_text("\n".join(sorted(allowed)), encoding="utf-8")
+        pending.write_text("\n".join([theirs_sha, version] + report["Conflicts"]), encoding="utf-8")
         print("\nConflicts: resolve each one (edit the conflict markers, or decide to keep / delete the file), then run sync --resolved.")
         sys.exit(2)
     write_config({"upstream_synced": theirs_sha, "workflow_version": version})
@@ -561,6 +600,7 @@ def cmd_readme(args):
 
 
 if __name__ == "__main__":
+    reject_legacy(Path(ROOT))
     cmds = {"paths": cmd_paths, "export": cmd_export, "privacy": cmd_privacy, "sync": cmd_sync,
             "apply-to": cmd_apply_to, "baseline": cmd_baseline, "readme": cmd_readme}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:

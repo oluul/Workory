@@ -8,10 +8,17 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: python3 .workory/scripts/check.py
+      - run: python .workory/scripts/check.py
+      - if: hashFiles('tests/test_workory.py') != ''
+        run: python -m unittest discover -s tests -v

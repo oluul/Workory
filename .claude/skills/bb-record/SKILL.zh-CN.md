@@ -26,7 +26,7 @@
 
 1. **读上下文**：先看 `data/timeline.md`，以及与用户所说内容相关的现有档案（`data/experiences/`、`data/projects/`）和 `data/open-questions.md`，弄清楚哪些已经记录过。
 
-2. **过滤**：按 CLAUDE.md 第 2.1 节判断每条信息是否值得记。无关的丢弃，拿不准的标为“存疑”。
+2. **过滤**：按 CLAUDE.md 第 2.1 节判断每条信息是否值得记。无关的丢弃，拿不准的在回复中标为“存疑，未记录”。
 
 3. **复述理解**：用自己的话、按结构（是哪段经历/哪个项目、背景、做了什么、结果）复述给用户。明确指出：
    - 你理解但用户没明说、属于推测的部分；
@@ -43,7 +43,7 @@
 8. **合并进 data**（CLAUDE.md 第 4、7、8 节）：
    - 已有档案 → 合并到对应小标题下，`sources` 追加本次 inbox 文件，更新 `updated`。
    - `inbox/`、`data/experiences/`、`data/projects/` 等目录不存在时直接创建。
-   - 新公司/新项目 → 复制 `.workory/templates/experience.md` 或 `.workory/templates/project.md`（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`）新建，并在 `data/timeline.md` 加一行。**不要把新项目塞进别的项目文件。** 新项目要在所属经历文件的“主要项目”下加链接，`experience:` 填该经历的文件名（不含 `.md`）；所属公司尚无档案时一并新建。
+   - 新公司/新项目 → 复制 `.workory/templates/experience.md` 或 `.workory/templates/project.md`（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`）新建，并在 `data/timeline.md` 加一行。**不要把新项目塞进别的项目文件。** 新项目要在所属经历文件的“主要项目”下加链接，`experience:` 填该经历的文件名（不含 `.md`）；所属公司尚无档案时一并新建。个人或副业项目将 `experience:` 填为 `personal`，无需新建所属经历或添加经历内链接。
    - 涉及技能 → 更新 `data/skills.md`，链接到项目。
    - 与已有内容冲突 → 两种说法并存（各注来源与日期），并在该文件“待补充”和 `data/open-questions.md` 高优先级中提问。不覆盖。
    - 单值字段冲突（头信息的日期、职位、人数等）→ 保留原值并加注释 `# 待确认，见待补充`，另一说法写进“待补充”和 open-questions（CLAUDE.md 第 8 节）。
@@ -69,7 +69,7 @@
 - 旧简历内容多时，按经历或项目分批确认、分批提交；写入后按访谈方式挖最重要的缺口。
 - 同样的内容已经导入过（对照 inbox 与档案）：已有的说一句“已记录过”，只合并新的部分，不重复建档；全部都有就不写入。
 - 用户取消或不确认：什么都不写，用 ⏸️ 暂未写入 列出内容。
-- **推送前确认仓库私有**（本会话第一次推送导入内容时）：运行 `url=$(git remote get-url origin) && gh repo view "$url" --json visibility --jq .visibility`（指明 origin，否则 gh 可能去查公开的 `upstream`）。只有输出 `PRIVATE` 才推送，`INTERNAL` 等其他结果都不算私有；是 `PUBLIC` 时只在本地提交，不推送，请用户先把仓库改为私有（不要替用户改设置，也不要为存资料去 fork 公开模板）；查不到（没有 `gh`、未登录、没有远端）时同样只在本地提交，请用户确认仓库是私有的再推送。这些情况都不用 ✅（CLAUDE.md 第 13 节）。
+- **按 CLAUDE.md 第 12 节安全推送**，每次提交都适用，包括导入。离线或无法验证远端时仅在本地提交。
 - 还没有素材库：请用户按上游 [INSTALL.md](https://github.com/oluul/Workory/blob/main/INSTALL.md) 建一个私有仓库，建好后在里面再粘贴一次；在那之前不要写文件。当前环境不能写文件时（普通聊天），说明无法保存，把整理好的内容给用户复制，不说“已记录”。
 
 ## 访谈方式

@@ -11,7 +11,7 @@
 ## 步骤
 
 1. **准备**：若 `.workory/config.md` 的 `upstream_synced` 为空，`sync` 会自动识别与本地一致的上游提交作为基线；识别不到时先运行 `python3 .workory/scripts/workory.py baseline` 查看差异最少的候选，与用户确认后用 `baseline --write <提交>` 写入。
-   `git pull origin main`；工作区必须干净（有未提交改动先处理）。确认存在 `upstream` 远程（没有则按 `.workory/config.md` 的 `upstream` 添加），然后 `git fetch upstream`。
+   按 CLAUDE.md 第 12 节核实 Git 状态干净、origin 私有，然后仅快进更新。另行核对 upstream 地址与配置一致（缺少时添加），再拉取上游。任一检查失败都停止。
 
 2. **看有什么变化**：
    - 比较 `.workory/config.md` 的 `workflow_version` 与 `upstream/main` 的 `.workory/VERSION`；相同且 `python3 .workory/scripts/workory.py sync` 显示无变化 → 告知已是最新，结束。
@@ -32,6 +32,6 @@
 
 7. **刷新 README**：运行 `python3 .workory/scripts/workory.py readme`，让 README 中自动维护的部分随新版本更新（标记之外的内容不动）。
 
-8. **检查与提交**：`python3 .workory/scripts/check.py` 通过后，提交 `chore(sync): update workflow to v<版本>`（正文列出主要变化），推送到 `main`。
+8. **检查与提交**：`python3 .workory/scripts/check.py` 通过后，提交 `chore(sync): update workflow to v<版本>`（正文列出主要变化），按 CLAUDE.md 第 12 节安全推送。
 
-9. **收尾**：✅ 块收尾；如果本地有对工作流的修改被保留，提醒用户这些修改可以考虑用 `bb-contribute` 贡献给上游。
+9. **收尾**：按 CLAUDE.md 第 13 节仅在流程完成时使用 ✅；如果本地有对工作流的修改被保留，提醒用户这些修改可以考虑用 `bb-contribute` 贡献给上游。
