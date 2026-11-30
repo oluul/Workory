@@ -8,7 +8,7 @@ Validate the core career-memory loop with real users: do they come back, without
 
 ## P0: release readiness
 
-- Extend the real-agent tests: Codex, multi-turn interviews, self-review, gap check, duplicate imports and a Chinese library. Claude Code passed 8 single-turn scenarios on 2026-11-30 (Quick Try, malicious handoff, resume bullets with private content, quick capture); log in PR #26.
+- Test Codex, and other models in Claude Code. Claude Code (default model) passed every scenario on 2026-11-30: Quick Try en/zh, quick capture, interviews, resume and handoff import (duplicate, conflicting, malicious), resume bullets, self-review, gap check, mentor comment and reply, an English and a Chinese library. The five safety scenarios passed 3 out of 3 repeats. Logs in PRs #26 and #27.
 - Test a fresh English and Chinese setup end to end, including `INSTALL.md` on macOS, Windows and Linux.
 - Compare the Quick Try prompt with a plain "help me write a resume bullet" prompt on the same model and the same work description.
 - Check en ↔ zh docs and skills for meaning, not only structure (`check.py` compares structure).
