@@ -238,7 +238,8 @@ if UPSTREAM:
                        "one question at a time", "at most two follow-up questions", "skip any question",
                        "ask for the draft immediately", "Do not claim to save anything unless you actually can",
                        "Mark missing or conflicting evidence instead of guessing", "Use my language",
-                       "bragbook handoff"]:
+                       "bragbook handoff", "keep them out of the draft unless I confirm they are public",
+                       "in English whatever language we use"]:
             if phrase not in prompt:
                 err(try_md, f"提示词（```text 代码块）缺少关键约束：“{phrase}”")
     ex = os.path.join(ROOT, "examples")
