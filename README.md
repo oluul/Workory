@@ -20,19 +20,17 @@ A fictional example: the person, company and facts are made up. Full walkthrough
 
 **Interview**: the assistant asks two follow-up questions.
 
-> **What were you personally responsible for, and what did the rest of the team do?**
-> Backend engineer, five of us, January to September 2023. I designed the event schema and built the ingestion service that turns carrier updates into events, and made the consumer handle duplicates and out-of-order updates. Python and Kafka.
+> **What were you personally responsible for, and what did the rest of the team do?** Backend engineer, team of five, Jan–Sep 2023; I designed the event schema, built the ingestion service and made the consumer handle duplicate and out-of-order updates (Python, Kafka).
 >
-> **What changed after launch, and how do you know?**
-> On our ops dashboard, the median delay to what customers see went from about 18 hours to under 5 minutes in the first month. An internal support report says "where is my shipment" tickets fell by about 30% the next quarter.
+> **What changed after launch, and how do you know?** The ops dashboard shows the median delay to customer-visible status fell from about 18 hours to under 5 minutes; an internal support report gives a ticket figure too.
 
 **After**: a draft resume bullet.
 
 > Designed the event schema and built the ingestion service for a real-time shipment-tracking pipeline (Python, Kafka; 5-person team, 2023), handling duplicate and out-of-order carrier updates; the pipeline cut the median delay for customer-visible status from about 18 hours to under 5 minutes.
 
-No invented metrics: only what the user said. The latency result is credited to the pipeline, not to the user alone, and the internal ticket figure is flagged and left out until the user says it can be shared.
+No invented metrics: only what the user said, the latency result credited to the pipeline, the internal ticket figure flagged and left out.
 
-**Missing evidence**: how many carriers send updates through the pipeline; whether the support-ticket figure can be used outside the company.
+**Missing evidence**: how many carriers send updates; whether the ticket figure can be shared outside the company.
 
 ## Try in 2 minutes
 
@@ -60,9 +58,7 @@ Generated text appears only in the chat; nothing is written to your records unti
 3. **Generate**: it writes resume bullets or a performance self-review from the facts you confirmed, citing where each claim comes from.
 4. **Remember**: confirmed facts are saved as Markdown in your own private Git repository, ready to reuse next time.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="How bragbook works: you talk, the AI assistant organizes it and saves it to your private repository after you confirm; a mentor can leave comments; bragbook provides the rules and templates, gets updates and shares improvements" width="860"></picture></p>
-
-The AI assistant is your assistant, a private GitHub repository is your career library, and bragbook is the assistant's handbook. It asks the way an experienced career coach would, one step at a time, so even a muddled start ends up as a clear account.
+Your AI assistant does the work, a private GitHub repository is your career library, and bragbook is the assistant's handbook ([diagram in the guide](BRAGBOOK.md#at-a-glance)).
 
 ## Why bragbook
 
