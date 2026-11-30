@@ -22,7 +22,7 @@ Already in place: `bb-generate` turns material into resume bullets and performan
 
 ## 4. Interview preparation
 
-- A new material type for `bb-generate`: turn each project's 「关键决策」 (key decisions) and 「难点与解决」 (challenges and solutions) into STAR-format interview stories that map to common behavioral questions.
+- A new material type for `bb-generate`: turn each project's "Key decisions" and "Challenges" sections into STAR-format interview stories that map to common behavioral questions.
 
 ## 5. Claude Code plugin
 

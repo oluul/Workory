@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""生成 bragbook 文档中的图示（SVG，GitHub 浅色 / 深色两套；图中文字为英文）。
+"""Generate the diagrams in the bragbook docs (SVG, GitHub light and dark; diagram text in English).
 
-用法：python3 diagrams.py <字体目录> <输出目录>
-字体目录中需要：
+Usage: python3 diagrams.py <font dir> <output dir>
+The font dir needs:
   noto-sans-latin-400-normal.woff2
   noto-sans-latin-700-normal.woff2
   jetbrains-mono-latin-400-normal.woff2
-（来自 npm 包 @fontsource/noto-sans 与 @fontsource/jetbrains-mono 的 files/ 目录）
-图的标题写在文档的 Markdown 里，SVG 中不重复。
-用到的字会被抽取成子集并内嵌进 SVG，因此在任何设备上显示一致。
+(from the files/ directory of the npm packages @fontsource/noto-sans and @fontsource/jetbrains-mono)
+Diagram titles live in the docs' Markdown and are not repeated in the SVG.
+The glyphs used are subset and embedded in the SVG, so it looks the same on every device.
 """
 import base64, io, os, sys
 from fontTools.ttLib import TTFont
@@ -39,11 +39,11 @@ THEMES = {
 
 class SVG:
     def __init__(self, w, h, theme, top=0):
-        """top：从这个 y 坐标开始输出，上方的空白被裁掉。"""
+        """top: output starts at this y; the blank space above is cropped."""
         self.w, self.h, self.top, self.t, self.els = w, h, top, THEMES[theme], []
         self.used = {k: set() for k in FONTS}
 
-    # ---------- 基础 ----------
+    # ---------- basics ----------
     def width(self, text, size, weight=400, mono=False):
         cmap, hmtx, upm = _metrics[("mono" if mono else "sans", 400 if mono else weight)]
         total = 0
@@ -75,7 +75,7 @@ class SVG:
         self.els.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{s}" stroke-width="{sw}"{extra}{op}/>')
 
     def topbar(self, x, y, w, color, r=12, h=4):
-        """卡片顶部的彩色条，裁剪到卡片圆角内。"""
+        """Colored bar at the top of a card, clipped to the card's rounded corners."""
         self._clip = getattr(self, "_clip", 0) + 1
         cid = f"tb{self._clip}"
         self.els.append(f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{r*2}" rx="{r}"/></clipPath>')
@@ -84,7 +84,7 @@ class SVG:
     def fit(self, text, size, weight, maxw, mono=False):
         w = self.width(text, size, weight, mono)
         if w > maxw:
-            raise SystemExit(f"文字超出范围：「{text}」宽 {w:.0f}px，最多 {maxw}px")
+            raise SystemExit(f"text too wide: \"{text}\" is {w:.0f}px, at most {maxw}px")
 
     def raw(self, s):
         self.els.append(s)
@@ -95,9 +95,9 @@ class SVG:
     def end(self):
         self.els.append("</g>")
 
-    # ---------- 组件 ----------
+    # ---------- components ----------
     def arrow(self, x1, y1, x2, y2, color, dash=False, sw=2):
-        """直线箭头，终点在 (x2, y2)。"""
+        """Straight arrow ending at (x2, y2)."""
         import math
         ang = math.atan2(y2 - y1, x2 - x1)
         L, W = 10, 5.5
@@ -114,12 +114,12 @@ class SVG:
         return w
 
     def chips(self, x, y, items, maxw, gap=6, h=22, vgap=6, draw=True):
-        """换行排列的标签，返回最后一行的底部 y。draw=False 时只计算高度。"""
+        """Wrapped row of tags; returns the bottom y of the last row. With draw=False, only measures the height."""
         cx, cy = x, y
         for s in items:
             w = self.width(s, 12, mono=True) + 14
             if w > maxw:
-                raise SystemExit(f"标签过宽：「{s}」")
+                raise SystemExit(f"tag too wide: \"{s}\"")
             if cx + w > x + maxw:
                 cx, cy = x, cy + h + vgap
             if draw:
@@ -152,7 +152,7 @@ class SVG:
         self.els.append(f'<g transform="translate({x},{y}) scale(0.95)"><path fill="{color}" d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2z"/></g>')
 
     def person(self, cx, cy, color):
-        """人像图标（头 + 肩），画在头像圆内。"""
+        """Person icon (head + shoulders), drawn inside the avatar circle."""
         self.els.append(f'<circle cx="{cx}" cy="{cy-4.5}" r="5" fill="{color}"/>'
                         f'<path d="M{cx-9},{cy+11} a9,8.5 0 0 1 18,0 z" fill="{color}"/>')
 
@@ -160,7 +160,7 @@ class SVG:
         self.els.append(f'<rect x="{x}" y="{y-13}" width="4" height="18" rx="2" fill="url(#key)"/>')
         self.text(x + 14, y + 1, s, 13, self.t["muted"])
 
-    # ---------- 输出 ----------
+    # ---------- output ----------
     def _font_css(self):
         css = []
         for (fam, wt), chars in self.used.items():

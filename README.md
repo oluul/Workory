@@ -41,7 +41,7 @@ Think of it this way: **the AI assistant is your assistant, a private GitHub rep
 | "Write resume bullets for project X" | **Resume bullets**: 1–3 bullets from confirmed facts, each claim with its source |
 | "Write my self-review for this year" | **Performance self-review** for one project or a time range |
 | "What's still missing?" | **Gap check**: lists missing details, each with a question you can answer |
-| A mentor opens with `我是导师 <name>` ("I'm mentor …") | **Mentor review**: the mentor reads and leaves comments; you decide what to accept |
+| A mentor opens with "I'm mentor <name>" (in English or Chinese) | **Mentor review**: the mentor reads and leaves comments; you decide what to accept |
 | Run `npx bragbook-mcp setup` | **Read-only MCP access** for Claude Desktop, Cursor and similar tools |
 | `/bb-sync` | **Sync**: get new bragbook versions while keeping your own rule edits |
 
@@ -92,8 +92,7 @@ The more experience you have, the more detail you forget, and every resume rewri
 
 - want a formatted resume right now: today bragbook writes resume bullets and self-reviews for you to copy into your own resume; full resumes from a job description and PDF layout are planned (see [TODOs.md](TODOs.md));
 - don't want to use GitHub, or have no AI coding assistant available;
-- need several people editing the same material as a team;
-- work mainly in English: the rules, the full guide and your saved records are in Chinese.
+- need several people editing the same material as a team.
 
 </details>
 
@@ -124,14 +123,14 @@ Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
 BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
 ```
 
-It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; your library is stored in Chinese.
+It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; during setup you choose whether your library is stored in English or Chinese.
 
 ### On the web: nothing to install
 
 1. Open [create a repository from the template](https://github.com/new?template_name=bragbook&template_owner=oluul), set visibility to **Private**, and click **Create repository**.
    > ⚠️ Don't fork: a fork of a public repository is public too.
 2. Open Claude Code on the web (<https://claude.ai/code>) and pick the new repository.
-3. Say "初始化" (initialize): the assistant asks what to call you and creates the folders.
+3. Say "set up": the assistant confirms your library's language (English or Chinese), asks what to call you and creates the folders.
 
 Once set up, start describing your work, or say "I have an old resume, import it for me". After that you can say: "interview me about project X", "what's still missing?", "write resume bullets for project X", "write my self-review for this year", "show me my mentor's comments". The full guide is [BRAGBOOK.md](BRAGBOOK.md); examples are in [examples/](examples/).
 
@@ -184,7 +183,7 @@ Plain language works; type a command when you want to be explicit. `bb` is short
 
 ## Docs
 
-- [BRAGBOOK.md](BRAGBOOK.md): the full guide (in Chinese): more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates.
+- [BRAGBOOK.md](BRAGBOOK.md): the full guide: more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates, your library's language.
 - Data structure: [BRAGBOOK.md](BRAGBOOK.md), first section (what's in the repository) and [CLAUDE.md](CLAUDE.md) sections 3–5 (folder map, file format, visibility).
 - Architecture: [CONTRIBUTING.md](CONTRIBUTING.md) (how the workflow files, sync and contribution work).
 - Examples: [examples/en/](examples/en/README.md), a fictional sample library in English; [before / after walkthrough](examples/en/before-after.md). A Chinese sample with a different fictional person is in [examples/zh-CN/](examples/zh-CN/README.md).

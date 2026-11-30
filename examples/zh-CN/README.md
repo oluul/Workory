@@ -2,7 +2,7 @@
 
 [English](../en/README.md) · **简体中文**
 
-这是一个**虚构人物**的素材库，用来演示 bragbook 各类文件长什么样，也作为检查脚本的测试数据。英文示例是另一位虚构人物，见 [`../en/`](../en/README.md)。
+这是一个**虚构人物**的素材库，用来演示中文素材库（`language: zh-CN`）里 bragbook 各类文件长什么样，也作为检查脚本的测试数据。英文示例是另一位虚构人物，见 [`../en/`](../en/README.md)。
 
 - 前后对比演示（一句话 → 追问 → 简历要点与绩效自评，附 60 秒演示脚本）：[`before-after.md`](before-after.md)。
 - 从 [`data/timeline.md`](data/timeline.md) 开始阅读。
