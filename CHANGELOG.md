@@ -8,6 +8,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 新增
 
+- **无安装试用**：新增英文的 `TRY.md`（仅上游，`bb-setup` 初始化时删除），提供一段可直接复制到任何 AI 聊天助手的提示词：一次一问、最多追问两次、可跳过或直接要草稿，输出一条简历要点草稿、已确认事实摘要和最多三条待补充证据，不编造、不假装已保存；附一段中文说明。README 开头加入入口。`check.py` 在上游模式下检查提示词是否保留这些关键约束，并检查 `TRY.md` 中的链接。
 - **会话标题**（`CLAUDE.md` 第 12 节、`bb-setup`）：工具允许助手设置会话标题时，统一命名为 `BragBook · <称呼>的职业数据源`，可加主题；不支持时不打扰用户。一句话安装的开头加上“BragBook：”，让工具自动生成的标题也带上品牌。
 - **一句话安装**：新增英文的 `INSTALL.md`（仅上游，`bb-setup` 初始化时删除），写给 AI 助手：检查 git / Python / GitHub CLI，引导用户在浏览器里登录 GitHub，在用户账号下从模板建私有仓库并确认可见性，再按 `bb-setup` 完成初始化。README 与 `BRAGBOOK.md` 的“开始使用”改为先给这句话，网页版的手动步骤保留。
 - 配套的只读 MCP 服务 [bragbook-mcp](https://github.com/oluul/bragbook-mcp)：运行 `npx bragbook-mcp setup` 后，Claude Desktop、Cursor 等工具可以直接查询档案。README、`BRAGBOOK.md` 与使用者 README 中加入了说明；`AGENTS.md` 新增一条：只想读取资料的助手优先使用 bragbook-mcp，否则只读 `data/` 并遵守公开性标记。
