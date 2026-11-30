@@ -71,11 +71,11 @@ Your AI assistant does the work, a private GitHub repository is your career libr
 - **Agent-native**: works inside the AI coding assistants you already use; no separate app.
 
 <details>
-<summary><b>Why a brag document, not just a resume?</b></summary>
+<summary><b>Why keep a career library?</b></summary>
 
-A "brag document" is a running record of what you got done, ready for resumes, reviews and interviews.
+Workory builds on the idea of a brag document: a running record of your work and its impact. Your career library keeps that material ready to reuse in resumes, self-reviews and interviews.
 
-| | Resume | Brag document |
+| | Resume | Career library |
 |---|---|---|
 | What it is | A finished product: one or two pages with only the best points | Raw material: everything you did, with context, data and the reasons behind decisions |
 | When you write it | When you need it, from memory | Along the way, right after the work, while you remember it best |
@@ -87,7 +87,7 @@ With only a resume, the trouble comes when you need to change it:
 - **Promotion case or performance review**: you need to show what you achieved and its impact, but the hard problem you solved six months ago is now a vague memory.
 - **Interview follow-ups**: "Why did you design it that way? What else did you consider?" One line on a resume can't answer that.
 
-The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A brag document reverses this: collect the raw material along the way, then pick what fits each occasion. Workory makes it easier: you talk, and the assistant organizes and asks about what's missing.
+The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A career library collects the raw material along the way, so you can pick what fits each occasion. Workory makes it easier: you talk, and the assistant organizes and asks about what's missing.
 
 </details>
 
