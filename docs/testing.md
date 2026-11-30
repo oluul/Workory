@@ -1,6 +1,6 @@
 # 测试与验证指南
 
-本文件只在上游仓库，`bb-setup` 初始化时删除。写给维护者：发版前怎么测、首次体验怎么计时、真实用户验证怎么记录。真实用户的反馈表见 [feedback-template.md](feedback-template.md)。
+本文件只在上游仓库，`bb-setup` 初始化时删除。写给维护者：发版前怎么测、首次体验怎么计时、真实用户验证怎么记录。真实用户的反馈表见 [feedback-template.zh-CN.md](feedback-template.zh-CN.md)（英文版 [feedback-template.md](feedback-template.md)）。
 
 > ⚠️ **真实结果只能来自真实用户。** 本文件中的“实际结果”、反馈表、决策门槛，都必须由负责人根据真人试用填写。AI 助手可以帮忙整理已有记录，**不得模拟、补写或推测用户反馈**，也不得用自测结果代替。
 
@@ -13,7 +13,7 @@ SIM=$(mktemp -d)/lib && cp -R /path/to/bragbook "$SIM" && cd "$SIM" && rm -rf .g
 # 空库用 init 骨架；示例库改为：cp -R examples/data examples/inbox examples/memory examples/mentor examples/.bragbook/config.md 到对应位置
 cp -R .bragbook/templates/init/. .
 rm -rf README.zh-CN.md examples .bragbook/templates/init CHANGELOG.md BRAGBOOK.md CONTRIBUTING.md \
-       TODOs.md INSTALL.md TRY.md docs .bragbook/upstream .github/PULL_REQUEST_TEMPLATE.md .github/assets
+       TODOs.md INSTALL.md TRY.md TRY.zh-CN.md docs .bragbook/upstream .github/PULL_REQUEST_TEMPLATE.md .github/assets
 sed -i '' 's/^owner_name:.*/owner_name: 测试者/' .bragbook/config.md   # Linux 去掉 ''
 python3 .bragbook/scripts/bragbook.py readme && python3 .bragbook/scripts/check.py
 git init -q && git add -A && git commit -qm "chore: test library"   # 之后用 git status 判断有没有写入
@@ -61,7 +61,7 @@ python3 .bragbook/scripts/check.py            # 上游模式：格式、链接�
 python3 .bragbook/scripts/check.py examples   # 单独检查示例库
 ```
 
-- **用户模式模拟**：按第 1 节建测试库，最后一行的 `check.py` 须通过，且仅上游文件（含 `docs/`、`TRY.md`、`examples/`）已删除。对应 [CONTRIBUTING.md](../CONTRIBUTING.md) 改动流程第 4 步。
+- **用户模式模拟**：按第 1 节建测试库，最后一行的 `check.py` 须通过，且仅上游文件（含 `docs/`、`TRY.md`、`TRY.zh-CN.md`、`examples/`）已删除。对应 [CONTRIBUTING.md](../CONTRIBUTING.md) 改动流程第 4 步。
 - **TRY 漂移检查**：临时删掉提示词中的 `bragbook handoff`，`check.py` 应报“缺少关键约束”；恢复后通过。
 - **bragbook-mcp**：测试在单独的仓库 [oluul/bragbook-mcp](https://github.com/oluul/bragbook-mcp)，按该仓库说明运行。
 
