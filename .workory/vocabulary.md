@@ -183,7 +183,7 @@ Decision bullets:
 | `Workory · <owner_name>'s career library` | `Workory · <用户称呼>的职业素材库` |
 | ` · <topic>` (once the topic is clear) | ` · <主题>` |
 | ` · mentor <name>` (mentor mode) | ` · 导师<导师名>` |
-| e.g. `Workory · Robin Vale's career library · Payment reconciliation` | 例：`Workory · 林舟的职业素材库 · 支付对账项目` |
+| e.g. `Workory · <owner_name>'s career library · Payment reconciliation` | 例：`Workory · <用户称呼>的职业素材库 · 支付对账项目` |
 
 ## 6. Trigger phrases (what people say)
 
