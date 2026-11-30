@@ -254,6 +254,12 @@ if UPSTREAM:
                        "in English whatever language we use"]:
             if phrase not in prompt:
                 err(try_md, f"prompt (```text block) is missing a key constraint: \"{phrase}\"")
+    # Both trial pages expose the same directly copyable prompt; avoid silent drift.
+    try_zh = os.path.join(ROOT, "TRY.zh-CN.md")
+    if os.path.isfile(try_md) and os.path.isfile(try_zh):
+        zh_match = re.search(r"```text\r?\n(.*?)```", read(try_zh), re.S)
+        if not zh_match or zh_match.group(1) != prompt:
+            err(try_zh, "copyable prompt must match TRY.md")
     # every fixed string check.py parses, and every English template heading, must be in the vocabulary
     vocab_file = os.path.join(ROOT, ".workory/vocabulary.md")
     vocab = read(vocab_file) if os.path.isfile(vocab_file) else ""

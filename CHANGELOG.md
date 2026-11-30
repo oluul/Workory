@@ -8,6 +8,8 @@ Breaking changes must carry a **Migration:** note under the entry; `bb-sync` rea
 
 ### Changed
 
+- Use career library terminology consistently in the bilingual README.
+- Make the trial prompt directly copyable in both languages and clarify saving a handoff.
 - Rename product identifiers and paths to Workory, retaining the `bb-*` commands. The workory-mcp companion is pending publication under its new name.
 
 ## [0.3.0] - 2026-11-30

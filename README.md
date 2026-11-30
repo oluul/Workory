@@ -10,7 +10,7 @@ Open source · Works with your AI assistant · Private by default
 
 **[Quick Try →](TRY.md)** · **[Get started →](#get-started)**
 
-Copy the prompt in [TRY.md](TRY.md) into a new AI chat and describe one piece of work. The interview produces a draft; see [how to save it](#try-in-2-minutes).
+Copy the prompt, paste it into a new chat, and describe one piece of work.
 
 ## See it in action
 
@@ -36,7 +36,7 @@ No invented metrics: only what the user said, the latency result credited to the
 
 ## Try in 2 minutes
 
-Copy the full prompt in **[TRY.md](TRY.md)**, paste it into a new AI chat and describe one piece of your work. Answer or skip the follow-up questions to get a draft, your stated facts and missing evidence. The trial in an ordinary chat does not write to your career library. When you want to save, ask for a `workory handoff`, then paste it into an agent working in your private library and confirm the facts. Avoid confidential details; check your AI provider’s policies. Two minutes is the aim, not a guarantee: it depends on the model and your input.
+Get a draft, your stated facts and missing evidence in about two minutes (a target, not a guarantee). The trial does not write to your career library; [save it later](TRY.md). Avoid confidential details and check your AI provider’s data retention policies.
 
 ## What you can do
 
@@ -71,11 +71,11 @@ Your AI assistant does the work, a private GitHub repository is your career libr
 - **Agent-native**: works inside the AI coding assistants you already use; no separate app.
 
 <details>
-<summary><b>Why a brag document, not just a resume?</b></summary>
+<summary><b>Why keep a career library?</b></summary>
 
-A "brag document" is a running record of what you got done, ready for resumes, reviews and interviews.
+Workory builds on the idea of a brag document: a running record of your work and its impact. Your career library keeps that material ready to reuse in resumes, self-reviews and interviews.
 
-| | Resume | Brag document |
+| | Resume | Career library |
 |---|---|---|
 | What it is | A finished product: one or two pages with only the best points | Raw material: everything you did, with context, data and the reasons behind decisions |
 | When you write it | When you need it, from memory | Along the way, right after the work, while you remember it best |
@@ -87,7 +87,7 @@ With only a resume, the trouble comes when you need to change it:
 - **Promotion case or performance review**: you need to show what you achieved and its impact, but the hard problem you solved six months ago is now a vague memory.
 - **Interview follow-ups**: "Why did you design it that way? What else did you consider?" One line on a resume can't answer that.
 
-The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A brag document reverses this: collect the raw material along the way, then pick what fits each occasion. Workory makes it easier: you talk, and the assistant organizes and asks about what's missing.
+The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A career library collects the raw material along the way, so you can pick what fits each occasion. Workory makes it easier: you talk, and the assistant organizes and asks about what's missing.
 
 </details>
 
