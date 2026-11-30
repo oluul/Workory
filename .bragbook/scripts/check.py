@@ -232,7 +232,7 @@ if UPSTREAM:
     # TRY.md 的提示词脱离仓库独立运行，须保留这些关键约束，防止与访谈规范漂移
     try_md = os.path.join(ROOT, "TRY.md")
     if os.path.isfile(try_md):
-        m = re.search(r"```text\n(.*?)```", read(try_md), re.S)
+        m = re.search(r"```text\r?\n(.*?)```", read(try_md), re.S)
         prompt = m.group(1) if m else ""
         for phrase in ["Never invent facts, metrics", "Distinguish my personal contribution from the team's",
                        "one question at a time", "at most two follow-up questions", "skip any question",
