@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""职业素材库一致性检查（只读，不修改任何文件）。
+"""Consistency check for a career library (read-only; changes no files).
 
-用法：python3 .bragbook/scripts/check.py [仓库根目录]
-有问题时逐条打印并以非零状态退出。只依赖 Python 标准库。
+Usage: python3 .bragbook/scripts/check.py [repository root]
+Prints each problem and exits non-zero if any. Needs only the Python standard library.
 """
 import os, re, sys
 
@@ -10,13 +10,15 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.pat
 errors = []
 
 VISIBILITY = {"private", "public-ok", "ask"}
-MENTOR_TYPES = {"提问", "建议", "建议改为", "注意"}
-MENTOR_STATUS = {"待处理", "已采纳", "部分采纳", "未采纳", "已回复"}
+# Both vocabularies are accepted (zh-CN and en), also mixed in one header
+MENTOR_TYPES = {"提问", "建议", "建议改为", "注意", "question", "suggestion", "rewrite", "note"}
+MENTOR_STATUS = {"待处理", "已采纳", "部分采纳", "未采纳", "已回复", "pending", "accepted", "partial", "declined", "answered"}
+PROJECTS_HEADING = r"^## (?:主要项目|Projects)\n"  # experience heading that lists its projects
 ID_RE = r"M-[0-9]{8}-[0-9]{2}"
 EXP_KEYS = ["type", "company", "title", "start", "end", "location", "employment", "tags", "visibility", "sources", "updated"]
 PROJ_KEYS = ["type", "name", "experience", "role", "start", "end", "team_size", "tech", "tags", "visibility", "sources", "updated"]
 INBOX_KEYS = ["date", "topic", "processed", "routed_to"]
-MANUAL_ONLY = {"bb-workflow", "bb-sync", "bb-contribute"}  # 只能由用户手动调用的 skill
+MANUAL_ONLY = {"bb-workflow", "bb-sync", "bb-contribute"}  # skills only the user may invoke
 
 
 def err(path, msg):
@@ -43,11 +45,11 @@ def md_files(*dirs):
 
 def front_matter(path, text):
     if not text.startswith("---\n"):
-        err(path, "缺少 YAML 头信息（文件须以 --- 开头）")
+        err(path, "missing YAML front matter (the file must start with ---)")
         return None
     end = text.find("\n---\n", 4)
     if end < 0:
-        err(path, "YAML 头信息没有结束的 ---")
+        err(path, "YAML front matter has no closing ---")
         return None
     fm = {}
     for line in text[4:end].split("\n"):
@@ -58,7 +60,7 @@ def front_matter(path, text):
 
 
 def strip_code(text):
-    """去掉代码块与行内代码，避免把示例当成真实内容。"""
+    """Drop code blocks and inline code so examples are not taken as real content."""
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     return re.sub(r"`[^`\n]*`", "", text)
 
@@ -73,20 +75,20 @@ def check_comment_nesting(path, text):
     for m in re.finditer(r"<!--|-->", body):
         if m.group() == "<!--":
             if depth_open is not None:
-                err(path, "HTML 注释嵌套（注释内又出现 <!--），渲染会出错")
+                err(path, "nested HTML comment (<!-- inside a comment) breaks rendering")
                 return
             depth_open = m.start()
         else:
             depth_open = None
     if depth_open is not None:
-        err(path, "HTML 注释没有闭合")
+        err(path, "unclosed HTML comment")
     opens = len(re.findall(r"<!--\s*private\b", body))
     closes = len(re.findall(r"<!--\s*/private\s*-->", body))
     if opens != closes:
-        err(path, f"私密标记不成对：<!-- private 出现 {opens} 次，<!-- /private --> 出现 {closes} 次")
+        err(path, f"unpaired private markers: <!-- private appears {opens} time(s), <!-- /private --> {closes} time(s)")
 
 
-# 1. data/ 头信息
+# 1. data/ front matter
 for p in md_files("data"):
     t = read(p)
     fm = front_matter(p, t)
@@ -101,24 +103,24 @@ for p in md_files("data"):
         keys = PROJ_KEYS
     for k in keys:
         if k not in fm:
-            err(p, f"头信息缺少字段 {k}")
+            err(p, f"front matter is missing {k}")
     v = fm.get("visibility")
     if v is not None and v not in VISIBILITY:
-        err(p, f"visibility 取值无效：{v!r}（应为 private / public-ok / ask）")
+        err(p, f"invalid visibility: {v!r} (use private / public-ok / ask)")
     if rel.startswith("data/projects/"):
         exp = fm.get("experience", "")
         if exp and exp != "personal" and not os.path.exists(os.path.join(ROOT, "data/experiences", exp + ".md")):
-            err(p, f"experience: {exp} 找不到对应的 data/experiences/{exp}.md")
+            err(p, f"experience: {exp} has no matching data/experiences/{exp}.md")
         elif exp and exp != "personal":
-            m = re.search(r"^## 主要项目\n(.*?)(?=^## |\Z)", read(os.path.join(ROOT, "data/experiences", exp + ".md")), re.M | re.S)
+            m = re.search(PROJECTS_HEADING + r"(.*?)(?=^## |\Z)", read(os.path.join(ROOT, "data/experiences", exp + ".md")), re.M | re.S)
             links = re.findall(r"\]\(([^)\s]+)\)", m.group(1) if m else "")
             if os.path.basename(p) not in {os.path.basename(x.split("#")[0]) for x in links}:
-                err(p, f"data/experiences/{exp}.md 的「主要项目」中没有链接到本项目")
+                err(p, f"data/experiences/{exp}.md does not link this project under \"Projects\" (主要项目)")
     for src in re.findall(r"inbox/[^,\]\s]+\.md", fm.get("sources", "")):
         if not os.path.exists(os.path.join(ROOT, src)):
-            err(p, f"sources 中的 {src} 不存在")
+            err(p, f"{src} in sources does not exist")
 
-# 2. inbox 头信息
+# 2. inbox front matter
 for p in md_files("inbox"):
     t = read(p)
     fm = front_matter(p, t)
@@ -127,51 +129,51 @@ for p in md_files("inbox"):
         continue
     for k in INBOX_KEYS:
         if k not in fm:
-            err(p, f"头信息缺少字段 {k}")
+            err(p, f"front matter is missing {k}")
     for dst in re.findall(r"(?:data|memory)/[^,\]\s]+\.md", fm.get("routed_to", "")):
         if not os.path.exists(os.path.join(ROOT, dst)):
-            err(p, f"routed_to 中的 {dst} 不存在")
+            err(p, f"{dst} in routed_to does not exist")
 
-# 3. 模板与 mentor/ 的注释
+# 3. comments in templates and mentor/
 for p in md_files(".bragbook/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
-# 4. 相对链接
+# 4. relative links
 LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "before-after.zh-CN.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
     if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/readme/")):
-        continue  # 初始化骨架中的链接相对于新仓库根目录，不在此处检查
+        continue  # links in the init skeleton are relative to a new repo root; not checked here
     t = strip_comments(strip_code(read(p)))
     for target in re.findall(r"\]\(([^)\s]+)\)", t):
         if re.match(r"^(https?:|mailto:|#)", target):
             continue
         target = target.split("#")[0]
         if target and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p), target))):
-            err(p, f"链接指向的文件不存在：{target}")
+            err(p, f"link target does not exist: {target}")
 
 # 5. skills
 skills_dir = os.path.join(ROOT, ".claude/skills")
 for d in sorted(os.listdir(skills_dir)) if os.path.isdir(skills_dir) else []:
     sp = os.path.join(skills_dir, d, "SKILL.md")
     if not os.path.isfile(sp):
-        err(os.path.join(skills_dir, d), "缺少 SKILL.md")
+        err(os.path.join(skills_dir, d), "missing SKILL.md")
         continue
     fm = front_matter(sp, read(sp)) or {}
     if fm.get("name") != d:
-        err(sp, f"name 应与目录名一致：name={fm.get('name')!r}，目录={d!r}")
+        err(sp, f"name must match the directory: name={fm.get('name')!r}, directory={d!r}")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", d) or len(d) > 64:
-        err(sp, "skill 名只能用小写字母、数字和单个连字符，且不超过 64 个字符")
+        err(sp, "skill names use only lower-case letters, digits and single hyphens, at most 64 characters")
     if not fm.get("description"):
-        err(sp, "缺少 description")
+        err(sp, "missing description")
     if d in MANUAL_ONLY and fm.get("disable-model-invocation") != "true":
-        err(sp, "该 skill 只能由用户手动调用，须设置 disable-model-invocation: true（CLAUDE.md 第 14 节第 7 条）")
+        err(sp, "this skill may only be invoked by the user: set disable-model-invocation: true (CLAUDE.md section 14, item 7)")
 agents_link = os.path.join(ROOT, ".agents/skills")
 if os.path.lexists(agents_link) and not os.path.isdir(agents_link):
-    # 不支持符号链接的系统上会被检出为文本文件，内容是链接目标，视为正常
+    # on systems without symlinks it is checked out as a text file holding the target; that is fine
     if not (os.path.isfile(agents_link) and read(agents_link).strip() == "../.claude/skills"):
-        err(agents_link, ".agents/skills 链接失效")
+        err(agents_link, ".agents/skills link is broken")
 
-# 6. 导师意见
+# 6. mentor comments
 seen = {}
 for p in md_files("data", "mentor"):
     t = strip_comments(strip_code(read(p)))
@@ -181,19 +183,19 @@ for p in md_files("data", "mentor"):
             continue
         parts = [x.strip() for x in m.group(1).split("·")]
         if len(parts) != 4 or not re.fullmatch(ID_RE, parts[0]):
-            err(p, f"导师意见头格式应为“编号 · 类型 · 状态 · 导师名”：{line.strip()}")
+            err(p, f"mentor comment header must be \"ID · type · status · mentor\": {line.strip()}")
             continue
         mid, typ, status, _ = parts
         if typ not in MENTOR_TYPES:
-            err(p, f"{mid} 类型无效：{typ}")
+            err(p, f"{mid} invalid type: {typ}")
         if status not in MENTOR_STATUS:
-            err(p, f"{mid} 状态无效：{status}")
+            err(p, f"{mid} invalid status: {status}")
         if mid in seen:
-            err(p, f"{mid} 编号重复（另见 {seen[mid]}）")
+            err(p, f"{mid} duplicate ID (also in {seen[mid]})")
         seen[mid] = os.path.relpath(p, ROOT)
 
-# 7. 上游 / 实例模式
-sys.dont_write_bytecode = True  # 不生成 __pycache__
+# 7. upstream / instance mode
+sys.dont_write_bytecode = True  # no __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bragbook  # noqa: E402
 
@@ -213,15 +215,19 @@ def manifest_files():
             yield full
 
 
-# 合并冲突标记
+# merge conflict markers
 for p in md_files("."):
     if "/.git/" in p:
         continue
     if re.search(r"^(<<<<<<<|>>>>>>>) ", read(p), re.M):
-        err(p, "存在未处理的合并冲突标记")
+        err(p, "unresolved merge conflict markers")
 for p in manifest_files():
     if p.endswith(".py") and re.search(r"^(<<<<<<<|>>>>>>>) ", read(p), re.M):
-        err(p, "存在未处理的合并冲突标记")
+        err(p, "unresolved merge conflict markers")
+
+lang = bragbook.language(ROOT)
+if lang not in bragbook.LANGUAGES:
+    err(os.path.join(ROOT, bragbook.config_path(ROOT)), f"invalid language: {lang!r} (use {' or '.join(bragbook.LANGUAGES)})")
 
 if UPSTREAM:
     for p in manifest_files():
@@ -230,11 +236,11 @@ if UPSTREAM:
         except (UnicodeDecodeError, IsADirectoryError):
             continue
         for _, why, line in bragbook.scan_text(text, set()):
-            err(p, f"工作流文件中出现{why}：{line.strip()[:80]}")
+            err(p, f"workflow file contains {why}: {line.strip()[:80]}")
     for p in bragbook.INSTANCE_ONLY:
         if os.path.exists(os.path.join(ROOT, p.rstrip("/"))):
-            err(os.path.join(ROOT, p), "上游仓库不得包含仅属于个人仓库的内容")
-    # TRY.md 的提示词脱离仓库独立运行，须保留这些关键约束，防止与访谈规范漂移
+            err(os.path.join(ROOT, p), "the upstream repository must not contain personal-library content")
+    # The TRY.md prompt runs outside the repo; it must keep these key constraints so it does not drift from the interview rules
     try_md = os.path.join(ROOT, "TRY.md")
     if os.path.isfile(try_md):
         m = re.search(r"```text\r?\n(.*?)```", read(try_md), re.S)
@@ -246,23 +252,23 @@ if UPSTREAM:
                        "bragbook handoff", "keep them out of the draft unless I confirm they are public",
                        "in English whatever language we use"]:
             if phrase not in prompt:
-                err(try_md, f"提示词（```text 代码块）缺少关键约束：“{phrase}”")
+                err(try_md, f"prompt (```text block) is missing a key constraint: \"{phrase}\"")
     ex = os.path.join(ROOT, "examples")
     if os.path.isdir(ex):
         r = __import__("subprocess").run([sys.executable, os.path.abspath(__file__), ex], capture_output=True, text=True)
         if r.returncode:
-            err(ex, "示例未通过检查：\n" + r.stdout)
+            err(ex, "examples failed the check:\n" + r.stdout)
 elif patterns:
     cfg = bragbook.read_config(ROOT)
     if os.path.exists(os.path.join(ROOT, bragbook.LEGACY_CONFIG)):
-        err(os.path.join(ROOT, bragbook.LEGACY_CONFIG), "个人配置已改放在 .bragbook/config.md：运行 git mv bragbook.config.md .bragbook/config.md")
+        err(os.path.join(ROOT, bragbook.LEGACY_CONFIG), "personal settings now live in .bragbook/config.md: run git mv bragbook.config.md .bragbook/config.md")
     if not os.path.exists(os.path.join(ROOT, bragbook.config_path(ROOT))):
-        err(os.path.join(ROOT, bragbook.CONFIG), "缺少个人配置文件（可运行 bb-setup 生成）")
+        err(os.path.join(ROOT, bragbook.CONFIG), "missing personal settings file (bb-setup creates it)")
     elif not cfg.get("owner_name"):
-        err(os.path.join(ROOT, bragbook.config_path(ROOT)), "owner_name 未填写")
+        err(os.path.join(ROOT, bragbook.config_path(ROOT)), "owner_name is empty")
     rendered = bragbook.render_readme(ROOT)
     if rendered and rendered[0] != rendered[1]:
-        err(os.path.join(ROOT, "README.md"), "README 中自动维护的部分不是最新：运行 python3 .bragbook/scripts/bragbook.py readme")
+        err(os.path.join(ROOT, "README.md"), "the maintained part of README is out of date: run python3 .bragbook/scripts/bragbook.py readme")
     terms = bragbook.privacy_terms(ROOT)
     for p in manifest_files():
         try:
@@ -270,11 +276,11 @@ elif patterns:
         except (UnicodeDecodeError, IsADirectoryError):
             continue
         for _, why, line in bragbook.scan_text(text, terms):
-            err(p, f"工作流文件中出现{why}（工作流会同步到公开的上游，个人信息请放进 bragbook.config.md 或 memory/）：{line.strip()[:80]}")
+            err(p, f"workflow file contains {why} (the workflow syncs to the public upstream; keep personal information in .bragbook/config.md or memory/): {line.strip()[:80]}")
 
 if errors:
-    print(f"发现 {len(errors)} 个问题：")
+    print(f"Found {len(errors)} problem(s):")
     for e in errors:
         print("  - " + e)
     sys.exit(1)
-print("检查通过 ✅")
+print("Check passed ✅")

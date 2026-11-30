@@ -15,11 +15,14 @@ Breaking changes must carry a **Migration:** note under the entry; `bb-sync` rea
 - **Before/after example** (`examples/before-after.md`): one casual sentence turned into resume bullets and a self-review, step by step.
 - **Session titles**: where the tool allows it, sessions are named `BragBook · <name>的职业数据源` (`CLAUDE.md` section 12).
 - Companion read-only MCP server [bragbook-mcp](https://github.com/oluul/bragbook-mcp) lets Claude Desktop, Cursor and similar tools query your records.
+- **Groundwork for English career libraries**: `check.py` accepts English mentor comment types and statuses (`question` / `suggestion` / `rewrite` / `note`; `pending` / `accepted` / `partial` / `declined` / `answered`) and the `Projects` heading alongside the Chinese ones, mixed in one header too. A new `language: en | zh-CN` setting in `.bragbook/config.md` defaults to `zh-CN` when missing.
 
 ### Changed
 
 - README is now English first, with a Simplified Chinese version (`README.zh-CN.md`); upstream docs use one language per file. Your career library's README links to the Chinese version. The workflow, rules, templates and data stay in Chinese for now.
 - Contributor docs (`CONTRIBUTING.md`, `TODOs.md`, PR template) and this changelog, including its history, are now in English. New migration notes are marked **Migration:** instead of `迁移：`; `bb-sync` recognizes both.
+- `check.py` and `bragbook.py` messages are now in English, and sync conflict markers read `local` / `base` / `upstream`. Older README marker wording keeps working.
+- The privacy check also treats education entries naming an Institute, School or 学校 as school names.
 - When writing, committing or pushing fails, the assistant no longer shows ✅ and says exactly how far it got (e.g. committed locally but not pushed).
 
 ### Fixed

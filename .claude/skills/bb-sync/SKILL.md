@@ -17,10 +17,10 @@ disable-model-invocation: true
    - 比较 `.bragbook/config.md` 的 `workflow_version` 与 `upstream/main` 的 `.bragbook/VERSION`；相同且 `python3 .bragbook/scripts/bragbook.py sync` 显示无变化 → 告知已是最新，结束。
    - 读取 `upstream/main` 的 `CHANGELOG.md` 中比本地版本新的条目，用大白话总结：新增了什么、改了什么、对用户有什么影响；**不兼容的变化**单独标出，并说明其“Migration:”（旧版写作“迁移：”，两者都认）步骤。
 
-3. **预览**：运行 `python3 .bragbook/scripts/bragbook.py sync`，把将要 更新 / 新增 / 删除 / 合并 / 冲突 的文件列给用户；“保留本地”表示上游没改、保留你的本地修改。📝 请用户确认。
+3. **预览**：运行 `python3 .bragbook/scripts/bragbook.py sync`，把将要 更新（Updated）/ 新增（Added）/ 删除（Removed）/ 合并（Merged）/ 冲突（Conflicts）的文件列给用户；“保留本地”（Kept local）表示上游没改、保留你的本地修改。📝 请用户确认。
 
 4. **执行**：`python3 .bragbook/scripts/bragbook.py sync --apply`。
-   - 退出码 2 表示有冲突：逐个打开冲突文件，向用户解释“本地”“上次同步”“上游”分别是什么，按用户决定解决（编辑掉冲突标记；或决定保留 / 删除整个文件）。全部处理完后运行 `python3 .bragbook/scripts/bragbook.py sync --resolved`，它会确认没有残留冲突标记并更新同步基线。**不要**为了“再试一次”重新运行 `sync --apply`。
+   - 退出码 2 表示有冲突：逐个打开冲突文件，向用户解释冲突标记中的 `local`（本地）、`base`（上次同步）、`upstream`（上游）分别是什么（旧版脚本写作“本地”“上次同步”“上游”），按用户决定解决（编辑掉冲突标记；或决定保留 / 删除整个文件）。全部处理完后运行 `python3 .bragbook/scripts/bragbook.py sync --resolved`，它会确认没有残留冲突标记并更新同步基线。**不要**为了“再试一次”重新运行 `sync --apply`。
 
 5. **迁移数据**（如有不兼容变化）：按 CHANGELOG 的迁移说明逐项执行，单独提交 `refactor(data): ...`，只改格式不改事实。
 
