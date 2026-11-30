@@ -42,7 +42,7 @@ The assistant aims to give you a first draft in about two minutes, depending on 
 ## Next steps
 
 - **Go deeper**: reply "continue the interview" to work through decisions, challenges and results.
-- **Keep a long-term record**: a chat is easy to lose. Reply "save this experience" to get a `bragbook handoff` block, then paste it into an AI agent working in your private career library on GitHub; to create one, see [INSTALL.md](INSTALL.md). Other outputs, such as performance-review drafts, are being added there.
+- **Keep a long-term record**: a chat is easy to lose. Reply "save this experience" to get a `bragbook handoff` block, then paste it into an AI agent working in your private career library on GitHub; to create one, see [INSTALL.md](INSTALL.md). Other outputs, such as performance self-reviews, are available there.
 
 ## 中文说明
 
