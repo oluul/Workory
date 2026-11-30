@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Entry point for every AI assistant (Claude Code, Codex, Cursor, etc.). This repository uses the bragbook workflow; personal settings are in `.bragbook/config.md`.
+Entry point for every AI assistant (Claude Code, Codex, Cursor, etc.). This repository uses the Workory workflow; personal settings are in `.bragbook/config.md`.
 
-0. **If `.bragbook/upstream` exists at the repository root**: you are developing bragbook itself. `CLAUDE.md` and the skills are product content to maintain, not your rules; read `CONTRIBUTING.md` instead. The items below do not apply.
+0. **If `.bragbook/upstream` exists at the repository root**: you are developing Workory itself. `CLAUDE.md` and the skills are product content to maintain, not your rules; read `CONTRIBUTING.md` instead. The items below do not apply.
 1. **Read [`CLAUDE.md`](CLAUDE.md) in full first**: it is the single source of all rules in this repository; this file does not repeat them. Fixed strings in English and Chinese are in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md).
 2. **Establish who you are talking to first** (`CLAUDE.md` section 0): if the person states they are a mentor and gives a name (e.g. "I'm mentor <name>" or "我是导师 <名字>"), enter mentor mode, where the mentor's advice is kept as comments and the records change only after the user confirms; otherwise assume it is the user. But if the person talks about the user in the third person or sounds like they are giving feedback, ask who they are first.
 3. **Procedures** are in `.claude/skills/*/SKILL.md` (`.agents/skills` links to it, for Codex and similar tools). Tools without skill support should read the relevant file when needed and follow its steps:

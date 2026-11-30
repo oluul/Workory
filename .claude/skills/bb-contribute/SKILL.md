@@ -1,6 +1,6 @@
 ---
 name: bb-contribute
-description: Contribute a general improvement to this library's workflow back to upstream bragbook as a pull request. Decides whether the change is general or personal, exports only workflow files, runs a privacy scan, drafts the PR text and submits it after the user confirms. Runs only when the user explicitly types /bb-contribute; user mode only.
+description: Contribute a general improvement to this library's workflow back to upstream Workory as a pull request. Decides whether the change is general or personal, exports only workflow files, runs a privacy scan, drafts the PR text and submits it after the user confirms. Runs only when the user explicitly types /bb-contribute; user mode only.
 disable-model-invocation: true
 ---
 
@@ -35,7 +35,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 7. **Push and open the PR** (after the user confirms):
    - With write access to upstream: push the branch to upstream and open a PR against `main`.
-   - Without write access: fork upstream bragbook on GitHub (a public fork holds only the workflow, no personal data), push to the fork, and open a PR to upstream.
+   - Without write access: fork upstream Workory on GitHub (a public fork holds only the workflow, no personal data), push to the fork, and open a PR to upstream.
    - Open the PR with whatever tool is available: `gh pr create`, or the GitHub integration in the assistant's environment; if neither is available, give the compare link and the full text and ask the user to create it on the web.
 
 8. **Wrap up**: close with a ✅ block including the PR link; explain that once upstream merges and releases it, `bb-sync` brings it back.

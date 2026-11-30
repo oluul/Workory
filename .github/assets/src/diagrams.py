@@ -214,7 +214,7 @@ def how_it_works(theme):
     s.rect(306, 92, 250, 158)
     s.topbar(306, 92, 250, t["blue"])
     s.text(326, 124, "AI assistant", 16, t["fg"], 700)
-    s.text(326, 146, "Follows bragbook's rules", 12.5, t["muted"], maxw=216)
+    s.text(326, 146, "Follows Workory's rules", 12.5, t["muted"], maxw=216)
     for i, line in enumerate(["Organizes it into records", "Asks about missing details", "Tells you what it skipped"]):
         s.dot(332, 178 + i * 26 - 4, t["blue"], 3.5)
         s.text(344, 178 + i * 26, line, 13, t["fg"], maxw=200)
@@ -245,7 +245,7 @@ def how_it_works(theme):
     # bragbook
     s.rect(654, 490, 182, 80)
     s.dot(676, 516, t["green"])
-    s.text(690, 521, "bragbook", 15, t["fg"], 700)
+    s.text(690, 521, "Workory", 15, t["fg"], 700)
     s.text(672, 544, "Rules, templates, scripts", 12, t["muted"], maxw=152)
     s.text(672, 561, "No personal data", 12, t["muted"], maxw=152)
     s.arrow(650, 506, 585, 506, t["green"])
@@ -293,7 +293,7 @@ def sync(theme):
     s = SVG(860, 464, theme, top=68); t = s.t
     s.rect(24, 92, 812, 64, glow="green", stroke=t["green"], sw=1.5)
     s.dot(48, 118, t["green"])
-    s.text(62, 123, "bragbook", 16, t["fg"], 700)
+    s.text(62, 123, "Workory", 16, t["fg"], 700)
     s.text(44, 144, "Rules, templates and scripts. No personal data.", 12.5, t["muted"], maxw=772)
     repos = [(24, "Your career library", "Sync keeps your own rule edits and asks about each conflict", 1, "blue"),
              (442, "Other people's career libraries", "One per person, and no one can see the others", 0.7, None)]
@@ -325,7 +325,7 @@ def files(theme):
     up_chips = ["README", "BRAGBOOK.md", "CHANGELOG", "examples/", "templates/init/"]
     me_chips = ["data/", "inbox/", "memory/", "mentor/", ".bragbook/config.md"]
     wf_chips = ["CLAUDE.md", "AGENTS.md", ".claude/skills/", ".bragbook/scripts/", ".bragbook/templates/"]
-    s.dot(L + 8, 104, t["green"]); s.text(L + 22, 109, "bragbook (upstream)", 14, t["fg"], 700, maxw=CW - 22)
+    s.dot(L + 8, 104, t["green"]); s.text(L + 22, 109, "Workory (upstream)", 14, t["fg"], 700, maxw=CW - 22)
     s.dot(R + 8, 104, t["blue"]); s.text(R + 22, 109, "User's private repo", 14, t["fg"], 700, maxw=CW - 22)
     # row 1: height is the taller of the two cards
     y1 = 128

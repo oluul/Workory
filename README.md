@@ -1,4 +1,4 @@
-# bragbook
+# Workory
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -8,7 +8,9 @@ Turn everyday work into resume bullets, performance self-reviews, and a career l
 
 Open source · Works with your AI assistant · Private by default
 
-**[Try in 2 minutes →](TRY.md)** · **[Get started →](#get-started)**
+**[Quick Try →](TRY.md)** · **[Get started →](#get-started)**
+
+Copy the prompt in [TRY.md](TRY.md) into a new AI chat and describe one piece of work. The interview produces a draft; see [how to save it](#try-in-2-minutes).
 
 ## See it in action
 
@@ -26,7 +28,7 @@ A fictional example: the person, company and facts are made up. Full walkthrough
 
 **After**: a draft resume bullet.
 
-> Designed the event schema and built the ingestion service for a real-time shipment-tracking pipeline (Python, Kafka; 5-person team, 2023), handling duplicate and out-of-order carrier updates; the pipeline cut the median delay for customer-visible status from about 18 hours to under 5 minutes.
+> Designed the event schema and built the ingestion service for real-time shipment tracking, helping the team cut median customer-visible status delay from about 18 hours to under 5 minutes.
 
 No invented metrics: only what the user said, the latency result credited to the pipeline, the internal ticket figure flagged and left out.
 
@@ -34,7 +36,7 @@ No invented metrics: only what the user said, the latency result credited to the
 
 ## Try in 2 minutes
 
-No install and no repository, only an AI assistant you already use (Claude, ChatGPT, Gemini, …). Copy the prompt in **[TRY.md](TRY.md)** into a new chat and describe one piece of your work. You get a draft resume bullet, the facts you stated and the evidence still missing. Two minutes is the aim, not a guarantee: it depends on the model and how much you write.
+Copy the full prompt in **[TRY.md](TRY.md)**, paste it into a new AI chat and describe one piece of your work. Answer or skip the follow-up questions to get a draft, your stated facts and missing evidence. The trial in an ordinary chat does not write to your career library. When you want to save, ask for a `bragbook handoff`, then paste it into an agent working in your private library and confirm the facts. Avoid confidential details; check your AI provider’s policies. Two minutes is the aim, not a guarantee: it depends on the model and your input.
 
 ## What you can do
 
@@ -58,9 +60,9 @@ Generated text appears only in the chat; nothing is written to your records unti
 3. **Generate**: it writes resume bullets or a performance self-review from the facts you confirmed, citing where each claim comes from.
 4. **Remember**: confirmed facts are saved as Markdown in your own private Git repository, ready to reuse next time.
 
-Your AI assistant does the work, a private GitHub repository is your career library, and bragbook is the assistant's handbook ([diagram in the guide](BRAGBOOK.md#at-a-glance)).
+Your AI assistant does the work, a private GitHub repository is your career library, and Workory is the assistant's handbook ([diagram in the guide](BRAGBOOK.md#at-a-glance)).
 
-## Why bragbook
+## Why Workory
 
 - **Interview first, not rewriting**: it asks what you did, why and what changed, instead of polishing whatever you typed.
 - **Facts, not fiction**: nothing is saved until you confirm it, and it is instructed not to invent numbers, technologies or results. Missing evidence is marked as missing, and it tells you what it left out.
@@ -71,7 +73,7 @@ Your AI assistant does the work, a private GitHub repository is your career libr
 <details>
 <summary><b>Why a brag document, not just a resume?</b></summary>
 
-bragbook is named after the "brag document": a running record of what you got done, ready for resumes, reviews and interviews.
+A "brag document" is a running record of what you got done, ready for resumes, reviews and interviews.
 
 | | Resume | Brag document |
 |---|---|---|
@@ -85,16 +87,16 @@ With only a resume, the trouble comes when you need to change it:
 - **Promotion case or performance review**: you need to show what you achieved and its impact, but the hard problem you solved six months ago is now a vague memory.
 - **Interview follow-ups**: "Why did you design it that way? What else did you consider?" One line on a resume can't answer that.
 
-The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A brag document reverses this: collect the raw material along the way, then pick what fits each occasion. bragbook makes it easier: you talk, and the assistant organizes and asks about what's missing.
+The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A brag document reverses this: collect the raw material along the way, then pick what fits each occasion. Workory makes it easier: you talk, and the assistant organizes and asks about what's missing.
 
 </details>
 
 <details>
 <summary><b>Compared with other tools</b></summary>
 
-bragbook doesn't replace these tools; it is more like the source material behind them.
+Workory doesn't replace these tools; it is more like the source material behind them.
 
-| Tool | Good at | How bragbook differs |
+| Tool | Good at | How Workory differs |
 |---|---|---|
 | Resume templates, online resume builders | A good-looking resume, fast | Handles what to write, not layout: built up over time, so there's no last-minute recall |
 | Notes / knowledge bases (Notion, Obsidian, …) | Anything, in any form | Career content only; the assistant asks for details, keeps a fixed structure, and flags gaps and content not to make public. The cost: less freedom than a notes app |
@@ -123,7 +125,7 @@ To keep a long-term record, set up your own private career library ([INSTALL.md]
 Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
 
 ```text
-BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
+Workory: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
 ```
 
 It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; during setup you choose whether your library is stored in English or Chinese.
@@ -139,15 +141,15 @@ Once set up, start describing your work, or say "I have an old resume, import it
 
 ## Compatible AI assistants
 
-- **To keep a library**: an AI coding assistant that can read and write files in your repository, such as Claude Code or Codex.
-- **To try it**: a plain chat window (ChatGPT, Claude, Gemini, …) can run the [TRY](TRY.md) interview, but it can't maintain the library: it can't write to your repository or run the check script.
+- **To keep a library**: an assistant with access to read and write your repository and run the Python check script, such as a suitably configured coding agent.
+- **To try it**: an ordinary chat can run the [TRY](TRY.md) interview. Maintaining a library depends on the session having repository access and the ability to run the check script.
 - Output quality depends on the model you use.
 
 ## Your data. Your repository. Your AI.
 
 - Your records are plain Markdown files in a Git repository you own (a private GitHub repository is recommended). Every change is in the history and can be undone.
-- bragbook has no server or hosted database of its own and collects no data. It is rules, templates and scripts that use only the Python standard library.
-- The AI assistant you choose and the place you store the repository (such as GitHub) process your content under their own data policies. Check them; bragbook can't promise absolute privacy.
+- Workory has no server or hosted database of its own and collects no data. It is rules, templates and scripts that use only the Python standard library.
+- The AI assistant you choose and the place you store the repository (such as GitHub) process your content under their own data policies. Check them; Workory can't promise absolute privacy.
 - Your employer's confidentiality rules still apply. The assistant marks likely-sensitive content (internal figures, client names, colleagues' names) as private, but you decide what is safe to record.
 - Everything defaults to private (`visibility: private`); you decide item by item what can be made public later.
 
@@ -163,16 +165,16 @@ A mentor or career coach you invite to your private repository opens a session w
 </details>
 
 <details>
-<summary><b>Sync: get new bragbook versions</b></summary>
+<summary><b>Sync: get new Workory versions</b></summary>
 
-Send `/bb-sync` as its own message to get new bragbook versions while keeping your own rule edits; any conflict is put to you one at a time. `/bb-workflow` changes the rules in your library, and `/bb-contribute` shares a general improvement back as a pull request. Only bragbook's own files are synced or shared; your records stay in your repository. Details: [the guide, section 7](BRAGBOOK.md#7-updating-and-sharing-improvements).
+Send `/bb-sync` as its own message to get new Workory versions while keeping your own rule edits; any conflict is put to you one at a time. `/bb-workflow` changes the rules in your library, and `/bb-contribute` shares a general improvement back as a pull request. Only Workory's own files are synced or shared; your records stay in your repository. Details: [the guide, section 7](BRAGBOOK.md#7-updating-and-sharing-improvements).
 
 </details>
 
 <details>
 <summary><b>Commands</b></summary>
 
-Plain language works; type a command when you want to be explicit. `bb` is short for bragbook.
+Plain language works; type a command when you want to be explicit. `bb` is the legacy command prefix from bragbook.
 
 | Command | Purpose |
 |---|---|

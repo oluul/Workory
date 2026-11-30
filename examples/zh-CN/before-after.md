@@ -75,7 +75,7 @@ MISSING EVIDENCE
 - 效率数据，如页面开发时间前后对比。
 ```
 
-用户把它粘贴给在自己私有 bragbook 仓库里工作的 AI 助手。[`bb-record`](../../.claude/skills/bb-record/SKILL.md) 把它当作用户提供的素材：只导入 `FACTS I STATED`，丢掉 `DRAFT`，给一份 📝 草稿，用户回复一次“确认”就写入；推送前先确认仓库是私有的。
+用户把它粘贴给在自己私有 Workory 仓库里工作的 AI 助手。[`bb-record`](../../.claude/skills/bb-record/SKILL.md) 把它当作用户提供的素材：只导入 `FACTS I STATED`，丢掉 `DRAFT`，给一份 📝 草稿，用户回复一次“确认”就写入；推送前先确认仓库是私有的。
 
 示例素材库里存的就是这次保存的结果：
 
@@ -123,7 +123,7 @@ MISSING EVIDENCE
 ## 7. 自己复现
 
 1. 把[免安装试用](../../TRY.zh-CN.md)的提示词粘贴到任意 AI 聊天，发送第 1 步的原始描述，再逐字发送第 2 步的两个回答。不同模型措辞会不同；检查它没有加数字、把 CSS 变量记为团队的决策、把接入数量和效率列为待补。
-2. 在 bragbook 的本地副本里对 AI 助手说：“把 `examples/zh-CN/` 当作仓库根目录，按 `.claude/skills/bb-generate/SKILL.md` 为设计系统建设写简历要点和一段简短的绩效自评。”对照第 6 步，特别是主题方案一项和 ❓ 清单。
+2. 在 Workory 的本地副本里对 AI 助手说：“把 `examples/zh-CN/` 当作仓库根目录，按 `.claude/skills/bb-generate/SKILL.md` 为设计系统建设写简历要点和一段简短的绩效自评。”对照第 6 步，特别是主题方案一项和 ❓ 清单。
 
 ## 60 秒演示脚本
 

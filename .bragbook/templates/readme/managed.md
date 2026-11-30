@@ -1,6 +1,6 @@
-[![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
+[![Built with Workory](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![Workory version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
-> 📒 This career library was created with **[bragbook ↗](https://github.com/{{upstream}}/blob/main/README.md)**: you talk about your work however it comes out, and an AI assistant turns it into clear records you can turn into resume bullets or a self-review at any time, and later use for a personal website or interview prep.
+> 📒 This career library was created with **[Workory ↗](https://github.com/{{upstream}}/blob/main/README.md)**: you talk about your work however it comes out, and an AI assistant turns it into clear records you can turn into resume bullets or a self-review at any time, and later use for a personal website or interview prep.
 
 ## How to use
 
@@ -39,7 +39,7 @@ Your records live in [`data/`](data/); [`data/timeline.md`](data/timeline.md) is
 The repository is private: only you and the people you invite (such as a mentor) can see it.
 
 **Does it cost anything?**
-bragbook itself is free and open source. You need a GitHub account (private repositories are free) and an AI assistant such as Claude Code; AI tools are billed their own way.
+Workory itself is free and open source. You need a GitHub account (private repositories are free) and an AI assistant such as Claude Code; AI tools are billed their own way.
 
 **What if the assistant gets something wrong?**
 Tell it what is wrong and what it should be; it confirms with you and fixes it.
@@ -68,16 +68,16 @@ English and Chinese are supported; a library uses one language, chosen at setup.
 | `/bb-mentor-feedback` | Go through mentor comments |
 | `/bb-mentor` | For mentors: get an overview, review and leave comments |
 | `/bb-workflow` | Change the workflow itself: rules, templates and so on |
-| `/bb-sync` | Get a new version of bragbook |
-| `/bb-contribute` | Share your workflow improvements with bragbook |
+| `/bb-sync` | Get a new version of Workory |
+| `/bb-contribute` | Share your workflow improvements with Workory |
 
-**Changing rules, syncing, sharing improvements**: `/bb-workflow`, `/bb-sync` and `/bb-contribute` only run when you send a message that starts with the command, so chatting never triggers them by accident. Syncing only updates bragbook's own files; your records and the rules you changed are kept, and any conflict is put to you one at a time.
+**Changing rules, syncing, sharing improvements**: `/bb-workflow`, `/bb-sync` and `/bb-contribute` only run when you send a message that starts with the command, so chatting never triggers them by accident. Syncing only updates Workory's own files; your records and the rules you changed are kept, and any conflict is put to you one at a time.
 
 **Other AI tools**: in Codex, use `$` instead of `/`; other tools read [`AGENTS.md`](AGENTS.md).
 
 **Let other AI tools read your records**: to let Claude Desktop, Cursor or a resume tool query your records read-only, run `npx bragbook-mcp setup` in a terminal on your computer ([bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)), sign in to GitHub and pick this repository when prompted; no local clone is needed.
 
-**Folders**: your content is in `data/` (records), `inbox/` (the confirmed notes from each session), `memory/` (preferences) and `mentor/` (mentor comments). `.bragbook/` holds bragbook's scripts and templates; you don't need to open it.
+**Folders**: your content is in `data/` (records), `inbox/` (the confirmed notes from each session), `memory/` (preferences) and `mentor/` (mentor comments). `.bragbook/` holds Workory's scripts and templates; you don't need to open it.
 
 **More**: [Full guide ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md) (matches your version; [latest ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)) · [All rules](CLAUDE.md) · [Changelog ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 

@@ -1,6 +1,6 @@
-[![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
+[![Built with Workory](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![Workory version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
-> 📒 这个素材库用 **[bragbook ↗](https://github.com/{{upstream}}/blob/main/README.zh-CN.md)** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，随时可以写成简历要点、绩效自评，将来做个人网站、准备面试也能直接用。
+> 📒 这个素材库用 **[Workory ↗](https://github.com/{{upstream}}/blob/main/README.zh-CN.md)** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，随时可以写成简历要点、绩效自评，将来做个人网站、准备面试也能直接用。
 
 ## 怎么用
 
@@ -39,7 +39,7 @@
 仓库是私有的，只有你和你邀请的人（比如导师）能看到。
 
 **需要花钱吗？**
-bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免费）和一个 AI 助手，例如 Claude Code；AI 工具按各自的方式计费。
+Workory 本身免费、开源。你需要一个 GitHub 账号（私有仓库免费）和一个 AI 助手，例如 Claude Code；AI 工具按各自的方式计费。
 
 **助手记错了怎么办？**
 直接告诉它哪里不对、应该是什么，它会确认后改过来。
@@ -58,7 +58,7 @@ bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免
 <details>
 <summary><b>⚙️ 高级用法</b></summary>
 
-**命令**：不用记，直接说话也能触发；想更明确时可以输入命令。前缀 `bb` 是 bragbook 的缩写。
+**命令**：不用记，直接说话也能触发；想更明确时可以输入命令。前缀 `bb` 沿用原名称 bragbook 的命令。
 
 | 命令 | 用途 |
 |---|---|
@@ -68,16 +68,16 @@ bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免
 | `/bb-mentor-feedback` | 处理导师意见 |
 | `/bb-mentor` | 导师使用：了解情况、审阅并留下意见 |
 | `/bb-workflow` | 修改规则、模板等工作流本身 |
-| `/bb-sync` | 获取 bragbook 的新版本 |
-| `/bb-contribute` | 把你对工作流的改进分享给 bragbook |
+| `/bb-sync` | 获取 Workory 的新版本 |
+| `/bb-contribute` | 把你对工作流的改进分享给 Workory |
 
-**修改规则、同步新版本、分享改进**：`/bb-workflow`、`/bb-sync`、`/bb-contribute` 必须单独发一条以命令开头的消息才会执行，这样聊天时不会被误触发。同步只更新 bragbook 自己的文件，你的资料和你改过的规则都会保留，有冲突会逐个问你。
+**修改规则、同步新版本、分享改进**：`/bb-workflow`、`/bb-sync`、`/bb-contribute` 必须单独发一条以命令开头的消息才会执行，这样聊天时不会被误触发。同步只更新 Workory 自己的文件，你的资料和你改过的规则都会保留，有冲突会逐个问你。
 
 **其他 AI 工具**：Codex 中把 `/` 换成 `$`；其他工具会读取 [`AGENTS.md`](AGENTS.md)。
 
 **让其他 AI 读取你的资料**：想让 Claude Desktop、Cursor 或简历工具只读地查询你的档案，在电脑终端运行 `npx bragbook-mcp setup`（[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)），按提示登录 GitHub、选择这个仓库即可，不需要把仓库克隆到本地。
 
-**目录**：你的内容在 `data/`（档案）、`inbox/`（每次记录的整理稿）、`memory/`（偏好）、`mentor/`（导师意见）。`.bragbook/` 是 bragbook 的脚本和模板，不用打开。
+**目录**：你的内容在 `data/`（档案）、`inbox/`（每次记录的整理稿）、`memory/`（偏好）、`mentor/`（导师意见）。`.bragbook/` 是 Workory 的脚本和模板，不用打开。
 
 **更多**：[完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.zh-CN.md)（与你的版本一致；[最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.zh-CN.md)）· [全部规则](CLAUDE.md) · [更新日志 ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 

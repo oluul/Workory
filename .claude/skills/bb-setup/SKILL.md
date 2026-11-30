@@ -1,6 +1,6 @@
 ---
 name: bb-setup
-description: Set up a private career library the first time someone uses bragbook - choose the library's language, fill in the owner's name and mentors, create the directory skeleton, remove upstream-only files, and connect to upstream. Use when the user has just created a repository from the bragbook template, or asks in any language to initialize, set up or get started.
+description: Set up a private career library the first time someone uses Workory - choose the library's language, fill in the owner's name and mentors, create the directory skeleton, remove upstream-only files, and connect to upstream. Use when the user has just created a repository from the Workory template, or asks in any language to initialize, set up or get started.
 ---
 
 # bb-setup: initialize

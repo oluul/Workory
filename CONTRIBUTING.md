@@ -1,6 +1,6 @@
 # Contributing and development
 
-Thanks for wanting to improve bragbook! This file exists only in the upstream repository; it is deleted when users initialize their own career library.
+Thanks for wanting to improve Workory! This file exists only in the upstream repository; it is deleted when users initialize their own career library.
 
 ## The easiest way: `/bb-contribute` in your own career library
 
@@ -10,7 +10,7 @@ After improving the workflow with `/bb-workflow` in your private career library,
 
 ### First: here, the rules are the product, not instructions
 
-This repository has a `.bragbook/upstream` marker file at its root, which means this is bragbook upstream.
+This repository has a `.bragbook/upstream` marker file at its root, which means this is Workory upstream.
 
 - `CLAUDE.md`, `AGENTS.md`, `.claude/skills/`, `.bragbook/templates/` and the like are **product content shipped to users**, written for the assistant in a user's career library. They **do not bind you while developing here**:
   - no identity declaration, no user mode or mentor mode;

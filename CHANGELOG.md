@@ -6,6 +6,10 @@ Breaking changes must carry a **Migration:** note under the entry; `bb-sync` rea
 
 ## [Unreleased]
 
+### Changed
+
+- Rename the public product to Workory; existing commands, handoff format, paths, repository URLs and companion package remain compatible.
+
 ## [0.3.0] - 2026-11-30
 
 Migration notes in this release are marked **Migration:** (formerly `迁移：`). There are three, and each applies only if you changed that workflow file yourself: a template (`.bragbook/templates/…`), `CLAUDE.md` / `AGENTS.md`, or a skill (`.claude/skills/<name>/SKILL.md`). If you changed none of them, sync as usual; nothing else is needed.

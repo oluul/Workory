@@ -1,6 +1,6 @@
 ---
 name: bb-sync
-description: Bring a new version of upstream bragbook into this library - explain the changes in plain words, three-way merge the workflow files after the user confirms, keep local changes, and handle conflicts and data migration. Runs only when the user explicitly types /bb-sync; user mode only.
+description: Bring a new version of upstream Workory into this library - explain the changes in plain words, three-way merge the workflow files after the user confirms, keep local changes, and handle conflicts and data migration. Runs only when the user explicitly types /bb-sync; user mode only.
 disable-model-invocation: true
 ---
 

@@ -1,4 +1,4 @@
-# 免安装试用 bragbook
+# 免安装试用 Workory
 
 [English](TRY.md) · **简体中文**
 
@@ -6,7 +6,7 @@
 
 ## 需要什么
 
-任何 AI 聊天助手（Claude、ChatGPT、Kimi、豆包等）。不用建仓库、不用安装、不用 MCP 和终端，也不用注册 bragbook。在普通聊天里你拿到的是可复制的文字，不会保存成文件。
+任何 AI 聊天助手（Claude、ChatGPT、Kimi、豆包等）。不用建仓库、不用安装、不用 MCP 和终端，也不用注册 Workory。在普通聊天里你拿到的是可复制的文字，不会保存成文件。
 
 ## 怎么用
 
