@@ -1,6 +1,6 @@
 [![Built with bragbook](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![bragbook version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
-> 📒 这个素材库用 **[bragbook ↗](https://github.com/{{upstream}})** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，随时可以写成简历要点、绩效自评，将来做个人网站、准备面试也能直接用。
+> 📒 这个素材库用 **[bragbook ↗](https://github.com/{{upstream}}/blob/main/README.zh-CN.md)** 创建：你随口讲经历，AI 助手帮你整理成清楚的档案，随时可以写成简历要点、绩效自评，将来做个人网站、准备面试也能直接用。
 
 ## 怎么用
 

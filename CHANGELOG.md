@@ -20,7 +20,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 变更
 
-- **README 改为英文为主、价值优先**：`README.md` 改为英文，新增内容一致的简体中文版 `README.zh-CN.md`（仅上游，`bb-setup` 初始化时删除；`check.py` 检查其中的链接），两者开头互相链接，并说明工作流、规则和资料目前以中文为主、英文支持尚未验证。前两屏依次是标语、前后对比（摘自 `examples/before-after.md`）、两分钟试用（`TRY.md`）；之后是 Capture → Explore → Generate → Remember、现在能做什么（计划中的功能单独标出）、有什么不同、开始使用（`INSTALL.md`）、数据与隐私（不承诺绝对隐私，公司保密要求依然适用）、文档链接。原有的“为什么要用它”“适合谁”“和其他工具比”“为什么这样设计”、命令列表和 bragbook-mcp 配置移到下方的折叠块里，内容保留；导师与 MCP 不再出现在首屏。使用者自己的 README 模板不变。
+- **README 改为英文为主、价值优先**：`README.md` 改为英文，新增内容一致的简体中文版 `README.zh-CN.md`（仅上游，`bb-setup` 初始化时删除；`check.py` 检查其中的链接），两者开头互相链接，并说明工作流、规则和资料目前以中文为主、英文支持尚未验证。前两屏依次是标语、前后对比（摘自 `examples/before-after.md`）、两分钟试用（`TRY.md`）；之后是 Capture → Explore → Generate → Remember、现在能做什么（计划中的功能单独标出）、有什么不同、开始使用（`INSTALL.md`）、数据与隐私（不承诺绝对隐私，公司保密要求依然适用）、文档链接。原有的“为什么要用它”“适合谁”“和其他工具比”“为什么这样设计”、命令列表和 bragbook-mcp 配置移到下方的折叠块里，内容保留；导师与 MCP 不再出现在首屏。使用者 README 开头的“bragbook ↗”链接改为指向上游的 `README.zh-CN.md`（徽章仍指向仓库首页），其余不变。
 - `CLAUDE.md` 第 13 节：写入、提交或推送任一步失败时不用 ✅，如实说明做到哪一步（如“已在本地提交，未推送”）。第 11 节 `bb-record` 的说明加上快速记录与导入。
 - 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
 - 图示中的文字改为英文，并去掉图内标题（标题已写在文档里）；图中的私有仓库改称 career library。
