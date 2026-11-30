@@ -10,7 +10,7 @@ Open source · Works with your AI assistant · Private by default
 
 **[Quick Try →](TRY.md)** · **[Get started →](#get-started)**
 
-Copy the prompt in [TRY.md](TRY.md) into a new AI chat and describe one piece of work. The interview produces a draft; see [how to save it](#try-in-2-minutes).
+Copy the prompt, paste it into a new chat, and describe one piece of work.
 
 ## See it in action
 
@@ -36,7 +36,7 @@ No invented metrics: only what the user said, the latency result credited to the
 
 ## Try in 2 minutes
 
-Copy the full prompt in **[TRY.md](TRY.md)**, paste it into a new AI chat and describe one piece of your work. Answer or skip the follow-up questions to get a draft, your stated facts and missing evidence. The trial in an ordinary chat does not write to your career library. When you want to save, ask for a `workory handoff`, then paste it into an agent working in your private library and confirm the facts. Avoid confidential details; check your AI provider’s policies. Two minutes is the aim, not a guarantee: it depends on the model and your input.
+Get a draft, your stated facts and missing evidence in about two minutes (a target, not a guarantee). The trial does not write to your career library; [save it later](TRY.md). Avoid confidential details and check your AI provider’s data retention policies.
 
 ## What you can do
 
