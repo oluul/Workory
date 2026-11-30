@@ -140,7 +140,7 @@ for p in md_files(".bragbook/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
 # 4. relative links
-LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "bragbook.config.md", ".claude/skills"]
+LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "BRAGBOOK.zh-CN.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
     if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/init.zh-CN/", ".bragbook/templates/readme/")):
         continue  # links in the init skeleton are relative to a new repo root; not checked here

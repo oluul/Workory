@@ -51,7 +51,7 @@ bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免
 能。所有内容都是普通的 Markdown 文件，在 GitHub 网页上就能直接阅读。
 
 **能用英文吗？**
-支持中文和英文；一个素材库只用一种语言，在初始化时选定。
+支持中文和英文；一个素材库只用一种语言，在初始化时选定。规则文件 `CLAUDE.md` 是英文的，但助手照样用你说的语言回复，档案也按素材库的语言写；各命令的中文说明见 `.claude/skills/*/SKILL.zh-CN.md`。
 
 </details>
 
@@ -79,6 +79,6 @@ bragbook 本身免费、开源。你需要一个 GitHub 账号（私有仓库免
 
 **目录**：你的内容在 `data/`（档案）、`inbox/`（每次记录的整理稿）、`memory/`（偏好）、`mentor/`（导师意见）。`.bragbook/` 是 bragbook 的脚本和模板，不用打开。
 
-**更多**：[完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md)（与你的版本一致；[最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)）· [全部规则](CLAUDE.md) · [更新日志 ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
+**更多**：[完整使用说明 ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.zh-CN.md)（与你的版本一致；[最新版 ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.zh-CN.md)）· [全部规则](CLAUDE.md) · [更新日志 ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
 </details>

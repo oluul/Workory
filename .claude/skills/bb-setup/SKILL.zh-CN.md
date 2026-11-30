@@ -20,7 +20,7 @@
 
 4. **建立骨架**：按上一步确认的语言，把 `.bragbook/templates/init/`（`en`）或 `.bragbook/templates/init.zh-CN/`（`zh-CN`）下的文件复制到仓库根目录（`README.md`、`.bragbook/config.md`、`data/`、`memory/`；`inbox/`、`mentor/` 不预先创建，第一次用到时再建），填入第 2、3 步的设置（`.bragbook/config.md` 的 `language:` 写确认的语言）；`README.md` 中的称呼占位符（`<owner_name>`，中文骨架里是它的中文形式，见 `.bragbook/vocabulary.md`）替换为称呼；各 `data/` 文件的 `updated` 填当天日期。
 
-5. **移除仅属于上游的文件**：`README.zh-CN.md`、`examples/`、`.bragbook/templates/init/` 与 `.bragbook/templates/init.zh-CN/`（两个骨架都删，上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`TRY.md`、`TRY.zh-CN.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（保留 `LICENSE`）。保留 `.claude/skills/` 下的 `SKILL.zh-CN.md`：它们属于工作流（各 skill 的中文译文，供阅读）。
+5. **移除仅属于上游的文件**：`README.zh-CN.md`、`examples/`、`.bragbook/templates/init/` 与 `.bragbook/templates/init.zh-CN/`（两个骨架都删，上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`BRAGBOOK.zh-CN.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`TRY.md`、`TRY.zh-CN.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（保留 `LICENSE`）。保留 `.claude/skills/` 下的 `SKILL.zh-CN.md`：它们属于工作流（各 skill 的中文译文，供阅读）。
 
 6. **连接上游**：
    - `git remote add upstream https://github.com/<.bragbook/config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
