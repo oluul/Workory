@@ -8,7 +8,7 @@
 
 **只在用户明确输入 `/bb-workflow` 时执行**（第 14 节第 7 条）。**仅限用户模式**（第 0 节）。导师对流程本身的建议，按 `bb-mentor` 记为导师意见，由用户决定是否通过本流程采纳。
 
-固定用语（小标题、标记、意见类型与状态、回复标识）在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.bragbook/vocabulary.md`；写入文件时用素材库的语言，回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
+固定用语（小标题、标记、意见类型与状态、回复标识）在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.workory/vocabulary.md`；写入文件时用素材库的语言，回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
 
 ## 步骤
 
@@ -18,10 +18,10 @@
 
 3. **影响检查**：搜索所有可能受影响的地方，逐一列出：
    - `CLAUDE.md` 各节（尤其章节编号与交叉引用）、`AGENTS.md`、`README.md`（含图、角色表、命令表）；
-   - `.claude/skills/*/SKILL.md`（含 description 与步骤里的引用）及各 skill 的中文译文 `SKILL.zh-CN.md`；上游的 `CHANGELOG.md` 与完整使用说明 `BRAGBOOK.md`（只在上游，相关改动在 `bb-contribute` 时一并更新）；
-   - 新增或修改固定用语时，更新 `.bragbook/vocabulary.md`（中英两种语言）；
+   - `.claude/skills/*/SKILL.md`（含 description 与步骤里的引用）及各 skill 的中文译文 `SKILL.zh-CN.md`；上游的 `CHANGELOG.md` 与完整使用说明 `workory.md`（只在上游，相关改动在 `bb-contribute` 时一并更新）；
+   - 新增或修改固定用语时，更新 `.workory/vocabulary.md`（中英两种语言）；
    - 工作流文件中**不得写入个人信息**（第 16 节），示例一律用通用写法；
-   - `.bragbook/templates/`（两种语言的版本）、`.bragbook/scripts/check.py`（检查规则是否需要同步）；
+   - `.workory/templates/`（两种语言的版本）、`.workory/scripts/check.py`（检查规则是否需要同步）；
    - 已有数据（`data/`、`inbox/`、`mentor/`）是否需要迁移；
    - `memory/preferences.md` 中的偏好（例如涉及导师的措辞要礼貌）。
 
@@ -33,7 +33,7 @@
 
 7. **迁移数据**（如需要）：单独一次提交 `refactor(data): ...`，只做格式迁移，不改事实。
 
-8. **校验**：运行 `python3 .bragbook/scripts/check.py`，必须通过；再人工确认改动后的规则读起来没有自相矛盾。检查规则本身需要变化时，同步修改 `.bragbook/scripts/check.py`，并先用一个故意改坏的副本确认它能报错。
+8. **校验**：运行 `python3 .workory/scripts/check.py`，必须通过；再人工确认改动后的规则读起来没有自相矛盾。检查规则本身需要变化时，同步修改 `.workory/scripts/check.py`，并先用一个故意改坏的副本确认它能报错。
 
 9. **提交**：按第 10 节提交（提交说明写清楚改了什么、为什么）（`feat/fix/refactor(rules|skills|templates)`，不兼容的格式变化加 `!`），推送到 `main`。
 

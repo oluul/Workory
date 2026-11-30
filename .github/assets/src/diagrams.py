@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the diagrams in the bragbook docs (SVG, GitHub light and dark; diagram text in English).
+"""Generate the diagrams in the workory docs (SVG, GitHub light and dark; diagram text in English).
 
 Usage: python3 diagrams.py <font dir> <output dir>
 The font dir needs:
@@ -242,7 +242,7 @@ def how_it_works(theme):
     s.text(672, 402, "Interview prep", 14, t["fg"], 700, maxw=150)
     s.tag(672, 418, "Planned")
     s.end()
-    # bragbook
+    # workory
     s.rect(654, 490, 182, 80)
     s.dot(676, 516, t["green"])
     s.text(690, 521, "Workory", 15, t["fg"], 700)
@@ -322,9 +322,9 @@ def files(theme):
     s = SVG(860, 10, theme, top=75); t = s.t
     L, M, R, CW, PAD = 24, 294, 566, 270, 18
     mx = (M + R) / 2
-    up_chips = ["README", "BRAGBOOK.md", "CHANGELOG", "examples/", "templates/init/"]
-    me_chips = ["data/", "inbox/", "memory/", "mentor/", ".bragbook/config.md"]
-    wf_chips = ["CLAUDE.md", "AGENTS.md", ".claude/skills/", ".bragbook/scripts/", ".bragbook/templates/"]
+    up_chips = ["README", "workory.md", "CHANGELOG", "examples/", "templates/init/"]
+    me_chips = ["data/", "inbox/", "memory/", "mentor/", ".workory/config.md"]
+    wf_chips = ["CLAUDE.md", "AGENTS.md", ".claude/skills/", ".workory/scripts/", ".workory/templates/"]
     s.dot(L + 8, 104, t["green"]); s.text(L + 22, 109, "Workory (upstream)", 14, t["fg"], 700, maxw=CW - 22)
     s.dot(R + 8, 104, t["blue"]); s.text(R + 22, 109, "User's private repo", 14, t["fg"], 700, maxw=CW - 22)
     # row 1: height is the taller of the two cards

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Consistency check for a career library (read-only; changes no files).
 
-Usage: python3 .bragbook/scripts/check.py [repository root]
+Usage: python3 .workory/scripts/check.py [repository root]
 Prints each problem and exits non-zero if any. Needs only the Python standard library.
 """
 import os, re, sys
@@ -136,13 +136,13 @@ for p in md_files("inbox"):
             err(p, f"{dst} in routed_to does not exist")
 
 # 3. comments in templates and mentor/
-for p in md_files(".bragbook/templates", "mentor"):
+for p in md_files(".workory/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
 # 4. relative links
-LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "BRAGBOOK.zh-CN.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "bragbook.config.md", ".claude/skills"]
+LINK_DIRS = ["data", "inbox", "memory", "mentor", ".workory/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "workory.md", "workory.zh-CN.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "workory.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
-    if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/init.zh-CN/", ".bragbook/templates/readme/")):
+    if os.path.relpath(p, ROOT).startswith((".workory/templates/init/", ".workory/templates/init.zh-CN/", ".workory/templates/readme/")):
         continue  # links in the init skeleton are relative to a new repo root; not checked here
     t = strip_comments(strip_code(read(p)))
     for target in re.findall(r"\]\(([^)\s]+)\)", t):
@@ -198,11 +198,11 @@ for p in md_files("data", "mentor"):
 # 7. upstream / instance mode
 sys.dont_write_bytecode = True  # no __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bragbook  # noqa: E402
+import workory  # noqa: E402
 
-UPSTREAM = os.path.exists(os.path.join(ROOT, ".bragbook/upstream"))
-manifest_file = os.path.join(ROOT, ".bragbook/workflow-paths")
-patterns = bragbook.manifest_patterns(read(manifest_file)) if os.path.exists(manifest_file) else []
+UPSTREAM = os.path.exists(os.path.join(ROOT, ".workory/upstream"))
+manifest_file = os.path.join(ROOT, ".workory/workflow-paths")
+patterns = workory.manifest_patterns(read(manifest_file)) if os.path.exists(manifest_file) else []
 
 
 def manifest_files():
@@ -226,9 +226,9 @@ for p in manifest_files():
     if p.endswith(".py") and re.search(r"^(<<<<<<<|>>>>>>>) ", read(p), re.M):
         err(p, "unresolved merge conflict markers")
 
-lang = bragbook.language(ROOT)
-if lang not in bragbook.LANGUAGES:
-    err(os.path.join(ROOT, bragbook.config_path(ROOT)), f"invalid language: {lang!r} (use {' or '.join(bragbook.LANGUAGES)})")
+lang = workory.language(ROOT)
+if lang not in workory.LANGUAGES:
+    err(os.path.join(ROOT, workory.config_path(ROOT)), f"invalid language: {lang!r} (use {' or '.join(workory.LANGUAGES)})")
 
 if UPSTREAM:
     for p in manifest_files():
@@ -236,9 +236,9 @@ if UPSTREAM:
             text = read(p)
         except (UnicodeDecodeError, IsADirectoryError):
             continue
-        for _, why, line in bragbook.scan_text(text, set()):
+        for _, why, line in workory.scan_text(text, set()):
             err(p, f"workflow file contains {why}: {line.strip()[:80]}")
-    for p in bragbook.INSTANCE_ONLY:
+    for p in workory.INSTANCE_ONLY:
         if os.path.exists(os.path.join(ROOT, p.rstrip("/"))):
             err(os.path.join(ROOT, p), "the upstream repository must not contain personal-library content")
     # The TRY.md prompt runs outside the repo; it must keep these key constraints so it does not drift from the interview rules
@@ -250,15 +250,15 @@ if UPSTREAM:
                        "one question at a time", "at most two follow-up questions", "skip any question",
                        "ask for the draft immediately", "Do not claim to save anything unless you actually can",
                        "Mark missing or conflicting evidence instead of guessing", "Use my language",
-                       "bragbook handoff", "keep them out of the draft unless I confirm they are public",
+                       "workory handoff", "keep them out of the draft unless I confirm they are public",
                        "in English whatever language we use"]:
             if phrase not in prompt:
                 err(try_md, f"prompt (```text block) is missing a key constraint: \"{phrase}\"")
     # every fixed string check.py parses, and every English template heading, must be in the vocabulary
-    vocab_file = os.path.join(ROOT, ".bragbook/vocabulary.md")
+    vocab_file = os.path.join(ROOT, ".workory/vocabulary.md")
     vocab = read(vocab_file) if os.path.isfile(vocab_file) else ""
     tokens = set(MENTOR_TYPES) | MENTOR_STATUS | set(PROJECTS_HEADINGS)
-    tdir = os.path.join(ROOT, ".bragbook/templates")
+    tdir = os.path.join(ROOT, ".workory/templates")
     for fn in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if fn.endswith(".md") and not fn.endswith(".zh-CN.md"):
             tokens |= {h for h in re.findall(r"^#{1,6} (.+?)\s*$", read(os.path.join(tdir, fn)), re.M) if not h.startswith("M-")}
@@ -290,7 +290,7 @@ if UPSTREAM:
         if en_shape != zh_shape:
             err(zp, f"structure differs from SKILL.md ([heading level, numbered steps] per heading): SKILL.md {en_shape}, SKILL.zh-CN.md {zh_shape}")
     # paired English/Chinese docs keep the same structure (TRY.md / TRY.zh-CN.md differ on purpose)
-    for en in ("README.md", "BRAGBOOK.md"):
+    for en in ("README.md", "workory.md"):
         ep, zp = os.path.join(ROOT, en), os.path.join(ROOT, en[:-3] + ".zh-CN.md")
         if os.path.isfile(ep) and os.path.isfile(zp):
             et, zt = read(ep), read(zp)
@@ -298,35 +298,35 @@ if UPSTREAM:
             if el != zl or et.count("<details") != zt.count("<details"):
                 err(zp, f"structure differs from {en}: heading levels {el} vs {zl}, <details> blocks {et.count('<details')} vs {zt.count('<details')}")
     # examples/<language>/ each hold a sample library in that language
-    for lang_dir in bragbook.LANGUAGES:
+    for lang_dir in workory.LANGUAGES:
         ex = os.path.join(ROOT, "examples", lang_dir)
         if not os.path.isdir(ex):
             err(ex, "sample library is missing")
             continue
-        if bragbook.language(ex) != lang_dir:
-            err(ex, f"sample library must set language: {lang_dir} in .bragbook/config.md")
+        if workory.language(ex) != lang_dir:
+            err(ex, f"sample library must set language: {lang_dir} in .workory/config.md")
         r = __import__("subprocess").run([sys.executable, os.path.abspath(__file__), ex], capture_output=True, text=True)
         if r.returncode:
             err(ex, "sample library failed the check:\n" + r.stdout)
 elif patterns:
-    cfg = bragbook.read_config(ROOT)
-    if os.path.exists(os.path.join(ROOT, bragbook.LEGACY_CONFIG)):
-        err(os.path.join(ROOT, bragbook.LEGACY_CONFIG), "personal settings now live in .bragbook/config.md: run git mv bragbook.config.md .bragbook/config.md")
-    if not os.path.exists(os.path.join(ROOT, bragbook.config_path(ROOT))):
-        err(os.path.join(ROOT, bragbook.CONFIG), "missing personal settings file (bb-setup creates it)")
+    cfg = workory.read_config(ROOT)
+    if os.path.exists(os.path.join(ROOT, workory.LEGACY_CONFIG)):
+        err(os.path.join(ROOT, workory.LEGACY_CONFIG), "personal settings now live in .workory/config.md: run git mv workory.config.md .workory/config.md")
+    if not os.path.exists(os.path.join(ROOT, workory.config_path(ROOT))):
+        err(os.path.join(ROOT, workory.CONFIG), "missing personal settings file (bb-setup creates it)")
     elif not cfg.get("owner_name"):
-        err(os.path.join(ROOT, bragbook.config_path(ROOT)), "owner_name is empty")
-    rendered = bragbook.render_readme(ROOT)
+        err(os.path.join(ROOT, workory.config_path(ROOT)), "owner_name is empty")
+    rendered = workory.render_readme(ROOT)
     if rendered and rendered[0] != rendered[1]:
-        err(os.path.join(ROOT, "README.md"), "the maintained part of README is out of date: run python3 .bragbook/scripts/bragbook.py readme")
-    terms = bragbook.privacy_terms(ROOT)
+        err(os.path.join(ROOT, "README.md"), "the maintained part of README is out of date: run python3 .workory/scripts/workory.py readme")
+    terms = workory.privacy_terms(ROOT)
     for p in manifest_files():
         try:
             text = read(p)
         except (UnicodeDecodeError, IsADirectoryError):
             continue
-        for _, why, line in bragbook.scan_text(text, terms):
-            err(p, f"workflow file contains {why} (the workflow syncs to the public upstream; keep personal information in .bragbook/config.md or memory/): {line.strip()[:80]}")
+        for _, why, line in workory.scan_text(text, terms):
+            err(p, f"workflow file contains {why} (the workflow syncs to the public upstream; keep personal information in .workory/config.md or memory/): {line.strip()[:80]}")
 
 if errors:
     print(f"Found {len(errors)} problem(s):")

@@ -1,14 +1,14 @@
 # CLAUDE.md — career library rules
 
-> ⚠️ **First check which repository you are in:** if the file `.bragbook/upstream` exists at the repository root, you are **developing Workory itself** (the upstream repository). There, this file, `.claude/skills/`, `.bragbook/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
+> ⚠️ **First check which repository you are in:** if the file `.workory/upstream` exists at the repository root, you are **developing Workory itself** (the upstream repository). There, this file, `.claude/skills/`, `.workory/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
 >
 > A user's own career library has no such marker file, and the rules below apply as written.
 
 Read this at the start of every session. This file is the **single source** of the rules for organizing the library; the skills under `.claude/skills/` cite its sections and do not repeat the rules.
 
-This file belongs to the [Workory](https://github.com/oluul/bragbook) workflow and **contains no personal information**. "The user" means the owner of this library; their name (`owner_name`), English name, list of mentors and other personal settings are in `.bragbook/config.md` at the repository root. `<owner_name>` in reply signatures is that `owner_name`.
+This file belongs to the [Workory](https://github.com/oluul/Workory) workflow and **contains no personal information**. "The user" means the owner of this library; their name (`owner_name`), English name, list of mentors and other personal settings are in `.workory/config.md` at the repository root. `<owner_name>` in reply signatures is that `owner_name`.
 
-**Fixed strings** (template headings, markers, mentor comment types and statuses, reply markers, the session title) are listed in English and Chinese in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md), their single source. This file shows the English form. Write fixed strings into files in the library's language (§9); write the text of reply markers in the reply language.
+**Fixed strings** (template headings, markers, mentor comment types and statuses, reply markers, the session title) are listed in English and Chinese in [`.workory/vocabulary.md`](.workory/vocabulary.md), their single source. This file shows the English form. Write fixed strings into files in the library's language (§9); write the text of reply markers in the reply language.
 
 ## 0. Identity and modes
 
@@ -68,8 +68,8 @@ README.md                 the library's home page (guide + your free area); the 
 data/                     work-related records (the core)
   profile.md              profile, positioning, career goals
   timeline.md             overview of all experience and projects; start reading here
-  experiences/<company>.md one file per job; template .bragbook/templates/experience[.zh-CN].md (chosen by language, see §4)
-  projects/<project>.md    one file per project; template .bragbook/templates/project[.zh-CN].md
+  experiences/<company>.md one file per job; template .workory/templates/experience[.zh-CN].md (chosen by language, see §4)
+  projects/<project>.md    one file per project; template .workory/templates/project[.zh-CN].md
   skills.md / education.md / achievements.md
   open-questions.md       all information gaps in the library
 inbox/                    confirmed, cleaned-up notes; append-only in principle (exceptions in §7); created on first record
@@ -77,12 +77,12 @@ memory/preferences.md     the user's preferences and habits
 mentor/                   mentor reviews and general comments, named YYYY-MM-DD-<mentor>-<topic>.md; created on a mentor's first comment
 CLAUDE.md                 this file, the rules (workflow, synced with upstream; tools require it at the root)
 AGENTS.md                 entry point for non-Claude assistants; points here
-.bragbook/                Workory's "machinery"; the user never needs to open it:
+.workory/                Workory's "machinery"; the user never needs to open it:
   config.md               personal settings: name, library language, mentors, upstream and sync baseline (this library only, never upstream)
   VERSION                 workflow version (the changelog CHANGELOG.md is upstream only)
   workflow-paths          list of paths that belong to the workflow (single source)
   vocabulary.md           en ↔ zh-CN fixed strings (single source)
-  scripts/                check.py (consistency check), bragbook.py (sync, contribute, README)
+  scripts/                check.py (consistency check), workory.py (sync, contribute, README)
   templates/              record templates (also the yardstick for finding gaps) and the README guide template; each in English X.md and Chinese X.zh-CN.md
 .claude/skills/           bb-record / bb-gaps / bb-generate / bb-mentor / bb-mentor-feedback / bb-workflow / bb-sync / bb-contribute / bb-setup
                           each SKILL.md has a Chinese translation SKILL.zh-CN.md next to it, for reading only
@@ -90,14 +90,14 @@ AGENTS.md                 entry point for non-Claude assistants; points here
 .github/workflows/        runs the check on every push to main
 ```
 
-- The full guide `BRAGBOOK.md` (Chinese: `BRAGBOOK.zh-CN.md`), the changelog `CHANGELOG.md`, and the setup skeletons `.bragbook/templates/init/` (English) and `init.zh-CN/` (Chinese) exist only upstream; README links to them with ↗.
+- The full guide `workory.md` (Chinese: `workory.zh-CN.md`), the changelog `CHANGELOG.md`, and the setup skeletons `.workory/templates/init/` (English) and `init.zh-CN/` (Chinese) exist only upstream; README links to them with ↗.
 - File names: Chinese or English, short and recognizable, spaces as `-`. One file per company or project.
 - Create a directory the first time something must be written to it; no empty placeholder directories.
 
 ## 4. File format
 
 - Markdown throughout; **no JSON**.
-- **Templates by language**: each template under `.bragbook/templates/` comes in English `X.md` and Chinese `X.zh-CN.md`, chosen by `language` in `.bragbook/config.md` (`en` uses `X.md`, `zh-CN` uses `X.zh-CN.md`; no `language` field means `zh-CN`). Wherever this file mentions `.bragbook/templates/X.md`, take the version for the library's language.
+- **Templates by language**: each template under `.workory/templates/` comes in English `X.md` and Chinese `X.zh-CN.md`, chosen by `language` in `.workory/config.md` (`en` uses `X.md`, `zh-CN` uses `X.zh-CN.md`; no `language` field means `zh-CN`). Wherever this file mentions `.workory/templates/X.md`, take the version for the library's language.
 - Every `data/` file starts with YAML front matter containing at least `type`, `visibility` and `updated`; `data/experiences/` and `data/projects/` use the template's full front matter, and their body uses the template's fixed headings, with none added, removed or renamed (headings with no content stay).
 - Keep the template's hint comments (`<!-- … -->`): they are invisible when rendered and say what belongs in each section. A section holding only its comment counts as not filled in.
 - Dates are `YYYY-MM` (front matter) or `YYYY-MM-DD` (`updated`, inbox). Current or ongoing is `present`.
@@ -128,7 +128,7 @@ AGENTS.md                 entry point for non-Claude assistants; points here
 
 A mentor's advice is kept as **comments**, and the records change only after the user confirms, so every change carries both the mentor's advice and the user's confirmation. Comments live in two places: **a comment about a specific passage goes next to that passage; one that is not about a specific passage goes into `mentor/`**.
 
-Types, statuses, labels and the reply line below are shown in English; a Chinese library uses the Chinese forms from [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md). When updating an existing comment, keep the language its header already uses.
+Types, statuses, labels and the reply line below are shown in English; a Chinese library uses the Chinese forms from [`.workory/vocabulary.md`](.workory/vocabulary.md). When updating an existing comment, keep the language its header already uses.
 
 ### 6.1 Inline comment blocks
 
@@ -155,12 +155,12 @@ Placed right after the passage or heading being commented on:
 
 ### 6.2 Reviews in `mentor/`
 
-Each review gets one `mentor/YYYY-MM-DD-<mentor>-<topic>.md` (template `.bragbook/templates/mentor-review.md`, front matter includes `mentor: <mentor>`): a summary of this review, general comments (each headed `### <ID> · <type> · <status> · <mentor>`, replies as above), and the list of inline comments left in this review (ID → file "Heading").
+Each review gets one `mentor/YYYY-MM-DD-<mentor>-<topic>.md` (template `.workory/templates/mentor-review.md`, front matter includes `mentor: <mentor>`): a summary of this review, general comments (each headed `### <ID> · <type> · <status> · <mentor>`, replies as above), and the list of inline comments left in this review (ID → file "Heading").
 
 ### 6.3 Pending list
 
 No separate list is kept. Build it on demand by scanning, with these rules:
-- **Scan only `data/` and `mentor/`** (not the examples in `CLAUDE.md`, `README.md`, `.bragbook/templates/`, `docs/`).
+- **Scan only `data/` and `mentor/`** (not the examples in `CLAUDE.md`, `README.md`, `.workory/templates/`, `docs/`).
 - Skip content inside HTML comments and code blocks.
 - Count only real IDs: regex `M-[0-9]{8}-[0-9]{2}`.
 - Pending means the `pending` status in either language (see the vocabulary).
@@ -169,7 +169,7 @@ No separate list is kept. Build it on demand by scanning, with these rules:
 ### 6.4 What the assistant may write in mentor mode
 
 - **Write only**: inline `[!mentor]` comment blocks and files under `mentor/`.
-- **Do not write**: record bodies and front matter, `inbox/`, `memory/`, `.bragbook/templates/`, `CLAUDE.md`, `data/open-questions.md`.
+- **Do not write**: record bodies and front matter, `inbox/`, `memory/`, `.workory/templates/`, `CLAUDE.md`, `data/open-questions.md`.
 - Factual information a mentor states (such as "he actually managed people at his last company") is recorded as a `question` comment and becomes fact only after the user confirms it.
 - **Clarify intent**: mentors often speak in general terms, and the user reading it alone later may not follow. Before writing, restate each comment in your own words ("So you mean …, and you'd like <owner_name> to …, right?"), and keep asking about anything vague until you can answer three questions: **about what**, **what the user should do**, **why**.
 - Every comment must include `Reason:`; a `rewrite` must give a concrete rewrite or a clear direction.
@@ -190,7 +190,7 @@ Whenever the user talks about anything work-related or preference-related, follo
 1. **Listen**: however the user says it is fine, scattered or casual.
 2. **Filter, restate and ask**: first filter out irrelevant information per §2.1; then restate your understanding in your own words and list what was discarded; ask about ambiguities and gaps, prompting the user where needed (dates, scale, quantified results, "my" specific contribution, reasons for decisions). Several rounds are fine.
 3. **Confirm**: write only after the user confirms. **Facts the user provides are not written to any file until confirmed**; before the session ends, list anything unconfirmed for the user to pick up next time. Exception: gap questions Claude generates itself (written to each file's "Open questions" and to `data/open-questions.md`) may be written without confirmation, because they are questions, not facts.
-4. **Archive**: write `inbox/YYYY-MM-DD-<topic>.md` (template `.bragbook/templates/inbox.md`). Store the **polished, confirmed version, not the raw words**.
+4. **Archive**: write `inbox/YYYY-MM-DD-<topic>.md` (template `.workory/templates/inbox.md`). Store the **polished, confirmed version, not the raw words**.
    - Append-only in principle. Changes are fine when reasonable: filling in `processed`/`routed_to`; continuing the same topic across sessions; correcting an error the user points out; when the user asks for a change. State the reason in the commit message.
    - A topic may run for a long time or lead into others: keep appending the same topic to its inbox file (in `## YYYY-MM-DD` sections); when it branches into a new topic, start a new file and link the two to each other.
 5. **Route**: split into `data/` and `memory/` per §2.
@@ -201,7 +201,7 @@ Whenever the user talks about anything work-related or preference-related, follo
    - Fill in the inbox front matter: `processed: true` and `routed_to`.
 7. **Ask and commit**: write gaps to the file's "Open questions" and to `data/open-questions.md`; at the end of the session, ask the user the 1–3 most important ones. Then commit (§10).
 
-- **Quick capture**: when the user just wants to "note this" briefly, step 2 shrinks to one 📝 draft (restatement + discarded items + gaps) with no questions first; step 3 is one confirmation, then it is written; missing information stays under "Open questions", never invented. A pasted old resume or trial handoff block (`bragbook handoff`) is also material the user provides: confirm it the same way, and do not store its draft bullets (§17). Steps in `bb-record`.
+- **Quick capture**: when the user just wants to "note this" briefly, step 2 shrinks to one 📝 draft (restatement + discarded items + gaps) with no questions first; step 3 is one confirmation, then it is written; missing information stays under "Open questions", never invented. A pasted old resume or trial handoff block (`workory handoff`) is also material the user provides: confirm it the same way, and do not store its draft bullets (§17). Steps in `bb-record`.
 
 ## 8. Conflicts and inferences
 
@@ -210,20 +210,20 @@ Whenever the user talks about anything work-related or preference-related, follo
 - **Inference**: content Claude inferred but the user never explicitly stated is marked `(unconfirmed)` and never written as fact.
 - **No invention**: do not add numbers, technologies or results the user did not state.
 
-(A Chinese library uses the Chinese forms of these markers and headings; see [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md).)
+(A Chinese library uses the Chinese forms of these markers and headings; see [`.workory/vocabulary.md`](.workory/vocabulary.md).)
 
 ## 9. Language
 
-- Data is written in the library's language (`language` in `.bragbook/config.md`: `en` or `zh-CN`; missing means `zh-CN`). Proper nouns and technical terms stay in their original form (e.g. Kafka, OKR).
+- Data is written in the library's language (`language` in `.workory/config.md`: `en` or `zh-CN`; missing means `zh-CN`). Proper nouns and technical terms stay in their original form (e.g. Kafka, OKR).
 - One language per library, chosen at setup (`bb-setup`) and not switched afterwards; the library is not kept bilingual.
-- Fixed strings written to files (headings, markers, mentor comment tokens, reply lines) use the library's language, as listed in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md).
+- Fixed strings written to files (headings, markers, mentor comment tokens, reply lines) use the library's language, as listed in [`.workory/vocabulary.md`](.workory/vocabulary.md).
 - Replies use the language the person is currently speaking, including the text of reply markers (§13).
 - Generated materials (§17) can be in any language: translate without adding or dropping facts.
 - New language preferences of the user go into `memory/preferences.md`.
 
 ## 10. Commit conventions
 
-- **Before committing, run `python3 .bragbook/scripts/check.py`**; fix any problems first.
+- **Before committing, run `python3 .workory/scripts/check.py`**; fix any problems first.
 - **Commit after each confirmed section**; do not save it all for the end of the session (a topic may run long, and a session may be interrupted at any time). A session may have several commits; never commit unconfirmed content.
 - Commit messages are in **English** and follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <short description>`, the description starting with a lower-case verb and no trailing period; list details as bullets in the body when needed.
 - Choose type and scope from the table below, so the history shows who did what kind of thing:
@@ -269,15 +269,15 @@ Whenever the user talks about anything work-related or preference-related, follo
 ## 12. Collaboration and sync
 
 - Work happens directly on the `main` branch (authorized by the user); no PRs.
-- **Exception: the upstream Workory repository itself** (where the `.bragbook/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
-- **At the start of every session, run `git pull origin main` and read `.bragbook/config.md` and `memory/preferences.md`** (the user's preferences shape how the assistant helps); after every commit, push to `main` (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). The user and mentors may be working at the same time; this reduces conflicts.
+- **Exception: the upstream Workory repository itself** (where the `.workory/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
+- **At the start of every session, run `git pull origin main` and read `.workory/config.md` and `memory/preferences.md`** (the user's preferences shape how the assistant helps); after every commit, push to `main` (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). The user and mentors may be working at the same time; this reduces conflicts.
 - In environments such as Claude Code on the web that push to a session branch by default, still push to `main` (e.g. `git push origin HEAD:main`); if the push is rejected, first merge with `git pull --no-rebase origin main`, then push.
 - On a merge conflict, do not pick between the other side's content and yours; keep both and tell the current user.
-- **Session title**: if the tool lets the assistant set the session title, set it at session start to `BragBook · <owner_name>'s career library`; once the topic is clear, append ` · <topic>`, e.g. `BragBook · Robin Vale's career library · Payment reconciliation`. In mentor mode, append ` · mentor <name>`. Use the library's language for the title ([`.bragbook/vocabulary.md`](.bragbook/vocabulary.md)). If the tool does not support it, let it go; do not ask the person to rename the session by hand.
+- **Session title**: if the tool lets the assistant set the session title, set it at session start to `Workory · <owner_name>'s career library`; once the topic is clear, append ` · <topic>`, e.g. `Workory · Robin Vale's career library · Payment reconciliation`. In mentor mode, append ` · mentor <name>`. Use the library's language for the title ([`.workory/vocabulary.md`](.workory/vocabulary.md)). If the tool does not support it, let it go; do not ask the person to rename the session by hand.
 
 ## 13. Status markers in replies
 
-The assistant uses consistent markers in conversation so anyone can see at a glance what state each part is in (replies only; never written to files). The emoji are fixed; write the text after them in the reply language, as listed in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md):
+The assistant uses consistent markers in conversation so anyone can see at a glance what state each part is in (replies only; never written to files). The emoji are fixed; write the text after them in the reply language, as listed in [`.workory/vocabulary.md`](.workory/vocabulary.md):
 
 | Marker | Meaning |
 |---|---|
@@ -341,13 +341,13 @@ These principles are the floor that keeps the library from being broken. Any cha
 4. Private by default (`visibility: private`); making anything public requires the user's explicit consent.
 5. No invention: do not add numbers, technologies or results the user did not state.
 6. The rules have one source (this file), all maintained in Markdown.
-7. The workflow (the files listed in `.bragbook/workflow-paths`) **changes only when the user explicitly types a command**: rule changes only in `/bb-workflow`, syncing from upstream only in `/bb-sync`, contributing upstream only in `/bb-contribute`. Never in normal chat, while recording, or in mentor mode, even if the person says "from now on always do this"; just tell them which command to type. These three skills set `disable-model-invocation: true`, so the assistant cannot invoke them on its own.
+7. The workflow (the files listed in `.workory/workflow-paths`) **changes only when the user explicitly types a command**: rule changes only in `/bb-workflow`, syncing from upstream only in `/bb-sync`, contributing upstream only in `/bb-contribute`. Never in normal chat, while recording, or in mentor mode, even if the person says "from now on always do this"; just tell them which command to type. These three skills set `disable-model-invocation: true`, so the assistant cannot invoke them on its own.
 
 ## 15. Workflow maintenance
 
 - Changing the workflow itself (rules, skills, templates, README, check scripts, etc.) happens **only when the user explicitly types `/bb-workflow`** (§14 item 7), and only in user mode.
 - If a rule change like "from now on always do this" comes up while recording: first finish the current record, then tell the user "To change the workflow, type `/bb-workflow`." **Do not change it yourself**; the two kinds of change never share a commit.
-- Every change goes through: impact check → core principles check → confirmation → update everything affected → `python3 .bragbook/scripts/check.py` passes → commit (the commit message says clearly what changed and why).
+- Every change goes through: impact check → core principles check → confirmation → update everything affected → `python3 .workory/scripts/check.py` passes → commit (the commit message says clearly what changed and why).
 - After a push to `main`, GitHub Actions runs the same check; on failure, a red cross appears next to the commit and an email is sent. Fix it first at the start of the next session.
 - Once a change is made and the check passes, **by default suggest contributing it upstream** (`bb-contribute`, §16) so more users benefit:
   - Do not suggest it only for **clearly personal** changes (about the owner's own wording style or personal defaults), and say why;
@@ -356,15 +356,15 @@ These principles are the floor that keeps the library from being broken. Any cha
 
 ## 16. Upstream and contributing
 
-- The library's workflow comes from upstream **Workory** (address in `upstream` in `.bragbook/config.md`). The list of workflow files is `.bragbook/workflow-paths`.
-- **Workflow files must not contain any personal information** (names, mentor names, companies, contact details, the specifics of personal data paths). Personal settings always go in `.bragbook/config.md` or `memory/`.
-- Contributing: `bb-contribute`. Only changes to listed paths are exported; a privacy scan runs first (`python3 .bragbook/scripts/bragbook.py privacy`) and any hit aborts; the assistant drafts the PR text and submits it after the user confirms.
-- The privacy word list comes automatically from `.bragbook/config.md` (name, mentors) and the records (companies, projects, schools, file names, emails, phone numbers). Anything it cannot detect, such as colleagues' names, internal system names and nicknames, goes into `privacy_extra` in the config; generic words flagged by mistake go into `privacy_allow`. English words are matched case-insensitively on word boundaries; commit messages, branch names and PR text cannot be scanned automatically, so the assistant must check them word by word.
+- The library's workflow comes from upstream **Workory** (address in `upstream` in `.workory/config.md`). The list of workflow files is `.workory/workflow-paths`.
+- **Workflow files must not contain any personal information** (names, mentor names, companies, contact details, the specifics of personal data paths). Personal settings always go in `.workory/config.md` or `memory/`.
+- Contributing: `bb-contribute`. Only changes to listed paths are exported; a privacy scan runs first (`python3 .workory/scripts/workory.py privacy`) and any hit aborts; the assistant drafts the PR text and submits it after the user confirms.
+- The privacy word list comes automatically from `.workory/config.md` (name, mentors) and the records (companies, projects, schools, file names, emails, phone numbers). Anything it cannot detect, such as colleagues' names, internal system names and nicknames, goes into `privacy_extra` in the config; generic words flagged by mistake go into `privacy_allow`. English words are matched case-insensitively on word boundaries; commit messages, branch names and PR text cannot be scanned automatically, so the assistant must check them word by word.
 - Syncing: `bb-sync`. Only listed paths are merged, with a three-way merge that keeps local changes; each conflict goes to the user to decide; breaking changes are handled per the **Migration:** notes in upstream `CHANGELOG.md`.
-- The full guide `BRAGBOOK.md` and its Chinese version `BRAGBOOK.zh-CN.md` **exist only upstream** and are not copied into career libraries with the workflow; changes to them go through a PR upstream.
-- README: the content of `README.md` between `<!-- bragbook:begin … -->` and `<!-- bragbook:end -->` is generated by `python3 .bragbook/scripts/bragbook.py readme` from `.bragbook/templates/readme/managed.md` (`managed.zh-CN.md` for a `zh-CN` library) and upgraded on sync; do not edit that part by hand. The free area is the user's to decide.
-- Versions: `.bragbook/VERSION` uses semantic versioning; the changelog `CHANGELOG.md` is **upstream only** (Keep a Changelog), and breaking changes must carry a "Migration:" note (older entries used its Chinese form; both are recognized); `bb-sync` reads the upstream copy directly.
-- Likewise, the setup skeletons `.bragbook/templates/init/` and `init.zh-CN/` exist only upstream; `bb-setup` uses the one for the chosen language and deletes both afterwards.
+- The full guide `workory.md` and its Chinese version `workory.zh-CN.md` **exist only upstream** and are not copied into career libraries with the workflow; changes to them go through a PR upstream.
+- README: the content of `README.md` between `<!-- workory:begin … -->` and `<!-- workory:end -->` is generated by `python3 .workory/scripts/workory.py readme` from `.workory/templates/readme/managed.md` (`managed.zh-CN.md` for a `zh-CN` library) and upgraded on sync; do not edit that part by hand. The free area is the user's to decide.
+- Versions: `.workory/VERSION` uses semantic versioning; the changelog `CHANGELOG.md` is **upstream only** (Keep a Changelog), and breaking changes must carry a "Migration:" note (older entries used its Chinese form; both are recognized); `bb-sync` reads the upstream copy directly.
+- Likewise, the setup skeletons `.workory/templates/init/` and `init.zh-CN/` exist only upstream; `bb-setup` uses the one for the chosen language and deletes both afterwards.
 
 ## 17. Generating materials
 

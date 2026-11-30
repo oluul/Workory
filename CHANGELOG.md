@@ -1,6 +1,6 @@
 # Changelog
 
-Version history of the bragbook workflow. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+Version history of the workory workflow. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 Breaking changes must carry a **Migration:** note under the entry; `bb-sync` reads it to migrate existing data. (Older versions wrote `迁移：`; `bb-sync` recognizes both.)
 
@@ -8,31 +8,31 @@ Breaking changes must carry a **Migration:** note under the entry; `bb-sync` rea
 
 ### Changed
 
-- Rename the public product to Workory; existing commands, handoff format, paths, repository URLs and companion package remain compatible.
+- Rename product identifiers and paths to Workory, retaining the `bb-*` commands. The workory-mcp companion is pending publication under its new name.
 
 ## [0.3.0] - 2026-11-30
 
-Migration notes in this release are marked **Migration:** (formerly `迁移：`). There are three, and each applies only if you changed that workflow file yourself: a template (`.bragbook/templates/…`), `CLAUDE.md` / `AGENTS.md`, or a skill (`.claude/skills/<name>/SKILL.md`). If you changed none of them, sync as usual; nothing else is needed.
+Migration notes in this release are marked **Migration:** (formerly `迁移：`). There are three, and each applies only if you changed that workflow file yourself: a template (`.workory/templates/…`), `CLAUDE.md` / `AGENTS.md`, or a skill (`.claude/skills/<name>/SKILL.md`). If you changed none of them, sync as usual; nothing else is needed.
 
 ### Added
 
-- **English career libraries**: choose English or Chinese once, at setup (`bb-setup`). The choice is stored as `language: en | zh-CN` in `.bragbook/config.md`; a missing value means `zh-CN`, so existing Chinese libraries need to do nothing. Templates come in English `X.md` and Chinese `X.zh-CN.md` (`project`, `experience`, `inbox`, `mentor-review`, `readme/managed`), picked by `language`; `check.py` accepts both vocabularies, even mixed in one mentor comment header. Sample libraries in English (`examples/en/`) and Chinese (`examples/zh-CN/`), and the full guide in English (`BRAGBOOK.md`) and Chinese (`BRAGBOOK.zh-CN.md`).
-  - **Migration:** only if you changed a template yourself (`.bragbook/templates/project.md`, `experience.md`, `inbox.md`, `mentor-review.md` or `readme/managed.md`). Those names now hold the English version, so `/bb-sync` reports a conflict in that file, around the lines you changed; the rest of it is already English. Do not keep your side of the conflict (that leaves a half-English file). Instead: (1) before running `sync --resolved`, list your own changes with `git diff <upstream_synced> HEAD -- <file>` (`upstream_synced` in `.bragbook/config.md` still holds the old baseline at this point; if you already ran it, read the old value with `git show HEAD:.bragbook/config.md`); (2) replace the whole file with the upstream version: `git show upstream/main:<file> > <file>`; (3) make your changes in the Chinese file instead, e.g. `.bragbook/templates/project.zh-CN.md`, which is the one a Chinese library uses now; (4) run `sync --resolved`, then `python3 .bragbook/scripts/bragbook.py readme` and `python3 .bragbook/scripts/check.py`.
+- **English career libraries**: choose English or Chinese once, at setup (`bb-setup`). The choice is stored as `language: en | zh-CN` in `.workory/config.md`; a missing value means `zh-CN`, so existing Chinese libraries need to do nothing. Templates come in English `X.md` and Chinese `X.zh-CN.md` (`project`, `experience`, `inbox`, `mentor-review`, `readme/managed`), picked by `language`; `check.py` accepts both vocabularies, even mixed in one mentor comment header. Sample libraries in English (`examples/en/`) and Chinese (`examples/zh-CN/`), and the full guide in English (`workory.md`) and Chinese (`workory.zh-CN.md`).
+  - **Migration:** only if you changed a template yourself (`.workory/templates/project.md`, `experience.md`, `inbox.md`, `mentor-review.md` or `readme/managed.md`). Those names now hold the English version, so `/bb-sync` reports a conflict in that file, around the lines you changed; the rest of it is already English. Do not keep your side of the conflict (that leaves a half-English file). Instead: (1) before running `sync --resolved`, list your own changes with `git diff <upstream_synced> HEAD -- <file>` (`upstream_synced` in `.workory/config.md` still holds the old baseline at this point; if you already ran it, read the old value with `git show HEAD:.workory/config.md`); (2) replace the whole file with the upstream version: `git show upstream/main:<file> > <file>`; (3) make your changes in the Chinese file instead, e.g. `.workory/templates/project.zh-CN.md`, which is the one a Chinese library uses now; (4) run `sync --resolved`, then `python3 .workory/scripts/workory.py readme` and `python3 .workory/scripts/check.py`.
 - **Generate materials** (new skill `bb-generate`, `CLAUDE.md` section 17): turn confirmed facts into copy-ready resume bullets or a performance self-review. Each claim cites its source, guesses and gaps are never stated as facts, your work is kept apart from the team's, and private content is flagged. Results stay in the conversation; nothing is written to files.
 - **Quick capture** (`bb-record`): a short "note this down" gets one 📝 draft to confirm instead of follow-up questions first; missing details go to the open questions. Interviews now ask about what matters for the goal rather than every heading in turn.
-- **Import a trial or an old resume**: paste a `bragbook handoff` block from the no-install trial (`TRY.md`) or an old resume, and `bb-record` imports only the facts after one confirmation. It pushes imported content only after confirming the repository is private.
-- **No-install trial** (`TRY.md`) and **one-line install** (`INSTALL.md`): try bragbook in any AI chat, or have an AI assistant set up a private career library for you.
-- **Session titles**: where the tool allows it, sessions are named `BragBook · <name>'s career library` (or its Chinese form in a Chinese library; `CLAUDE.md` section 12).
-- Companion read-only MCP server [bragbook-mcp](https://github.com/oluul/bragbook-mcp) lets Claude Desktop, Cursor and similar tools query your records.
+- **Import a trial or an old resume**: paste a `workory handoff` block from the no-install trial (`TRY.md`) or an old resume, and `bb-record` imports only the facts after one confirmation. It pushes imported content only after confirming the repository is private.
+- **No-install trial** (`TRY.md`) and **one-line install** (`INSTALL.md`): try workory in any AI chat, or have an AI assistant set up a private career library for you.
+- **Session titles**: where the tool allows it, sessions are named `Workory · <name>'s career library` (or its Chinese form in a Chinese library; `CLAUDE.md` section 12).
+- The read-only MCP companion lets compatible tools query records; publication under the workory-mcp name is pending.
 
 ### Changed
 
-- **The rules are now in English, one copy for every library**: `CLAUDE.md` and `AGENTS.md` are rewritten in English with the same sections and the same rules. A new workflow file `.bragbook/vocabulary.md` lists every fixed string (template headings, markers, mentor comment types and statuses, reply markers, session title) in English and Chinese. A Chinese library keeps writing Chinese headings and markers, and the assistant still replies in the language you speak. A mentor can say "I'm mentor <name>" or 「我是导师 <名字>」.
-  - **Migration:** only if you changed `CLAUDE.md` or `AGENTS.md` yourself. `/bb-sync` then reports a conflict in that file, around the lines you changed; the rest of it is already English. Do not keep your side of the conflict (that leaves a half-Chinese file). Instead: (1) before running `sync --resolved`, list your own changes with `git diff <upstream_synced> HEAD -- CLAUDE.md` (and `AGENTS.md`; `upstream_synced` in `.bragbook/config.md` still holds the old baseline at this point; if you already ran it, read the old value with `git show HEAD:.bragbook/config.md`); (2) take the upstream version: `git show upstream/main:CLAUDE.md > CLAUDE.md`; (3) have the assistant re-add each of your changes in English, confirming each one; (4) run `sync --resolved`, then `python3 .bragbook/scripts/check.py`.
+- **The rules are now in English, one copy for every library**: `CLAUDE.md` and `AGENTS.md` are rewritten in English with the same sections and the same rules. A new workflow file `.workory/vocabulary.md` lists every fixed string (template headings, markers, mentor comment types and statuses, reply markers, session title) in English and Chinese. A Chinese library keeps writing Chinese headings and markers, and the assistant still replies in the language you speak. A mentor can say "I'm mentor <name>" or 「我是导师 <名字>」.
+  - **Migration:** only if you changed `CLAUDE.md` or `AGENTS.md` yourself. `/bb-sync` then reports a conflict in that file, around the lines you changed; the rest of it is already English. Do not keep your side of the conflict (that leaves a half-Chinese file). Instead: (1) before running `sync --resolved`, list your own changes with `git diff <upstream_synced> HEAD -- CLAUDE.md` (and `AGENTS.md`; `upstream_synced` in `.workory/config.md` still holds the old baseline at this point; if you already ran it, read the old value with `git show HEAD:.workory/config.md`); (2) take the upstream version: `git show upstream/main:CLAUDE.md > CLAUDE.md`; (3) have the assistant re-add each of your changes in English, confirming each one; (4) run `sync --resolved`, then `python3 .workory/scripts/check.py`.
 - **The skills are now in English too**, with a Chinese translation for reading next to each one (`.claude/skills/*/SKILL.zh-CN.md`; the assistant loads only `SKILL.md`). Steps and rules are unchanged, and Chinese requests such as 「记一下」 or 「我是导师 Alex」 still lead to the right skill. `/bb-sync` now has a step for files upstream rewrote as a whole, and upstream's `check.py` keeps each translation in step with its skill.
-  - **Migration:** only if you changed a skill yourself (`.claude/skills/<name>/SKILL.md`). `/bb-sync` then reports a conflict in that file; follow the same recipe as for `CLAUDE.md` above: (1) before `sync --resolved`, list your changes with `git diff <upstream_synced> HEAD -- .claude/skills/<name>/SKILL.md`; (2) take the upstream version: `git show upstream/main:.claude/skills/<name>/SKILL.md > .claude/skills/<name>/SKILL.md`; (3) have the assistant re-add each change in English, confirming each one; (4) run `sync --resolved`, then `python3 .bragbook/scripts/check.py`.
-- Upstream docs use one language per file: English `README.md`, `BRAGBOOK.md` and `TRY.md`, each with a Chinese `*.zh-CN.md`; a Chinese library's README links to the Chinese ones. Contributor docs and this changelog, including its history, are in English; new migration notes are marked **Migration:** instead of `迁移：`, and `bb-sync` recognizes both.
-- `check.py` and `bragbook.py` messages are now in English, and sync conflict markers read `local` / `base` / `upstream`. Older README marker wording keeps working.
+  - **Migration:** only if you changed a skill yourself (`.claude/skills/<name>/SKILL.md`). `/bb-sync` then reports a conflict in that file; follow the same recipe as for `CLAUDE.md` above: (1) before `sync --resolved`, list your changes with `git diff <upstream_synced> HEAD -- .claude/skills/<name>/SKILL.md`; (2) take the upstream version: `git show upstream/main:.claude/skills/<name>/SKILL.md > .claude/skills/<name>/SKILL.md`; (3) have the assistant re-add each change in English, confirming each one; (4) run `sync --resolved`, then `python3 .workory/scripts/check.py`.
+- Upstream docs use one language per file: English `README.md`, `workory.md` and `TRY.md`, each with a Chinese `*.zh-CN.md`; a Chinese library's README links to the Chinese ones. Contributor docs and this changelog, including its history, are in English; new migration notes are marked **Migration:** instead of `迁移：`, and `bb-sync` recognizes both.
+- `check.py` and `workory.py` messages are now in English, and sync conflict markers read `local` / `base` / `upstream`. Older README marker wording keeps working.
 - The privacy check also treats education entries naming an Institute, School or 学校 as school names.
 - When writing, committing or pushing fails, the assistant no longer shows ✅ and says exactly how far it got (e.g. committed locally but not pushed).
 
@@ -46,29 +46,29 @@ Migration notes in this release are marked **Migration:** (formerly `迁移：`)
 
 ### Changed (breaking)
 
-- **Leaner layout**: your repository root keeps only your own content (`README.md`, `data/`, `inbox/`, `memory/`, `mentor/`) plus `CLAUDE.md` and `AGENTS.md`. Scripts, templates, the version and your personal config move into `.bragbook/` (`bragbook.config.md` becomes `.bragbook/config.md`).
+- **Leaner layout**: your repository root keeps only your own content (`README.md`, `data/`, `inbox/`, `memory/`, `mentor/`) plus `CLAUDE.md` and `AGENTS.md`. Scripts, templates, the version and your personal config move into `.workory/` (`workory.config.md` becomes `.workory/config.md`).
 - **Fewer commands**: `bb-interview` is merged into `bb-record` (say 「采访我关于 X」); `bb-mentor-brief` and `bb-mentor-review` become `bb-mentor`.
 - **Rewritten README** in plain language, with FAQ and advanced usage folded away.
 - `memory/conventions.md` and empty placeholder files are gone; `inbox/` and `mentor/` are created on first use.
   - Migration (in order):
-    1. Run `/bb-sync`: scripts, templates and the version move to `.bragbook/`, and old files and renamed skills are deleted automatically.
-    2. Move your personal config: `git mv bragbook.config.md .bragbook/config.md`.
-    3. Refresh the sync baseline and version: `python3 .bragbook/scripts/bragbook.py baseline --write` (this sync ran the old script, which may not have read the new version).
+    1. Run `/bb-sync`: scripts, templates and the version move to `.workory/`, and old files and renamed skills are deleted automatically.
+    2. Move your personal config: `git mv workory.config.md .workory/config.md`.
+    3. Refresh the sync baseline and version: `python3 .workory/scripts/workory.py baseline --write` (this sync ran the old script, which may not have read the new version).
     4. Optional: delete `memory/conventions.md` (keep it if you want the history), `inbox/.gitkeep` and `mentor/.gitkeep`.
-    5. Refresh README: `python3 .bragbook/scripts/bragbook.py readme`, then run `python3 .bragbook/scripts/check.py`.
+    5. Refresh README: `python3 .workory/scripts/workory.py readme`, then run `python3 .workory/scripts/check.py`.
 
 ### Added
 
-- Your `README.md` gets a one-page guide maintained by bragbook (quick start, common commands, rules at a glance, for mentors, FAQ), refreshed by `/bb-sync`; content outside its markers is untouched.
-  - Migration: after syncing, add a pair of markers `<!-- bragbook:begin 以下内容由 python3 scripts/bragbook.py readme 自动生成，请勿手动修改 -->` and `<!-- bragbook:end -->` at a suitable place in `README.md`, then run `python3 scripts/bragbook.py readme`. Without the markers everything still works.
+- Your `README.md` gets a one-page guide maintained by workory (quick start, common commands, rules at a glance, for mentors, FAQ), refreshed by `/bb-sync`; content outside its markers is untouched.
+  - Migration: after syncing, add a pair of markers `<!-- workory:begin 以下内容由 python3 scripts/workory.py readme 自动生成，请勿手动修改 -->` and `<!-- workory:end -->` at a suitable place in `README.md`, then run `python3 scripts/workory.py readme`. Without the markers everything still works.
 - Off-topic questions (`CLAUDE.md` section 13.2) get a short answer and are not recorded, instead of a refusal.
 
 ### Changed
 
 - `CHANGELOG.md` and the setup skeleton `templates/init/` now live only upstream; README links to them.
-  - Migration: when you run `/bb-sync`, an unmodified `CHANGELOG.md` and `templates/init/` are deleted automatically; then run `python3 scripts/bragbook.py readme` to refresh the links. If your sync script predates the update that kept `BRAGBOOK.md` upstream only, delete these two by hand after syncing.
-- The full guide `BRAGBOOK.md` now lives only upstream; README links to the version matching your library, plus the latest.
-  - Migration: after running `/bb-sync`, delete your local `BRAGBOOK.md` (this sync used the old script, which updates it instead of deleting it; if you changed it, make sure you no longer need those changes). Then run `python3 scripts/bragbook.py readme` to refresh the README links. From then on, sync deletes files that upstream moves out of the workflow.
+  - Migration: when you run `/bb-sync`, an unmodified `CHANGELOG.md` and `templates/init/` are deleted automatically; then run `python3 scripts/workory.py readme` to refresh the links. If your sync script predates the update that kept `workory.md` upstream only, delete these two by hand after syncing.
+- The full guide `workory.md` now lives only upstream; README links to the version matching your library, plus the latest.
+  - Migration: after running `/bb-sync`, delete your local `workory.md` (this sync used the old script, which updates it instead of deleting it; if you changed it, make sure you no longer need those changes). Then run `python3 scripts/workory.py readme` to refresh the README links. From then on, sync deletes files that upstream moves out of the workflow.
 - New core principle 7: the workflow changes only when you explicitly type `/bb-workflow`, `/bb-sync` or `/bb-contribute`; the assistant cannot invoke these on its own.
 - After changing the workflow, `bb-workflow` suggests contributing the change upstream unless it is clearly personal.
 

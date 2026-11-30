@@ -7,7 +7,7 @@ description: Turn confirmed facts in the career library into copy-ready material
 
 Rules: `CLAUDE.md` at the repository root (§5, §7, §8, §9, §14, §17). This skill only sets out the steps; where it conflicts with CLAUDE.md, CLAUDE.md wins.
 
-Fixed strings are shown in English; reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
+Fixed strings are shown in English; reply in the language the person is speaking (CLAUDE.md §9, §13; `.workory/vocabulary.md`).
 
 **Read-only**: this flow writes no files and makes no commits (§17). Both user mode and mentor mode may use it. In mentor mode, what the mentor says is not written into materials as fact, and the "this conversation (not saved)" and "tell you directly" options below apply only to the user; facts a mentor adds are recorded as `question` comments through `bb-mentor` instead (§6.4).
 
@@ -20,7 +20,7 @@ Fixed strings are shown in English; reply in the language the person is speaking
 
    Ask once only when several targets are equally likely and you cannot tell which one the user means; if the library has nothing matching, go to step 3; otherwise start drafting.
 
-2. **Find the material**: locate it in `data/timeline.md` first, then read the `data/projects/` and `data/experiences/` files in scope, and `data/skills.md`, `data/achievements.md`, `data/profile.md` when needed; follow writing preferences in `memory/preferences.md` (e.g. "resume within one page"). When only the read-only bragbook-mcp tools are available, read with `get_timeline`, `list_projects`, `search` and `get_document`, without going around their access level.
+2. **Find the material**: locate it in `data/timeline.md` first, then read the `data/projects/` and `data/experiences/` files in scope, and `data/skills.md`, `data/achievements.md`, `data/profile.md` when needed; follow writing preferences in `memory/preferences.md` (e.g. "resume within one page"). When only the read-only workory-mcp tools are available, read with `get_timeline`, `list_projects`, `search` and `get_document`, without going around their access level.
    - Facts the user states directly in this conversation may also be used, with the source "this conversation (not saved)" (not what a mentor says).
    - Numbers the user says are made up, estimated, or "just put something" are not facts: leave them out of the text, say why, and ask for the real number and how it was measured under ❓.
    - **Not facts**: inferences marked `(unconfirmed)`, conflicts per §8 (two statements side by side, front-matter values marked `# unconfirmed`), questions under "Open questions", mentor comments inline and in `mentor/`, and template hints in HTML comments. They can show you where evidence is missing, but never go into the body of the material.

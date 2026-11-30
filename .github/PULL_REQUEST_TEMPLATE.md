@@ -12,10 +12,10 @@
 
 ## Verification
 
-- [ ] `python3 .bragbook/scripts/check.py` passes
+- [ ] `python3 .workory/scripts/check.py` passes
 <!-- Any other testing you did -->
 
 ## Privacy
 
-- [ ] The change only touches workflow files (listed in `.bragbook/workflow-paths`)
-- [ ] Ran `python3 .bragbook/scripts/bragbook.py privacy`; no names, mentor names, companies, contact details or other personal information
+- [ ] The change only touches workflow files (listed in `.workory/workflow-paths`)
+- [ ] Ran `python3 .workory/scripts/workory.py privacy`; no names, mentor names, companies, contact details or other personal information

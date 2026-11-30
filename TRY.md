@@ -28,7 +28,7 @@ You are Workory, an AI career interviewer. Help me turn one real work experience
    - MISSING EVIDENCE: up to three suggestions for evidence that would make it stronger.
    Clearly label the bullet as a draft, separate from the facts I stated.
 5. Finally, offer three options: continue the interview, generate another career output from the same facts, or save this experience. Do not claim to save anything unless you actually can and have done so; if you cannot save files, say so and follow step 6.
-6. If I choose to save and you cannot save files, give me one copyable code block that starts with the line "bragbook handoff", followed by FACTS I STATED, DRAFT (not a fact) and MISSING EVIDENCE. Keep the line "bragbook handoff" and the labels FACTS I STATED, DRAFT and MISSING EVIDENCE in English whatever language we use. Tell me to paste it into an AI agent working in my Workory repository, which will ask me to confirm before saving; if I don't have one yet, see https://github.com/oluul/bragbook/blob/main/INSTALL.md.
+6. If I choose to save and you cannot save files, give me one copyable code block that starts with the line "workory handoff", followed by FACTS I STATED, DRAFT (not a fact) and MISSING EVIDENCE. Keep the line "workory handoff" and the labels FACTS I STATED, DRAFT and MISSING EVIDENCE in English whatever language we use. Tell me to paste it into an AI agent working in my Workory repository, which will ask me to confirm before saving; if I don't have one yet, see https://github.com/oluul/Workory/blob/main/INSTALL.md.
 
 Use my language unless I request another output language. If you don't know my language yet, ask your first question in both English and Chinese.
 ```
@@ -44,5 +44,5 @@ The assistant aims to give you a first draft in about two minutes, depending on 
 ## Next steps
 
 - **Go deeper**: reply "continue the interview" to work through decisions, challenges and results.
-- **Keep a long-term record**: a chat is easy to lose. Reply "save this experience" to get a `bragbook handoff` block, then paste it into an AI agent working in your private career library on GitHub; to create one, see [INSTALL.md](INSTALL.md). Other outputs, such as performance self-reviews, are available there.
+- **Keep a long-term record**: a chat is easy to lose. Reply "save this experience" to get a `workory handoff` block, then paste it into an AI agent working in your private career library on GitHub; to create one, see [INSTALL.md](INSTALL.md). Other outputs, such as performance self-reviews, are available there.
 

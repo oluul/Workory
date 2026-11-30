@@ -6,7 +6,7 @@
 
 规则来源：仓库根目录 `CLAUDE.md`（第 15、16 节）。**只在用户明确输入 `/bb-contribute` 时执行**（第 14 节第 7 条）；**仅限用户模式。** 任何一步发现个人信息，立即停止。
 
-固定用语（小标题、标记、意见类型与状态、回复标识）在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.bragbook/vocabulary.md`；写入文件时用素材库的语言，回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
+固定用语（小标题、标记、意见类型与状态、回复标识）在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.workory/vocabulary.md`；写入文件时用素材库的语言，回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
 
 ## 步骤
 
@@ -18,16 +18,16 @@
    - **混合**（拿不准时也按混合处理）：说明哪些部分通用、哪些是个人的；主动提出只贡献通用部分（必要时在上游分支上手动去掉个人部分）。
    向用户说明判断和理由，确认后继续。
 
-3. **预览改动范围**：`python3 .bragbook/scripts/bragbook.py export <BASE> <HEAD>` 查看会贡献哪些工作流文件；它会提示被排除的个人文件。
+3. **预览改动范围**：`python3 .workory/scripts/workory.py export <BASE> <HEAD>` 查看会贡献哪些工作流文件；它会提示被排除的个人文件。
 
 4. **在上游最新版本上准备分支**（在仓库之外的临时目录操作，不影响本库）：
    - 克隆上游（或在已有克隆中 `git fetch` 并切到最新 `main`），新建分支 `contrib/<简短英文描述>`。
-   - 在**本库**运行 `python3 .bragbook/scripts/bragbook.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并并暂存，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
+   - 在**本库**运行 `python3 .workory/scripts/workory.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并并暂存，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
    - 在 `CHANGELOG.md` 的 `## [Unreleased]` 下按 Added / Changed / Fixed 用英文加一条；不兼容的变化必须附 **Migration:** 说明。
    - 改动涉及某个 skill 时，同步更新同目录的 `SKILL.zh-CN.md`（中文译文）；上游的 `check.py` 会比对两者的结构。
-   - 在上游克隆中运行 `python3 .bragbook/scripts/check.py`，必须通过。
+   - 在上游克隆中运行 `python3 .workory/scripts/check.py`，必须通过。
 
-5. **隐私扫描**：`git -C <上游克隆目录> add -A && git -C <上游克隆目录> diff --cached HEAD | python3 .bragbook/scripts/bragbook.py privacy -`（必须用 `--cached`，否则新增文件不会被扫描）（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容（若确认是误报，例如通用词恰好与个人信息重名，可在 `.bragbook/config.md` 的 `privacy_allow` 中加入该词），回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
+5. **隐私扫描**：`git -C <上游克隆目录> add -A && git -C <上游克隆目录> diff --cached HEAD | python3 .workory/scripts/workory.py privacy -`（必须用 `--cached`，否则新增文件不会被扫描）（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容（若确认是误报，例如通用词恰好与个人信息重名，可在 `.workory/config.md` 的 `privacy_allow` 中加入该词），回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
 
 6. **生成 PR 文案**（按上游 `.github/PULL_REQUEST_TEMPLATE.md`）：动机（遇到了什么问题，不涉及个人资料）/ 改动 / 对现有用户的影响（是否不兼容、如何迁移）/ 验证（检查通过、怎么测的）/ 隐私确认。📝 把标题和正文给用户确认，按用户意见修改。
 

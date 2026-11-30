@@ -6,9 +6,9 @@
 
 写入部分（第 6 步）**仅限用户模式**。导师模式下可以执行第 1～5 步作为只读参考，但不写 `data/open-questions.md`、不提交；导师若要追问，改用 `bb-mentor` 记为意见。
 
-规则来源：仓库根目录 `CLAUDE.md`；检查标准：`.bragbook/templates/` 下的模板（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`，CLAUDE.md 第 4 节）。
+规则来源：仓库根目录 `CLAUDE.md`；检查标准：`.workory/templates/` 下的模板（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`，CLAUDE.md 第 4 节）。
 
-固定用语（小标题、标记、意见类型与状态、回复标识）在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.bragbook/vocabulary.md`；写入文件时用素材库的语言，回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
+固定用语（小标题、标记、意见类型与状态、回复标识）在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.workory/vocabulary.md`；写入文件时用素材库的语言，回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
 
 ## 步骤
 

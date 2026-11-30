@@ -1,4 +1,4 @@
-[![Built with Workory](https://img.shields.io/badge/built%20with-bragbook-4f46e5)](https://github.com/{{upstream}}) [![Workory version](https://img.shields.io/badge/bragbook-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
+[![Built with Workory](https://img.shields.io/badge/built%20with-workory-4f46e5)](https://github.com/{{upstream}}) [![Workory version](https://img.shields.io/badge/workory-v{{version}}-059669)](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
 > 📒 This career library was created with **[Workory ↗](https://github.com/{{upstream}}/blob/main/README.md)**: you talk about your work however it comes out, and an AI assistant turns it into clear records you can turn into resume bullets or a self-review at any time, and later use for a personal website or interview prep.
 
@@ -58,7 +58,7 @@ English and Chinese are supported; a library uses one language, chosen at setup.
 <details>
 <summary><b>⚙️ Advanced</b></summary>
 
-**Commands**: you don't need to remember them, plain talk triggers them too; type a command when you want to be explicit. The prefix `bb` is short for bragbook.
+**Commands**: you don't need to remember them, plain talk triggers them too; type a command when you want to be explicit. The command prefix is `bb`.
 
 | Command | Purpose |
 |---|---|
@@ -75,10 +75,10 @@ English and Chinese are supported; a library uses one language, chosen at setup.
 
 **Other AI tools**: in Codex, use `$` instead of `/`; other tools read [`AGENTS.md`](AGENTS.md).
 
-**Let other AI tools read your records**: to let Claude Desktop, Cursor or a resume tool query your records read-only, run `npx bragbook-mcp setup` in a terminal on your computer ([bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)), sign in to GitHub and pick this repository when prompted; no local clone is needed.
+**Let other AI tools read your records**: the read-only workory-mcp companion is not yet published under its new name.
 
-**Folders**: your content is in `data/` (records), `inbox/` (the confirmed notes from each session), `memory/` (preferences) and `mentor/` (mentor comments). `.bragbook/` holds Workory's scripts and templates; you don't need to open it.
+**Folders**: your content is in `data/` (records), `inbox/` (the confirmed notes from each session), `memory/` (preferences) and `mentor/` (mentor comments). `.workory/` holds Workory's scripts and templates; you don't need to open it.
 
-**More**: [Full guide ↗](https://github.com/{{upstream}}/blob/{{synced}}/BRAGBOOK.md) (matches your version; [latest ↗](https://github.com/{{upstream}}/blob/main/BRAGBOOK.md)) · [All rules](CLAUDE.md) · [Changelog ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
+**More**: [Full guide ↗](https://github.com/{{upstream}}/blob/{{synced}}/workory.md) (matches your version; [latest ↗](https://github.com/{{upstream}}/blob/main/workory.md)) · [All rules](CLAUDE.md) · [Changelog ↗](https://github.com/{{upstream}}/blob/main/CHANGELOG.md)
 
 </details>

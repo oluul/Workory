@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Rules: `CLAUDE.md` at the repository root (§15, §16). **Run only when the user explicitly types `/bb-contribute`** (§14 item 7); **user mode only.** If any step turns up personal information, stop at once.
 
-Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.workory/vocabulary.md`).
 
 ## Steps
 
@@ -20,16 +20,16 @@ Fixed strings are shown in English; write them into files in the library's langu
    - **Mixed** (also when unsure): say which parts are general and which are personal; offer to contribute only the general part (removing the personal part by hand on the upstream branch if needed).
    Tell the user your decision and reasons; continue after they confirm.
 
-3. **Preview the scope**: `python3 .bragbook/scripts/bragbook.py export <BASE> <HEAD>` shows which workflow files would be contributed; it also points out personal files it leaves out.
+3. **Preview the scope**: `python3 .workory/scripts/workory.py export <BASE> <HEAD>` shows which workflow files would be contributed; it also points out personal files it leaves out.
 
 4. **Prepare a branch on the latest upstream** (in a temporary directory outside the repository, so this library is not touched):
    - Clone upstream (or `git fetch` in an existing clone and switch to the latest `main`), and create a branch `contrib/<short English description>`.
-   - In **this library**, run `python3 .bragbook/scripts/bragbook.py apply-to <upstream clone> <BASE> <HEAD>`: it three-way merges by file content and stages the result, skipping changes already upstream; exit code 2 means conflicts: explain each one to the user and resolve it in the upstream clone.
+   - In **this library**, run `python3 .workory/scripts/workory.py apply-to <upstream clone> <BASE> <HEAD>`: it three-way merges by file content and stages the result, skipping changes already upstream; exit code 2 means conflicts: explain each one to the user and resolve it in the upstream clone.
    - Add an English entry under `## [Unreleased]` in `CHANGELOG.md`, grouped as Added / Changed / Fixed; a breaking change must carry a **Migration:** note.
    - If the change touches a skill, update its `SKILL.zh-CN.md` (the Chinese translation in the same folder) to match; upstream's `check.py` compares their structure.
-   - Run `python3 .bragbook/scripts/check.py` in the upstream clone; it must pass.
+   - Run `python3 .workory/scripts/check.py` in the upstream clone; it must pass.
 
-5. **Privacy scan**: `git -C <upstream clone> add -A && git -C <upstream clone> diff --cached HEAD | python3 .bragbook/scripts/bragbook.py privacy -` (`--cached` is required, otherwise new files are not scanned) (run it in this library, so the word list comes from this library's config and records). On any hit, stop and show the user what matched (if it is a false positive, such as a generic word that happens to match personal information, add the word to `privacy_allow` in `.bragbook/config.md`); go back to this library, make the workflow files generic (through `bb-workflow`), and start again from step 3. Once it passes, commit in the upstream clone: English Conventional Commits (§10), with no personal information in the commit message.
+5. **Privacy scan**: `git -C <upstream clone> add -A && git -C <upstream clone> diff --cached HEAD | python3 .workory/scripts/workory.py privacy -` (`--cached` is required, otherwise new files are not scanned) (run it in this library, so the word list comes from this library's config and records). On any hit, stop and show the user what matched (if it is a false positive, such as a generic word that happens to match personal information, add the word to `privacy_allow` in `.workory/config.md`); go back to this library, make the workflow files generic (through `bb-workflow`), and start again from step 3. Once it passes, commit in the upstream clone: English Conventional Commits (§10), with no personal information in the commit message.
 
 6. **Draft the PR text** (following upstream `.github/PULL_REQUEST_TEMPLATE.md`): motivation (the problem you hit, without personal material) / changes / impact on existing users (breaking or not, how to migrate) / verification (checks passed, how it was tested) / privacy confirmation. 📝 Show the title and body to the user and revise as they ask.
 

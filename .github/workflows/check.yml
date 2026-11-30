@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: python3 .bragbook/scripts/check.py
+      - run: python3 .workory/scripts/check.py

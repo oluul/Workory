@@ -1,0 +1,21 @@
+# Paths that belong to the workory workflow: synced both ways with upstream; must not contain personal information.
+# One per line; a trailing / means a directory.
+CLAUDE.md
+AGENTS.md
+.workory/VERSION
+.workory/workflow-paths
+.workory/vocabulary.md
+.workory/scripts/
+.workory/templates/experience.md
+.workory/templates/project.md
+.workory/templates/inbox.md
+.workory/templates/mentor-review.md
+.workory/templates/experience.zh-CN.md
+.workory/templates/project.zh-CN.md
+.workory/templates/inbox.zh-CN.md
+.workory/templates/mentor-review.zh-CN.md
+.workory/templates/readme/
+.claude/skills/
+.agents/skills
+.github/workflows/check.yml
+.gitignore

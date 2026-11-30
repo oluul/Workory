@@ -3,14 +3,14 @@ owner_name:
 owner_name_en:
 language: zh-CN     # en | zh-CN：本库记录资料所用的语言，初始化时选定
 mentors: []
-upstream: oluul/bragbook
+upstream: oluul/Workory
 upstream_synced:
 workflow_version:
 privacy_extra: []
 privacy_allow: []
 ---
 
-# bragbook 个人配置
+# workory 个人配置
 
 本文件只属于本库，不会进入上游 Workory。规则中的“用户”指 `owner_name`；导师意见的回复署名为 `**<owner_name>回复（日期）**`。
 

@@ -7,7 +7,7 @@ description: Help the user go through comments their mentor left, one by one (ac
 
 Rules: `CLAUDE.md` at the repository root (§6, §7).
 
-Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`). When updating an existing comment, keep the language its header already uses (CLAUDE.md §6).
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.workory/vocabulary.md`). When updating an existing comment, keep the language its header already uses (CLAUDE.md §6).
 
 ## Steps
 
