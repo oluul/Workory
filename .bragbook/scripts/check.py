@@ -109,6 +109,11 @@ for p in md_files("data"):
         exp = fm.get("experience", "")
         if exp and exp != "personal" and not os.path.exists(os.path.join(ROOT, "data/experiences", exp + ".md")):
             err(p, f"experience: {exp} 找不到对应的 data/experiences/{exp}.md")
+        elif exp and exp != "personal":
+            m = re.search(r"^## 主要项目\n(.*?)(?=^## |\Z)", read(os.path.join(ROOT, "data/experiences", exp + ".md")), re.M | re.S)
+            links = re.findall(r"\]\(([^)\s]+)\)", m.group(1) if m else "")
+            if os.path.basename(p) not in {os.path.basename(x.split("#")[0]) for x in links}:
+                err(p, f"data/experiences/{exp}.md 的「主要项目」中没有链接到本项目")
     for src in re.findall(r"inbox/[^,\]\s]+\.md", fm.get("sources", "")):
         if not os.path.exists(os.path.join(ROOT, src)):
             err(p, f"sources 中的 {src} 不存在")

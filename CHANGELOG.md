@@ -21,6 +21,11 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 - README“它是怎么工作的”加入一个比方（AI 助手是助理，GitHub 私有仓库是数据库，bragbook 是工作手册），说明助手如何像职业顾问一样追问；新增“为什么这样设计”，说明选用 GitHub、现成的 AI 助手、Markdown、Python 标准库的理由，以及“小而精”的原则。原先“bragbook 本身不包含 AI”的说明并入其中。
 - README 中的“后续计划”移到新文件 `TODOs.md`（仅上游，`bb-setup` 初始化时删除）；bragbook-mcp 一节里指向 MCP 协议官网的行内链接改为脚注，读 README 时不用跳出 GitHub。
 
+### 修复
+
+- `check.py` 的隐私扫描不再把 RFC 2606 占位域名（`example.com`、`example.org`、`example.net`）当作个人信息：资料里写了 `@example.com` 邮箱时，`bragbook.py` 中的字面量 `example.com` 曾被误报。
+- `check.py` 现在检查项目的 `experience:` 所指经历文件的「主要项目」里是否链接了该项目（`CLAUDE.md` 第 7 节第 6 步）。同步后如果报这一条，在对应经历的「主要项目」下补上链接即可。
+
 ## [0.2.0] - 2026-11-28
 
 ### 变更（不兼容）
