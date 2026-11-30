@@ -33,7 +33,7 @@ The list lives in [`.bragbook/workflow-paths`](.bragbook/workflow-paths) and is 
 | Kind | Includes | Notes |
 |---|---|---|
 | Workflow | What the list names: `CLAUDE.md`, `AGENTS.md`, the version, scripts and templates under `.bragbook/`, `.claude/skills/`, `.agents/skills`, `.github/workflows/check.yml`, `.gitignore` | Synced to every career library via `/bb-sync`; **must not contain any personal information** |
-| Upstream only | `README.md` (the upstream home page, replaced by the user's own README at setup), `README.zh-CN.md`, `BRAGBOOK.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `TODOs.md`, `INSTALL.md`, `TRY.md`, `TRY.zh-CN.md`, `LICENSE`, `examples/`, `.bragbook/templates/init/`, `.bragbook/upstream`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/assets/` (diagrams and their sources) | Not synced; users get them when creating a repository from the template, and `bb-setup` deletes them (`LICENSE` is kept) |
+| Upstream only | `README.md` (the upstream home page, replaced by the user's own README at setup), `README.zh-CN.md`, `BRAGBOOK.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `TODOs.md`, `INSTALL.md`, `TRY.md`, `TRY.zh-CN.md`, `LICENSE`, `examples/`, `.bragbook/templates/init/`, `.bragbook/templates/init.zh-CN/`, `.bragbook/upstream`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/assets/` (diagrams and their sources) | Not synced; users get them when creating a repository from the template, and `bb-setup` deletes them (`LICENSE` is kept) |
 | User only | `.bragbook/config.md`, `data/`, `inbox/`, `memory/`, `mentor/`, the user's own `README.md` | **Must not appear in this repository**; the check script reports an error |
 
 **Keep it simple**: a user's repository root holds only their own content plus the `CLAUDE.md` and `AGENTS.md` the tools need; everything else goes into `.bragbook/` or stays upstream. Before adding a file, ask: does the user really need it in their own repository?
@@ -44,7 +44,7 @@ The list lives in [`.bragbook/workflow-paths`](.bragbook/workflow-paths) and is 
 2. **Edit**: update everything affected in one go: `CLAUDE.md` sections and cross-references, `AGENTS.md`, related skills, `.bragbook/templates/` (including `init/` and `readme/managed.md`), `.bragbook/scripts/`, `BRAGBOOK.md` and `README.md`.
 3. **Check**: run `python3 .bragbook/scripts/check.py`; it must pass. In upstream mode it also checks `examples/` and privacy.
 4. **Test from the user's side** (when workflow files change) by simulating a career library in a temporary directory:
-   - copy this repository, delete the upstream-only files, copy in the contents of `.bragbook/templates/init/`, and fill in `.bragbook/config.md`;
+   - copy this repository, delete the upstream-only files, copy in the contents of `.bragbook/templates/init/` (English) or `.bragbook/templates/init.zh-CN/` (Chinese), and fill in `.bragbook/config.md` with the matching `language`; test both languages when templates or rules change;
    - run `python3 .bragbook/scripts/bragbook.py readme` and `python3 .bragbook/scripts/check.py`.
    - For recording, generating, trying out and similar behavior, test the relevant scenarios by hand.
    - For sync changes, also simulate an **existing user** syncing to the new branch: users sync with **their own older local script**, so fixes in the new script only take effect on the next sync. Anything the old script cannot do goes into a **Migration:** note in `CHANGELOG.md`.
