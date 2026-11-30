@@ -1,38 +1,41 @@
 ---
 name: bb-contribute
-description: 把本库对工作流的通用改进以 PR 贡献给上游 bragbook：判断改动是通用还是个人、只导出工作流文件、隐私扫描、生成 PR 文案并在用户确认后提交。只在用户明确输入 /bb-contribute 时执行；仅限用户模式。
+description: Contribute a general improvement to this library's workflow back to upstream bragbook as a pull request. Decides whether the change is general or personal, exports only workflow files, runs a privacy scan, drafts the PR text and submits it after the user confirms. Runs only when the user explicitly types /bb-contribute; user mode only.
 disable-model-invocation: true
 ---
 
-# bb-contribute：贡献给上游
+# bb-contribute: contribute upstream
 
-规则来源：仓库根目录 `CLAUDE.md`（第 15、16 节）。**只在用户明确输入 `/bb-contribute` 时执行**（第 14 节第 7 条）；**仅限用户模式。** 任何一步发现个人信息，立即停止。
+Rules: `CLAUDE.md` at the repository root (§15, §16). **Run only when the user explicitly types `/bb-contribute`** (§14 item 7); **user mode only.** If any step turns up personal information, stop at once.
 
-## 步骤
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-1. **确定要贡献的改动**：通常是刚完成的 `bb-workflow` 提交。和用户确认提交范围（`<BASE>..<HEAD>`）。
+## Steps
 
-2. **判断通用还是个人**（由助手判断，用户确认；**倾向于认定为通用**）：
-   - **通用**：对所有使用者都有用，如修复规则漏洞、新增 skill、增强检查、改进模板与说明。
-   - **个人**：只关乎本库主人自己的措辞风格、个人化默认值等，对别人没有帮助 → 说明理由，不贡献，结束。凡是能为别人修复问题、补上缺口、让流程更稳健的，都不算个人。
-   - **混合**（拿不准时也按混合处理）：说明哪些部分通用、哪些是个人的；主动提出只贡献通用部分（必要时在上游分支上手动去掉个人部分）。
-   向用户说明判断和理由，确认后继续。
+1. **Pick the change to contribute**: usually the `bb-workflow` commits just made. Confirm the commit range (`<BASE>..<HEAD>`) with the user.
 
-3. **预览改动范围**：`python3 .bragbook/scripts/bragbook.py export <BASE> <HEAD>` 查看会贡献哪些工作流文件；它会提示被排除的个人文件。
+2. **Decide whether it is general or personal** (the assistant decides, the user confirms; **lean towards general**):
+   - **General**: useful to every user, e.g. fixing a gap in the rules, a new skill, a stronger check, better templates and explanations.
+   - **Personal**: only about the owner's own wording style, personal defaults and the like, of no help to others → explain why, do not contribute, stop. Anything that fixes a problem for others, fills a gap or makes the process more robust is not personal.
+   - **Mixed** (also when unsure): say which parts are general and which are personal; offer to contribute only the general part (removing the personal part by hand on the upstream branch if needed).
+   Tell the user your decision and reasons; continue after they confirm.
 
-4. **在上游最新版本上准备分支**（在仓库之外的临时目录操作，不影响本库）：
-   - 克隆上游（或在已有克隆中 `git fetch` 并切到最新 `main`），新建分支 `contrib/<简短英文描述>`。
-   - 在**本库**运行 `python3 .bragbook/scripts/bragbook.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并并暂存，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
-   - 在 `CHANGELOG.md` 的 `## [Unreleased]` 下按 Added / Changed / Fixed 用英文加一条；不兼容的变化必须附 **Migration:** 说明。
-   - 在上游克隆中运行 `python3 .bragbook/scripts/check.py`，必须通过。
+3. **Preview the scope**: `python3 .bragbook/scripts/bragbook.py export <BASE> <HEAD>` shows which workflow files would be contributed; it also points out personal files it leaves out.
 
-5. **隐私扫描**：`git -C <上游克隆目录> add -A && git -C <上游克隆目录> diff --cached HEAD | python3 .bragbook/scripts/bragbook.py privacy -`（必须用 `--cached`，否则新增文件不会被扫描）（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容（若确认是误报，例如通用词恰好与个人信息重名，可在 `.bragbook/config.md` 的 `privacy_allow` 中加入该词），回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
+4. **Prepare a branch on the latest upstream** (in a temporary directory outside the repository, so this library is not touched):
+   - Clone upstream (or `git fetch` in an existing clone and switch to the latest `main`), and create a branch `contrib/<short English description>`.
+   - In **this library**, run `python3 .bragbook/scripts/bragbook.py apply-to <upstream clone> <BASE> <HEAD>`: it three-way merges by file content and stages the result, skipping changes already upstream; exit code 2 means conflicts: explain each one to the user and resolve it in the upstream clone.
+   - Add an English entry under `## [Unreleased]` in `CHANGELOG.md`, grouped as Added / Changed / Fixed; a breaking change must carry a **Migration:** note.
+   - If the change touches a skill, update its `SKILL.zh-CN.md` (the Chinese translation in the same folder) to match; upstream's `check.py` compares their structure.
+   - Run `python3 .bragbook/scripts/check.py` in the upstream clone; it must pass.
 
-6. **生成 PR 文案**（按上游 `.github/PULL_REQUEST_TEMPLATE.md`）：动机（遇到了什么问题，不涉及个人资料）/ 改动 / 对现有用户的影响（是否不兼容、如何迁移）/ 验证（检查通过、怎么测的）/ 隐私确认。📝 把标题和正文给用户确认，按用户意见修改。
+5. **Privacy scan**: `git -C <upstream clone> add -A && git -C <upstream clone> diff --cached HEAD | python3 .bragbook/scripts/bragbook.py privacy -` (`--cached` is required, otherwise new files are not scanned) (run it in this library, so the word list comes from this library's config and records). On any hit, stop and show the user what matched (if it is a false positive, such as a generic word that happens to match personal information, add the word to `privacy_allow` in `.bragbook/config.md`); go back to this library, make the workflow files generic (through `bb-workflow`), and start again from step 3. Once it passes, commit in the upstream clone: English Conventional Commits (§10), with no personal information in the commit message.
 
-7. **推送并创建 PR**（用户确认后）：
-   - 有上游写权限：推送分支到上游，向 `main` 创建 PR。
-   - 没有写权限：在 GitHub 上 fork 上游 bragbook（公开 fork 只含工作流，不含个人数据），推送到 fork，再向上游创建 PR。
-   - 创建 PR 使用可用的工具：`gh pr create`，或助手环境中的 GitHub 集成；都不可用时，给出比较链接与完整文案，请用户在网页上创建。
+6. **Draft the PR text** (following upstream `.github/PULL_REQUEST_TEMPLATE.md`): motivation (the problem you hit, without personal material) / changes / impact on existing users (breaking or not, how to migrate) / verification (checks passed, how it was tested) / privacy confirmation. 📝 Show the title and body to the user and revise as they ask.
 
-8. **收尾**：✅ 块收尾，附 PR 链接；说明上游合并并发版后，可用 `bb-sync` 同步回来。
+7. **Push and open the PR** (after the user confirms):
+   - With write access to upstream: push the branch to upstream and open a PR against `main`.
+   - Without write access: fork upstream bragbook on GitHub (a public fork holds only the workflow, no personal data), push to the fork, and open a PR to upstream.
+   - Open the PR with whatever tool is available: `gh pr create`, or the GitHub integration in the assistant's environment; if neither is available, give the compare link and the full text and ask the user to create it on the web.
+
+8. **Wrap up**: close with a ✅ block including the PR link; explain that once upstream merges and releases it, `bb-sync` brings it back.

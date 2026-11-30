@@ -1,96 +1,98 @@
 ---
 name: bb-record
-description: 记录工作经历、项目、决策、成果或个人偏好到职业素材库：简短的“帮我记一下”一轮确认即存，也可以用访谈方式一问一答地挖细节，或导入粘贴的旧简历、试用交接块（bragbook handoff）。当用户说“记录/记一下/补充/我想说说/采访我/问我/帮我回忆/帮我把 X 挖完整/帮我导入/存进来”，粘贴简历或试用结果，或直接讲述工作内容、对简历的偏好时使用。流程为复述→（按需追问）→确认→写入→提交。仅限用户模式；导师模式下改用 bb-mentor。
+description: Record work experience, projects, decisions, results or personal preferences into the career library - a short "note this down" is saved after one confirmation; an interview digs out details one question at a time; a pasted old resume or trial handoff block (bragbook handoff) is imported. Use whenever the user, in any language, asks to record, note down, add to or save something, says they want to talk about their work, asks to be interviewed or asked questions, wants help remembering or fleshing out a project, asks to import material, pastes a resume or trial result, or simply describes their work or how they want their resume written. The flow is restate → (follow-up questions if needed) → confirm → write → commit. User mode only; in mentor mode use bb-mentor instead.
 ---
 
-# bb-record：记录
+# bb-record: record
 
-**仅限用户模式**（CLAUDE.md 第 0 节）。若本会话是导师模式，不要执行本流程，改用 `bb-mentor`，导师说的事实记为“提问”意见。
+**User mode only** (CLAUDE.md §0). If this session is in mentor mode, do not run this flow; use `bb-mentor` instead, and record facts the mentor states as `question` comments.
 
-规则来源：仓库根目录 `CLAUDE.md`。本 skill 只规定步骤，规则冲突时以 CLAUDE.md 为准。
+Rules: `CLAUDE.md` at the repository root. This skill only sets out the steps; where it conflicts with CLAUDE.md, CLAUDE.md wins.
 
-## 先判断意图
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-| 用户在做什么 | 方式 |
+## First, work out the intent
+
+| What the user is doing | Approach |
 |---|---|
-| 简短地讲一件事、说“帮我记一下…” | **快速记录**（下文），目标 30～60 秒存好 |
-| 讲得较长、零散，或明显还想继续聊 | 按步骤 1～10 记录 |
-| 说“采访我/深入聊聊/帮我挖完整”，或在整理重要项目、准备求职/绩效/面试 | **访谈方式**（下文） |
-| 粘贴旧简历、试用交接块（`bragbook handoff`）或其他试用对话 | **导入粘贴的素材**（下文） |
-| 要简历要点、绩效自评等成品（粘贴了素材又要成品时也是：粘贴内容算“本次对话”，给完后再问要不要导入） | 改用 `bb-generate` |
+| Briefly telling one thing, saying "note this down …" | **Quick capture** (below); aim to have it saved in 30–60 seconds |
+| Talking at length, scattered, or clearly wanting to keep going | Record by steps 1–10 |
+| Saying "interview me / let's go deeper / help me flesh it out", or organizing an important project, preparing a job search / performance review / interview | **Interview** (below) |
+| Pasting an old resume, a trial handoff block (`bragbook handoff`) or another trial conversation | **Import pasted material** (below) |
+| Asking for finished output such as resume bullets or a self-review (also when pasting material and asking for output: the pasted content counts as "this conversation"; after giving it, ask whether to import) | Use `bb-generate` instead |
 
-拿不准时按快速记录处理，写入后再问要不要深入。任何方式都**确认后才写入**（CLAUDE.md 第 7 节第 3 步）。
+When unsure, treat it as quick capture, and after writing ask whether to go deeper. Whatever the approach, **write only after confirmation** (CLAUDE.md §7 step 3).
 
-## 步骤
+## Steps
 
-1. **读上下文**：先看 `data/timeline.md`，以及与用户所说内容相关的现有档案（`data/experiences/`、`data/projects/`）和 `data/open-questions.md`，弄清楚哪些已经记录过。
+1. **Read the context**: first look at `data/timeline.md`, plus the existing records related to what the user said (`data/experiences/`, `data/projects/`) and `data/open-questions.md`, to see what is already recorded.
 
-2. **过滤**：按 CLAUDE.md 第 2.1 节判断每条信息是否值得记。无关的丢弃，拿不准的标为“存疑”。
+2. **Filter**: decide per CLAUDE.md §2.1 whether each piece of information is worth recording. Discard the irrelevant; mark what you are unsure of as "Unsure, not saved".
 
-3. **复述理解**：用自己的话、按结构（是哪段经历/哪个项目、背景、做了什么、结果）复述给用户。明确指出：
-   - 你理解但用户没明说、属于推测的部分；
-   - 与已有档案**冲突**的部分（引用原档案内容）。
+3. **Restate your understanding**: in your own words and with structure (which job/project, background, what was done, result), restate it to the user. Point out explicitly:
+   - what you understood but the user did not say outright, i.e. inference;
+   - what **conflicts** with existing records (quote the existing record).
 
-4. **追问**：针对歧义和缺口提问，一次不超过 3 个，优先问对简历最重要的：时间、你的具体贡献、量化结果、决策理由、团队规模。可以多轮，直到理解透彻。必要时给出引导（“比如当时有没有考虑过别的方案？”）。
+4. **Ask follow-up questions**: about ambiguities and gaps, at most 3 at a time, most important for a resume first: dates, your specific contribution, quantified results, reasons for decisions, team size. Several rounds are fine until it is fully understood. Give prompts where useful ("For example, did you consider any other approach at the time?").
 
-5. **等确认**：以 📝 待确认 开头（CLAUDE.md 第 13 节），把最终要写入的润色版内容给用户过目，并附“未记录的信息”清单（丢弃项 + 存疑项，各附一句理由）。**用户确认前不写任何文件。** 如果会话要结束而用户没确认，只把待确认内容列出来，不写入（CLAUDE.md 第 7 节第 3 步）。
+5. **Wait for confirmation**: start with 📝 To confirm (CLAUDE.md §13), show the user the polished version that will be written, and attach the "Not recorded" list (discarded + unsure items, each with a one-line reason). **Write no files before the user confirms.** If the session is ending and the user has not confirmed, only list what awaits confirmation; do not write it (CLAUDE.md §7 step 3).
 
-6. **写 inbox**：按 `.bragbook/templates/inbox.md`（按 `language` 选择，`zh-CN` 用 `inbox.zh-CN.md`，CLAUDE.md 第 4 节）新建 `inbox/YYYY-MM-DD-<主题>.md`，写入确认后的润色版（不存原话）。同一主题已有 inbox 文件时追加到原文件；岔到新主题另建文件并互相链接（CLAUDE.md 第 7 节第 4 步）。推测部分标 `（待确认）`，敏感部分加段落级私密标记（CLAUDE.md 第 5 节）。
+6. **Write the inbox**: create `inbox/YYYY-MM-DD-<topic>.md` from `.bragbook/templates/inbox.md` (chosen by `language`; `zh-CN` uses `inbox.zh-CN.md`, CLAUDE.md §4), holding the confirmed polished version (not the raw words). If the same topic already has an inbox file, append to it; a new topic branching off gets a new file, linked both ways (CLAUDE.md §7 step 4). Mark inferences `(unconfirmed)` and wrap sensitive parts in passage-level private markers (CLAUDE.md §5).
 
-7. **拆分**：把内容拆成两类（CLAUDE.md 第 2 节）——工作相关 → `data/`；偏好、习惯、协作约定 → `memory/preferences.md`（附日期）。一段话两者都有时必须拆开。若用户想改变的是**本库的整理规则**，不要自行修改，只提示“如需修改工作流，请输入 `/bb-workflow`”（CLAUDE.md 第 14 节第 7 条）。
+7. **Split**: split the content into two kinds (CLAUDE.md §2): work-related → `data/`; preferences, habits, working agreements → `memory/preferences.md` (with the date). When one passage has both, it must be split. If the user wants to change **the library's organizing rules**, do not change them yourself; just say "To change the workflow, type `/bb-workflow`." (CLAUDE.md §14 item 7).
 
-8. **合并进 data**（CLAUDE.md 第 4、7、8 节）：
-   - 已有档案 → 合并到对应小标题下，`sources` 追加本次 inbox 文件，更新 `updated`。
-   - `inbox/`、`data/experiences/`、`data/projects/` 等目录不存在时直接创建。
-   - 新公司/新项目 → 复制 `.bragbook/templates/experience.md` 或 `.bragbook/templates/project.md`（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`）新建，并在 `data/timeline.md` 加一行。**不要把新项目塞进别的项目文件。** 新项目要在所属经历文件的“主要项目”下加链接，`experience:` 填该经历的文件名（不含 `.md`）；所属公司尚无档案时一并新建。
-   - 涉及技能 → 更新 `data/skills.md`，链接到项目。
-   - 与已有内容冲突 → 两种说法并存（各注来源与日期），并在该文件“待补充”和 `data/open-questions.md` 高优先级中提问。不覆盖。
-   - 单值字段冲突（头信息的日期、职位、人数等）→ 保留原值并加注释 `# 待确认，见待补充`，另一说法写进“待补充”和 open-questions（CLAUDE.md 第 8 节）。
-   - 回填 inbox 头信息 `processed: true`、`routed_to`。
+8. **Merge into data** (CLAUDE.md §4, §7, §8):
+   - Existing record → merge under the matching heading, append this inbox file to `sources`, update `updated`.
+   - If directories such as `inbox/`, `data/experiences/`, `data/projects/` do not exist, create them.
+   - New company/new project → copy `.bragbook/templates/experience.md` or `.bragbook/templates/project.md` (chosen by `language`; `zh-CN` uses `*.zh-CN.md`) to create it, and add a row to `data/timeline.md`. **Do not squeeze a new project into another project's file.** A new project gets a link under "Projects" in its experience file, and `experience:` holds that experience's file name (without `.md`); if the company has no record yet, create one too.
+   - Skills involved → update `data/skills.md`, linking to the projects.
+   - Conflict with existing content → keep both statements (each with source and date), and ask about it under the file's "Open questions" and in the high-priority section of `data/open-questions.md`. Do not overwrite.
+   - Conflict in a single-value field (front-matter dates, title, headcount, etc.) → keep the original value with the comment `# unconfirmed, see Open questions`, and write the other statement under "Open questions" and in open-questions (CLAUDE.md §8).
+   - Fill in the inbox front matter: `processed: true`, `routed_to`.
 
-9. **记录缺口**：在对应档案的“待补充”和 `data/open-questions.md` 记下还缺的信息。
+9. **Record gaps**: note the still-missing information under the record's "Open questions" and in `data/open-questions.md`.
 
-10. **提交与收尾**：每确认一部分并写入后立即 commit（英文 Conventional Commits，通常为 `feat(data)`，CLAUDE.md 第 10 节），不要攒到最后。收尾时用 ✅ 块收尾并附 👉 接下来可以说（CLAUDE.md 第 13 节；写入、提交或推送失败时不用 ✅），写明写入了哪些文件、提交、**丢弃了哪些信息**，并当场挑最重要的 1～3 个问题问用户（用户愿意就继续回答，否则留在 open-questions）。
+10. **Commit and wrap up**: commit right after each confirmed part is written (English Conventional Commits, usually `feat(data)`, CLAUDE.md §10); do not save it all for the end. Close with a ✅ block plus 👉 You could say next (CLAUDE.md §13; no ✅ if writing, committing or pushing failed), stating which files were written, the commit, and **what information was discarded**, and ask the user the 1–3 most important questions on the spot (if the user is willing, keep answering; otherwise they stay in open-questions).
 
-## 快速记录
+## Quick capture
 
-1. 照步骤 1、2 读上下文、过滤。
-2. **不先追问**，直接给一份简短的 📝 待确认：要写入的事实（标明归到哪个经历/项目）、推测（标 `（待确认）`）、与已有档案的冲突、未记录的信息、还缺的关键信息（最多 3 条，会写进“待补充”）。只有歧义大到草稿必然写错时（如分不清是哪家公司、哪个项目）才先问一句。
-3. 用户回复“确认”后按步骤 6～10 写入并提交；用户在回复里只明确改了日期、数字这类小处时，按改后的直接写；其他改动都先给一份新草稿再确认。缺的字段用现有写法留空：头信息空着、小标题只保留注释、缺口写进“待补充”和 `data/open-questions.md`，不编造。重复、冲突、敏感内容照常处理（CLAUDE.md 第 5、8 节）。
-4. **收尾要短**：一句话概括记下的事实，然后是 ✅ 块（主题写记录标题，❓ 写最缺的证据），不另做分析。内容够写简历或绩效时，👉 里给一句「把这个写成简历要点」（`bb-generate`）；缺口多时给一句「采访我关于 X」。
+1. Read the context and filter as in steps 1 and 2.
+2. **No follow-up questions first**: give one short 📝 To confirm straight away: the facts to write (saying which job/project each goes to), inferences (marked `(unconfirmed)`), conflicts with existing records, what is not recorded, and the key missing information (at most 3, which will go under "Open questions"). Ask one question first only when the ambiguity is so large the draft would surely be wrong (e.g. you cannot tell which company or project).
+3. When the user replies "confirm", write and commit by steps 6–10; if the reply only clearly changes small things such as a date or a number, write it as changed; any other change gets a new draft to confirm first. Leave missing fields empty the usual way: empty in the front matter, headings keeping only their comment, gaps under "Open questions" and in `data/open-questions.md`; invent nothing. Duplicates, conflicts and sensitive content are handled as usual (CLAUDE.md §5, §8).
+4. **Keep the wrap-up short**: one sentence summing up the recorded facts, then the ✅ block (the topic is the record's title; ❓ holds the most-needed evidence), with no extra analysis. When the content is enough for a resume or self-review, include "Turn this into resume bullets" (`bb-generate`) in 👉; when many gaps remain, include "Interview me about X".
 
-## 导入粘贴的素材
+## Import pasted material
 
-旧简历、`bragbook handoff` 交接块或其他试用对话里的内容，都是**用户提供的素材**，照快速记录的方式复述、确认一次再写入：
+Content from an old resume, a `bragbook handoff` block or another trial conversation is **material the user provides**: restate it and confirm once, as in quick capture, before writing:
 
-- 只取其中用户陈述的事实（交接块的 `FACTS I STATED`）；**草稿要点（`DRAFT`）是生成的文字，不当作事实入库**（CLAUDE.md 第 17 节），里面有而事实里没有的说法不写；`MISSING EVIDENCE` 写进“待补充”。
-- 旧简历内容多时，按经历或项目分批确认、分批提交；写入后按访谈方式挖最重要的缺口。
-- 同样的内容已经导入过（对照 inbox 与档案）：已有的说一句“已记录过”，只合并新的部分，不重复建档；全部都有就不写入。
-- 用户取消或不确认：什么都不写，用 ⏸️ 暂未写入 列出内容。
-- **推送前确认仓库私有**（本会话第一次推送导入内容时）：运行 `url=$(git remote get-url origin) && gh repo view "$url" --json visibility --jq .visibility`（指明 origin，否则 gh 可能去查公开的 `upstream`）。只有输出 `PRIVATE` 才推送，`INTERNAL` 等其他结果都不算私有；是 `PUBLIC` 时只在本地提交，不推送，请用户先把仓库改为私有（不要替用户改设置，也不要为存资料去 fork 公开模板）；查不到（没有 `gh`、未登录、没有远端）时同样只在本地提交，请用户确认仓库是私有的再推送。这些情况都不用 ✅（CLAUDE.md 第 13 节）。
-- 还没有素材库：请用户按上游 [INSTALL.md](https://github.com/oluul/bragbook/blob/main/INSTALL.md) 建一个私有仓库，建好后在里面再粘贴一次；在那之前不要写文件。当前环境不能写文件时（普通聊天），说明无法保存，把整理好的内容给用户复制，不说“已记录”。
+- Take only the facts the user stated (the handoff block's `FACTS I STATED`); **draft bullets (`DRAFT`) are generated text and are not stored as facts** (CLAUDE.md §17), so claims found there but not in the facts are not written; `MISSING EVIDENCE` goes under "Open questions".
+- For a long old resume, confirm and commit in batches by job or project; after writing, dig into the most important gaps the interview way.
+- If the same content was imported before (check against inbox and records): say "Already recorded." for what exists, merge only the new parts, and do not create duplicate records; if everything already exists, write nothing.
+- If the user cancels or does not confirm: write nothing, and list the content under ⏸️ Not saved yet.
+- **Confirm the repository is private before pushing** (the first time imported content is pushed in this session): run `url=$(git remote get-url origin) && gh repo view "$url" --json visibility --jq .visibility` (name origin explicitly, otherwise gh may check the public `upstream`). Push only if it prints `PRIVATE`; any other result, such as `INTERNAL`, does not count as private. If it is `PUBLIC`, commit locally only, do not push, and ask the user to make the repository private first (do not change the setting for them, and do not fork the public template to store material); if it cannot be checked (no `gh`, not logged in, no remote), likewise commit locally only and ask the user to confirm the repository is private before pushing. None of these cases gets ✅ (CLAUDE.md §13).
+- No career library yet: ask the user to create a private repository following upstream [INSTALL.md](https://github.com/oluul/bragbook/blob/main/INSTALL.md), then paste it again in there; write no files until then. If the current environment cannot write files (a plain chat), say it cannot be saved, give the user the organized content to copy, and do not say it was recorded.
 
-## 访谈方式
+## Interview
 
-1. **选定对象**：确认要聊的经历或项目。用户没指定时，从 `data/open-questions.md` 高优先级或 `data/timeline.md` 中信息最少的条目里推荐一个。
-2. **准备**：读该对象的现有档案、相关 inbox 记录、`data/open-questions.md` 中相关问题和导师批注，跳过已经清楚的部分。
-3. **按需挑维度提问**：下面是可选的维度，不必逐项问完。按用户的目的（求职看本人贡献、影响与证据；面试看决策、取舍与难点；绩效看本期的贡献与影响）和档案里的缺口，挑最有价值的先问，已经清楚的跳过。
+1. **Pick the subject**: confirm which job or project to talk about. If the user has not named one, recommend one from the high-priority section of `data/open-questions.md` or the entry with the least information in `data/timeline.md`.
+2. **Prepare**: read the subject's existing record, related inbox notes, related questions in `data/open-questions.md`, and mentor comments, skipping what is already clear.
+3. **Pick dimensions as needed**: the dimensions below are options, not a checklist to finish. Based on the user's goal (job search: own contribution, impact and evidence; interviews: decisions, trade-offs and challenges; performance review: contribution and impact in the period) and the gaps in the record, ask the most valuable first and skip what is already clear.
 
-   | 维度 | 问什么 | 写进（项目 / 经历的小标题） |
+   | Dimension | What to ask | Goes under (project / experience heading) |
    |---|---|---|
-   | Context | 业务背景、团队 | 一句话概述、背景与问题 / 公司与团队 |
-   | Problem | 当时的痛点、目标 | 背景与问题、目标 |
-   | Ownership | 你本人负责什么、和谁协作 | 我的角色与职责 / 职位与职责 |
-   | Decision | 做了哪些关键选择 | 关键决策 |
-   | Trade-off | 有哪些选项、为什么这样选 | 关键决策（选项、理由） |
-   | Challenge | 最难的问题、怎么解决 | 难点与解决 |
-   | Impact | 结果和影响 | 成果与数据 / 主要成果 |
-   | Evidence | 数字、口径、前后对比、谁在用 | 成果与数据 / 主要成果 |
-   | Reflection | 学到什么、哪里可以做得更好 | 反思与收获 / 收获与反思 |
+   | Context | Business background, team | Summary, Background and problem / Company and team |
+   | Problem | The pain point at the time, goals | Background and problem, Goals |
+   | Ownership | What you yourself owned, who you worked with | My role / Role and responsibilities |
+   | Decision | Which key choices were made | Key decisions |
+   | Trade-off | What the options were, why this one | Key decisions (options, reason) |
+   | Challenge | The hardest problem, how it was solved | Challenges |
+   | Impact | Results and impact | Results / Key results |
+   | Evidence | Numbers, how measured, before/after, who uses it | Results / Key results |
+   | Reflection | What you learned, what could have gone better | Reflection / Reflection |
 
-   - **一次只问一个问题**。
-   - 追问到具体：数字、时间、人数、你本人做了什么、当时有哪些选项、为什么这样选。
-   - 用户说“不记得”时，给出估算式提问（“大概是几十万还是几百万量级？”），估算值标 `（待确认）` 或注明“约”。
-   - 发现可能敏感的信息时，顺带问一句能否对外，用于设置标识。
-4. **分节落笔**：每聊完一个小标题，把这一节的润色版给用户确认；确认后按上面第 6～9 步写入（同样过滤并告知丢弃项；inbox 可整次访谈一个文件，逐节追加），并**立即 commit**。
-5. **随时可停**：用户说停或会话将结束时，汇总已写入和还没覆盖的小标题，把未覆盖部分记入 `data/open-questions.md`，commit。
+   - **Ask one question at a time.**
+   - Push for specifics: numbers, dates, headcount, what you yourself did, what options there were, why this one.
+   - When the user says "I don't remember", ask for an estimate ("Roughly in the hundreds of thousands, or millions?"), and mark estimates `(unconfirmed)` or "about".
+   - When something may be sensitive, ask in passing whether it can be public, to set the marker.
+4. **Write section by section**: after each heading is covered, show the user the polished version of that section to confirm; once confirmed, write it by steps 6–9 above (filtering and reporting discarded items as usual; one inbox file for the whole interview is fine, appended section by section), and **commit immediately**.
+5. **Stop any time**: when the user says stop or the session is ending, summarize what was written and which headings are not yet covered, record the uncovered parts in `data/open-questions.md`, and commit.

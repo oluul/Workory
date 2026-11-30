@@ -1,31 +1,39 @@
 ---
 name: bb-sync
-description: 把上游 bragbook 的新版本同步到本库：用大白话讲清楚变化，用户确认后三方合并工作流文件，保留本地修改，处理冲突与数据迁移。只在用户明确输入 /bb-sync 时执行；仅限用户模式。
+description: Bring a new version of upstream bragbook into this library - explain the changes in plain words, three-way merge the workflow files after the user confirms, keep local changes, and handle conflicts and data migration. Runs only when the user explicitly types /bb-sync; user mode only.
 disable-model-invocation: true
 ---
 
-# bb-sync：同步上游
+# bb-sync: sync from upstream
 
-规则来源：仓库根目录 `CLAUDE.md`（第 15、16 节）。**只在用户明确输入 `/bb-sync` 时执行**（第 14 节第 7 条）；**仅限用户模式。**
+Rules: `CLAUDE.md` at the repository root (§15, §16). **Run only when the user explicitly types `/bb-sync`** (§14 item 7); **user mode only.**
 
-## 步骤
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-1. **准备**：若 `.bragbook/config.md` 的 `upstream_synced` 为空，`sync` 会自动识别与本地一致的上游提交作为基线；识别不到时先运行 `python3 .bragbook/scripts/bragbook.py baseline` 查看差异最少的候选，与用户确认后用 `baseline --write <提交>` 写入。
-   `git pull origin main`；工作区必须干净（有未提交改动先处理）。确认存在 `upstream` 远程（没有则按 `.bragbook/config.md` 的 `upstream` 添加），`git fetch upstream`。
+## Steps
 
-2. **看有什么变化**：
-   - 比较 `.bragbook/config.md` 的 `workflow_version` 与 `upstream/main` 的 `.bragbook/VERSION`；相同且 `python3 .bragbook/scripts/bragbook.py sync` 显示无变化 → 告知已是最新，结束。
-   - 读取 `upstream/main` 的 `CHANGELOG.md` 中比本地版本新的条目，用大白话总结：新增了什么、改了什么、对用户有什么影响；**不兼容的变化**单独标出，并说明其“Migration:”（旧版写作“迁移：”，两者都认）步骤。
+1. **Prepare**: if `upstream_synced` in `.bragbook/config.md` is empty, `sync` detects the upstream commit matching the local workflow and uses it as the baseline; if it cannot, first run `python3 .bragbook/scripts/bragbook.py baseline` to see the candidates with the fewest differences, confirm one with the user, and write it with `baseline --write <commit>`.
+   `git pull origin main`; the working tree must be clean (deal with uncommitted changes first). Make sure the `upstream` remote exists (if not, add it from `upstream` in `.bragbook/config.md`), then `git fetch upstream`.
 
-3. **预览**：运行 `python3 .bragbook/scripts/bragbook.py sync`，把将要 更新（Updated）/ 新增（Added）/ 删除（Removed）/ 合并（Merged）/ 冲突（Conflicts）的文件列给用户；“保留本地”（Kept local）表示上游没改、保留你的本地修改。📝 请用户确认。
+2. **See what changed**:
+   - Compare `workflow_version` in `.bragbook/config.md` with `.bragbook/VERSION` on `upstream/main`; if they match and `python3 .bragbook/scripts/bragbook.py sync` shows no changes → say it is up to date and stop.
+   - Read the entries in `CHANGELOG.md` on `upstream/main` newer than the local version, and summarize in plain words: what was added, what changed, how it affects the user; call out **breaking changes** separately and explain their migration steps. Migration notes are marked "Migration:" (older entries use "迁移："; recognize both).
 
-4. **执行**：`python3 .bragbook/scripts/bragbook.py sync --apply`。
-   - 退出码 2 表示有冲突：逐个打开冲突文件，向用户解释冲突标记中的 `local`（本地）、`base`（上次同步）、`upstream`（上游）分别是什么（旧版脚本写作“本地”“上次同步”“上游”），按用户决定解决（编辑掉冲突标记；或决定保留 / 删除整个文件）。全部处理完后运行 `python3 .bragbook/scripts/bragbook.py sync --resolved`，它会确认没有残留冲突标记并更新同步基线。**不要**为了“再试一次”重新运行 `sync --apply`。
+3. **Preview**: run `python3 .bragbook/scripts/bragbook.py sync` and list for the user the files that will be Updated / Added / Removed / Merged / in Conflicts; "Kept local" means upstream did not change the file and your local change is kept (older scripts print these labels in Chinese). 📝 Ask the user to confirm.
 
-5. **迁移数据**（如有不兼容变化）：按 CHANGELOG 的迁移说明逐项执行，单独提交 `refactor(data): ...`，只改格式不改事实。
+4. **Apply**: `python3 .bragbook/scripts/bragbook.py sync --apply`.
+   - Exit code 2 means conflicts: open each conflicting file, explain what `local` (your library), `base` (the last sync) and `upstream` mean in the conflict markers (older scripts write them in Chinese), and resolve as the user decides (edit out the conflict markers, or decide to keep / delete the whole file). For a file upstream rewrote as a whole, use step 5 instead. When everything is resolved, run `python3 .bragbook/scripts/bragbook.py sync --resolved`; it checks that no conflict markers remain and updates the sync baseline. **Do not** rerun `sync --apply` to "try again".
 
-6. **刷新 README**：运行 `python3 .bragbook/scripts/bragbook.py readme`，让 README 中自动维护的部分随新版本更新（标记之外的内容不动）。
+5. **Whole-file rewrites** (when the changelog's migration note says upstream rewrote a file you changed, e.g. a file translated into another language): do not keep your side of the conflict, which would leave a file in two languages. Instead, before `sync --resolved`:
+   - List your own changes: `git diff <upstream_synced> HEAD -- <file>` (`upstream_synced` in `.bragbook/config.md` still holds the old baseline at this point).
+   - Take the upstream version of the whole file: `git show upstream/main:<file> > <file>`.
+   - Re-apply each of your changes: in rules and skills, in the language the file is now written in; for a template, in its counterpart for the library's language (e.g. `.bragbook/templates/project.zh-CN.md` for a Chinese library). The user confirms each change.
+   - Then continue with `sync --resolved` as in step 4.
 
-7. **检查与提交**：`python3 .bragbook/scripts/check.py` 通过后，提交 `chore(sync): update workflow to v<版本>`（正文列出主要变化），推送到 `main`。
+6. **Migrate data** (if there are breaking changes): follow the changelog's migration notes item by item, in a separate commit `refactor(data): ...`, changing format only, never facts.
 
-8. **收尾**：✅ 块收尾；如果本地有对工作流的修改被保留，提醒用户这些修改可以考虑用 `bb-contribute` 贡献给上游。
+7. **Refresh README**: run `python3 .bragbook/scripts/bragbook.py readme` so the maintained part of README follows the new version (content outside the markers is untouched).
+
+8. **Check and commit**: once `python3 .bragbook/scripts/check.py` passes, commit `chore(sync): update workflow to v<version>` (the body lists the main changes) and push to `main`.
+
+9. **Wrap up**: close with a ✅ block; if local changes to the workflow were kept, remind the user they might contribute them upstream with `bb-contribute`.

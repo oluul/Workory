@@ -1,34 +1,36 @@
 ---
 name: bb-setup
-description: 第一次使用 bragbook 时初始化私有素材库：选定素材库语言、填写称呼与导师、建立目录骨架、移除仅属于上游的文件、连接上游。当用户刚从 bragbook 模板创建仓库，或说“初始化/开始使用/setup”时使用。
+description: Set up a private career library the first time someone uses bragbook - choose the library's language, fill in the owner's name and mentors, create the directory skeleton, remove upstream-only files, and connect to upstream. Use when the user has just created a repository from the bragbook template, or asks in any language to initialize, set up or get started.
 ---
 
-# bb-setup：初始化
+# bb-setup: initialize
 
-规则来源：仓库根目录 `CLAUDE.md`（第 3、9、16 节）。
+Rules: `CLAUDE.md` at the repository root (§3, §9, §16).
 
-## 步骤
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-1. **确认环境**：
-   - 仓库应是**私有**的（职业资料包含隐私）。若无法确认，提醒用户到 GitHub 设置中检查；如果是 fork 的公开仓库，建议改用 “Use this template” 新建私有仓库。
-   - 若已存在 `.bragbook/config.md` 且 `owner_name` 已填写，说明已初始化过，停止并告知。
+## Steps
 
-2. **确认素材库语言**：根据对话所用的语言建议一个值（`en` 或 `zh-CN`），请用户确认，例如“你的素材库用中文记录，对吗？”。一个库只用一种语言（CLAUDE.md 第 9 节），初始化后没有切换命令，所以这一步必须等用户明确确认。
+1. **Check the environment**:
+   - The repository should be **private** (career material includes private information). If you cannot confirm it, remind the user to check in their GitHub settings; if it is a public fork, suggest creating a new private repository with "Use this template" instead.
+   - If `.bragbook/config.md` already exists with `owner_name` filled in, it has been set up already: stop and say so.
 
-3. **询问个人设置**（一次一问）：称呼（`owner_name`）、英文名（`owner_name_en`，可空）、是否已有导师及其称呼（`mentors`，可空）。
+2. **Confirm the library's language**: suggest a value (`en` or `zh-CN`) based on the language of the conversation and ask the user to confirm, e.g. "Your career library will be written in English, right?". A library uses one language (CLAUDE.md §9) and there is no command to switch after setup, so this step must wait for the user's explicit confirmation.
 
-4. **建立骨架**：按上一步确认的语言，把 `.bragbook/templates/init/`（`en`）或 `.bragbook/templates/init.zh-CN/`（`zh-CN`）下的文件复制到仓库根目录（`README.md`、`.bragbook/config.md`、`data/`、`memory/`；`inbox/`、`mentor/` 不预先创建，第一次用到时再建），填入第 2、3 步的设置（`.bragbook/config.md` 的 `language:` 写确认的语言）；`README.md` 中的 `<用户称呼>`（英文骨架为 `<owner_name>`）替换为称呼；各 `data/` 文件的 `updated` 填当天日期。
+3. **Ask for personal settings** (one question at a time): name (`owner_name`), English name (`owner_name_en`, may be empty), whether they have mentors and what to call them (`mentors`, may be empty).
 
-5. **移除仅属于上游的文件**：`README.zh-CN.md`、`examples/`、`.bragbook/templates/init/` 与 `.bragbook/templates/init.zh-CN/`（两个骨架都删，上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`TRY.md`、`TRY.zh-CN.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（保留 `LICENSE`）。
+4. **Create the skeleton**: for the language confirmed above, copy the files under `.bragbook/templates/init/` (`en`) or `.bragbook/templates/init.zh-CN/` (`zh-CN`) to the repository root (`README.md`, `.bragbook/config.md`, `data/`, `memory/`; do not create `inbox/` or `mentor/` in advance, they are created on first use), and fill in the settings from steps 2 and 3 (`language:` in `.bragbook/config.md` holds the confirmed language); replace the name placeholder in `README.md` (`<owner_name>`, or its Chinese form in the Chinese skeleton; see `.bragbook/vocabulary.md`) with the name; set `updated` in each `data/` file to today's date.
 
-6. **连接上游**：
-   - `git remote add upstream https://github.com/<.bragbook/config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
-   - 运行 `python3 .bragbook/scripts/bragbook.py baseline --write`：在上游历史中找出与本地工作流完全一致的提交，写入 `upstream_synced` 与 `workflow_version`。**不要**直接填 `upstream/main`——模板创建之后上游可能已经更新，填错会导致以后永远同步不到新版本。若输出的差异文件数不为 0，向用户说明并确认。
+5. **Remove upstream-only files**: `README.zh-CN.md`, `examples/`, `.bragbook/templates/init/` and `.bragbook/templates/init.zh-CN/` (delete both skeletons; the previous step is done with them), `CHANGELOG.md`, `BRAGBOOK.md`, `CONTRIBUTING.md`, `TODOs.md`, `INSTALL.md`, `TRY.md`, `TRY.zh-CN.md`, `.bragbook/upstream`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/assets/` (keep `LICENSE`). Keep the `SKILL.zh-CN.md` files under `.claude/skills/`: they are part of the workflow (Chinese translations of the skills, for reading).
 
-7. **生成 README**：运行 `python3 .bragbook/scripts/bragbook.py readme`（按 `language` 选用 `managed.md` 或 `managed.zh-CN.md`），填充 README 中自动维护的部分（快速上手、命令、规则速览、给导师、FAQ）。
+6. **Connect to upstream**:
+   - `git remote add upstream https://github.com/<upstream from .bragbook/config.md>.git` (skip if it exists); `git fetch upstream`.
+   - Run `python3 .bragbook/scripts/bragbook.py baseline --write`: it finds the commit in upstream history that exactly matches the local workflow and writes `upstream_synced` and `workflow_version`. **Do not** just fill in `upstream/main`: upstream may have moved on since the template was used, and a wrong value means future syncs never pick up new versions. If the reported number of differing files is not 0, explain it to the user and confirm.
 
-8. **检查与提交**：运行 `python3 .bragbook/scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
+7. **Generate the README**: run `python3 .bragbook/scripts/bragbook.py readme` (it uses `managed.md` or `managed.zh-CN.md` according to `language`) to fill in the maintained part of README (quick start, commands, rules at a glance, for mentors, FAQ).
 
-9. **会话标题**：拿到称呼后，如果所用工具允许设置会话标题，按 `CLAUDE.md` 第 12 节设置（中文库为 `BragBook · <称呼>的职业数据源`，英文库见 `.bragbook/vocabulary.md`）。
+8. **Check and commit**: run `python3 .bragbook/scripts/check.py`; once it passes, commit `chore: initialize bragbook` and push.
 
-10. **收尾**：✅ 块收尾，简要介绍怎么开始（README 中的“快速上手”，以及链接到上游的完整使用说明），并给出 👉 接下来可以说，例如「先帮我把所有工作经历按时间列一遍」「我有一份旧简历，帮我导入」。
+9. **Session title**: once you have the name, if the tool lets you set the session title, set it per `CLAUDE.md` §12 (in the library's language: `BragBook · <name>'s career library` for an English library; the Chinese form is in `.bragbook/vocabulary.md`).
+
+10. **Wrap up**: close with a ✅ block, briefly explain how to start (the quick start in README, and a link to the full guide upstream), and give 👉 You could say next, e.g. "First list all my jobs in order", "I have an old resume, import it".

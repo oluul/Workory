@@ -85,6 +85,7 @@ AGENTS.md                 entry point for non-Claude assistants; points here
   scripts/                check.py (consistency check), bragbook.py (sync, contribute, README)
   templates/              record templates (also the yardstick for finding gaps) and the README guide template; each in English X.md and Chinese X.zh-CN.md
 .claude/skills/           bb-record / bb-gaps / bb-generate / bb-mentor / bb-mentor-feedback / bb-workflow / bb-sync / bb-contribute / bb-setup
+                          each SKILL.md has a Chinese translation SKILL.zh-CN.md next to it, for reading only
 .agents/skills            link to .claude/skills (for Codex and similar tools)
 .github/workflows/        runs the check on every push to main
 ```

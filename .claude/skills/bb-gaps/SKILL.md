@@ -1,42 +1,44 @@
 ---
 name: bb-gaps
-description: 检查职业素材库中某部分还缺哪些信息并列出详细待补充条目。当用户问“XX 还差哪些/缺什么/完整吗/查缺/还需要补什么”时使用，范围可以是某个项目、某段经历及其项目、或全库。
+description: Check what information is still missing in part of the career library and list concrete open questions. Use when the user asks, in any language, whether something is complete or what it still lacks, e.g. "what's missing in X", "is my X project complete", "find the gaps", "what else should I fill in"; the scope can be one project, one job and its projects, or the whole library.
 ---
 
-# bb-gaps：查缺
+# bb-gaps: find gaps
 
-写入部分（第 6 步）**仅限用户模式**。导师模式下可以执行第 1～5 步作为只读参考，但不写 `data/open-questions.md`、不提交；导师若要追问，改用 `bb-mentor` 记为意见。
+The writing part (step 6) is **user mode only**. In mentor mode, steps 1–5 may run as a read-only reference, but do not write `data/open-questions.md` and do not commit; if the mentor wants to ask follow-up questions, record them as comments through `bb-mentor`.
 
-规则来源：仓库根目录 `CLAUDE.md`；检查标准：`.bragbook/templates/` 下的模板（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`，CLAUDE.md 第 4 节）。
+Rules: `CLAUDE.md` at the repository root; yardstick: the templates under `.bragbook/templates/` (chosen by `language`; `zh-CN` uses `*.zh-CN.md`, CLAUDE.md §4).
 
-## 步骤
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-1. **确定范围**：从用户的话判断范围——
-   - 单个文件（某项目 / 某经历）；
-   - 某段经历 + 它下面的所有项目；
-   - 全库。
-   不确定时问一句。
+## Steps
 
-2. **库为空或范围内无档案时**：不要输出空列表。改为给出“从哪开始”的引导：建议先按时间倒序列出所有工作经历（公司、职位、起止时间），再挑 1～2 个最有代表性的项目，并提议说「采访我关于某某项目」开始。
+1. **Set the scope** from what the user said:
+   - one file (a project / a job);
+   - a job plus all its projects;
+   - the whole library.
+   If unsure, ask once.
 
-3. **逐项对照模板**：
-   - 头信息：每个字段是否已填（`start`、`end`、`role`、`team_size`、`tech` 等）。
-   - 正文：每个固定小标题是否有实质内容（只有注释算空）。
+2. **If the library is empty or the scope has no records**: do not output an empty list. Instead, suggest where to start: list all jobs in reverse chronological order first (company, title, dates), then pick 1–2 of the most representative projects, and offer a line such as "Interview me about <project>" to begin.
 
-4. **质量检查**（比“空不空”更重要）：
-   - 成果是否**量化**，有无前后对比与口径；
-   - 是否写清“**我**”的贡献，而不只是团队做了什么；
-   - 关键决策是否有选项、理由、事后看；
-   - 是否残留 `（待确认）` 或冲突未解决；
-   - 是否有状态为 `待处理` 的导师意见（原文旁批注与 `mentor/`，CLAUDE.md 第 6 节）；
-   - 全库范围时：`data/timeline.md` 时间是否连续（有无空档）、每段经历是否至少有一个项目、`data/profile.md` 与 `data/skills.md` 是否为空；
-   - 敏感信息是否都有私密标记（缺标记也是一种缺口）。
+3. **Compare item by item against the template**:
+   - Front matter: is every field filled in (`start`, `end`, `role`, `team_size`, `tech`, etc.)?
+   - Body: does every fixed heading have real content (a heading with only its comment counts as empty)?
 
-5. **输出清单**：按对简历的影响分 **高 / 中 / 低** 三档。每条包含：
-   - 位置（文件 + 小标题）；
-   - 缺什么；
-   - **一个用户可以直接回答的具体问题**（例如“对账耗时从多少降到了多少？”，而不是“请补充成果”）。
+4. **Quality checks** (more important than "empty or not"):
+   - Are results **quantified**, with a before/after comparison and how they were measured?
+   - Is "**my**" contribution clear, not just what the team did?
+   - Do key decisions have options, reasons, and an in-hindsight view?
+   - Is any `(unconfirmed)` left, or any conflict unresolved?
+   - Are there mentor comments with status `pending` (inline comments and `mentor/`, CLAUDE.md §6)?
+   - For the whole library: is `data/timeline.md` continuous (any gaps in time), does every job have at least one project, are `data/profile.md` and `data/skills.md` empty?
+   - Does every piece of sensitive information have a private marker (a missing marker is also a gap)?
 
-   高：时间、角色、我的贡献、量化成果。中：背景、决策理由、难点。低：反思、细节描述。
+5. **Output the list**, in three tiers by impact on a resume: **high / medium / low**. Each item has:
+   - where (file + heading);
+   - what is missing;
+   - **one concrete question the user can answer directly** (e.g. "Reconciliation time went from how long to how long?", not "Please add results").
 
-6. **同步**：把新发现的缺口追加到 `data/open-questions.md` 对应优先级下（去重），commit。最后用 👉 接下来可以说（CLAUDE.md 第 13.1 节）给出 1～3 句可直接发送的回答开头，对应最重要的缺口（回答时走 `bb-record` 流程）。
+   High: dates, role, my contribution, quantified results. Medium: background, reasons for decisions, challenges. Low: reflection, detailed descriptions.
+
+6. **Sync**: append newly found gaps to `data/open-questions.md` under the matching priority (no duplicates), and commit. Finish with 👉 You could say next (CLAUDE.md §13.1): 1–3 ready-to-send answer openers for the most important gaps (answering them goes through `bb-record`).

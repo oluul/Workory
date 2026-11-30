@@ -41,7 +41,7 @@ The list lives in [`.bragbook/workflow-paths`](.bragbook/workflow-paths) and is 
 ### Making a change
 
 1. **Branch**: create one from the latest `main`, e.g. `fix/<description>`, `feat/<description>`. External contributors fork this repository first (it holds only the workflow, so a public fork is safe; **do not keep personal material in the fork**).
-2. **Edit**: update everything affected in one go: `CLAUDE.md` sections and cross-references, `AGENTS.md`, `.bragbook/vocabulary.md` (any fixed string, in both languages), related skills, `.bragbook/templates/` (including `init/` and `readme/managed.md`), `.bragbook/scripts/`, `BRAGBOOK.md` and `README.md`.
+2. **Edit**: update everything affected in one go: `CLAUDE.md` sections and cross-references, `AGENTS.md`, `.bragbook/vocabulary.md` (any fixed string, in both languages), related skills (and each one's Chinese translation `SKILL.zh-CN.md`, which `check.py` compares by structure), `.bragbook/templates/` (including `init/` and `readme/managed.md`), `.bragbook/scripts/`, `BRAGBOOK.md` and `README.md`.
 3. **Check**: run `python3 .bragbook/scripts/check.py`; it must pass. In upstream mode it also checks `examples/` and privacy.
 4. **Test from the user's side** (when workflow files change) by simulating a career library in a temporary directory:
    - copy this repository, delete the upstream-only files, copy in the contents of `.bragbook/templates/init/` (English) or `.bragbook/templates/init.zh-CN/` (Chinese), and fill in `.bragbook/config.md` with the matching `language`; test both languages when templates or rules change;

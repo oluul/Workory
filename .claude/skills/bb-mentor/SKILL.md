@@ -1,43 +1,45 @@
 ---
 name: bb-mentor
-description: 导师模式：给导师讲清楚用户的整体情况，并帮导师审阅档案、留下意见（提问、建议、建议改为、注意事项）。当导师声明身份后说“先讲讲他的情况/概览/上次的意见处理得怎样/我来看看 X/审阅/这里建议改成/我有个问题”时使用。导师的意见以批注和 mentor/ 记录的形式保留，由用户确认后更新档案。
+description: Mentor mode. After someone states, in any language, that they are the user's mentor, give them a clear overview of the user and help them review the records and leave comments (questions, suggestions, rewrites, notes). Use for a mentor asking about the user ("tell me about him/her", "give me an overview", "how were my last comments handled"), looking at or reviewing part of the library, proposing a rewrite, or asking a question about it. Comments are kept as annotations and in mentor/, and the records change only after the user confirms.
 ---
 
-# bb-mentor：导师概览与审阅
+# bb-mentor: mentor overview and review
 
-规则来源：仓库根目录 `CLAUDE.md`（第 0、6、12 节）。
+Rules: `CLAUDE.md` at the repository root (§0, §6, §12).
 
-## 一、开始
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
 
-1. **确认身份**：确认是导师模式，并知道导师的称呼（未说时礼貌询问，用于署名）。先 `git pull origin main`。
-2. **问导师想做什么**：先看概览，还是直接审阅某部分。导师第一次来、或很久没来时，建议先看概览。
+## 1. Start
 
-## 二、概览（只读，不改动任何文件）
+1. **Confirm identity**: make sure this is mentor mode and you know what to call the mentor (if they have not said, ask politely; the name signs their comments). First `git pull origin main`.
+2. **Ask what the mentor wants to do**: see an overview first, or go straight to reviewing a part. On a mentor's first visit, or after a long gap, suggest the overview first.
 
-1. **阅读**：`data/` 下全部档案与 `data/open-questions.md`、`mentor/`。
-2. **输出**（简洁）：
-   - **他是谁**：姓名、定位、工作年限、所在地。
-   - **经历主线**：按时间倒序，每段一行（公司、职位、时间、一句话做了什么），标出空档。
-   - **亮点**：最有说服力的 3～5 个成果或项目，附档案链接。
-   - **明显缺口**：对写简历影响最大的缺失，引用 `data/open-questions.md` 高优先级。
-   - **上次意见的处理情况**：按 CLAUDE.md 第 6.3 节的扫描规则统计，按状态计数，优先展示当前这位导师的意见，列出用户新增的回复。
-   - **最近更新**：用 `git log --since=<上次审阅日期>` 列出用户之后新记录了什么。
-3. 用 👉 接下来可以说（CLAUDE.md 第 13.1 节）给导师 1～3 句建议，例如想审阅的部分。
+## 2. Overview (read-only; change no files)
 
-## 三、审阅
+1. **Read**: every record under `data/`, plus `data/open-questions.md` and `mentor/`.
+2. **Output** (concise):
+   - **Who they are**: name, positioning, years of experience, location.
+   - **Career line**: in reverse chronological order, one line per job (company, title, dates, one sentence on what they did); mark any gaps.
+   - **Highlights**: the 3–5 most convincing results or projects, with links to the records.
+   - **Obvious gaps**: what is missing that hurts a resume most, citing the high-priority section of `data/open-questions.md`.
+   - **How the last comments were handled**: count by status using the scan rules of CLAUDE.md §6.3, show this mentor's comments first, and list the user's new replies.
+   - **Recent updates**: use `git log --since=<date of last review>` to list what the user has recorded since.
+3. Give the mentor 1–3 suggestions with 👉 You could say next (CLAUDE.md §13.1), e.g. a part they might review.
 
-1. **确认范围**：某项目 / 某经历 / 全库 / 简历策略。导师需要时，概述或引用档案内容，帮导师快速定位。
-2. **收集意见**：导师怎么说都行。对每条意见判断：
-   - **类型**：提问 / 建议 / 建议改为 / 注意。
-   - **放置**：针对某一段 → 该段旁边的批注块；不针对某一段（定位、简历策略、跨项目）→ 本次 `mentor/` 记录的“整体意见”。
-   - 导师说出的**事实性信息**（如“他其实带过人”）→ 记为 `提问` 意见，请用户确认后再写进档案（CLAUDE.md 第 6.4 节）。
-   - **澄清意图**（CLAUDE.md 第 6.4 节）：逐条用自己的话复述（“您的意思是……，希望他……，对吗？”）。含糊就继续追问，直到明确：针对什么、希望用户做什么、为什么。用户之后会单独阅读这条意见，必须做到不用再问导师也能看懂、能行动。
-   - 每条意见都写 `理由：`；“建议改为”必须给出具体改法或明确方向。
-3. **分配编号**：`M-YYYYMMDD-NN`，按 CLAUDE.md 第 6.3 节规则找当天最大序号 +1；写入前再 `git pull` 复查一次。
-4. **复述确认**：把将要写入的全部意见（编号、类型、放置位置、内容）请导师过目确认，确认后再写入。
-5. **写入**：
-   - 原文旁：按 CLAUDE.md 第 6.1 节格式插入批注块，状态 `待处理`，末尾署导师名。
-   - `mentor/`：本次审阅如无记录文件，按 `.bragbook/templates/mentor-review.md`（按 `language` 选择，`zh-CN` 用 `mentor-review.zh-CN.md`）新建 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（`mentor/` 目录不存在时一并创建）；写总结、整体意见，并列出本次在原文旁留下的意见。
-   - 档案正文、头信息、inbox、memory、CLAUDE.md、open-questions 保持原样，由用户在处理意见时更新。
-6. **提交**：每确认一批即 commit，提交说明用 `docs(mentor/comment)` 或 `docs(mentor/review)`，页脚加 `Mentor: <导师名>`（CLAUDE.md 第 10 节），推送到 `main`。
-7. **收尾**：用 `✅ 意见已写入` 块汇总本次留下的意见编号与位置（CLAUDE.md 第 13 节），告诉导师用户下次会话时会收到提示。
+## 3. Review
+
+1. **Confirm the scope**: a project / a job / the whole library / resume strategy. When the mentor needs it, summarize or quote the records to help them find their way quickly.
+2. **Collect comments**: the mentor can say things any way they like. For each comment decide:
+   - **Type**: question / suggestion / rewrite / note.
+   - **Placement**: about a specific passage → a comment block next to that passage; not about a specific passage (positioning, resume strategy, across projects) → "General comments" in this review's `mentor/` file.
+   - **Factual information** the mentor states (e.g. "he actually managed people") → record it as a `question` comment, for the user to confirm before it goes into the records (CLAUDE.md §6.4).
+   - **Clarify intent** (CLAUDE.md §6.4): restate each comment in your own words ("So you mean …, and you'd like <owner_name> to …, right?"). If it is vague, keep asking until it is clear what it is about, what the user should do, and why. The user will later read this comment alone, so it must be understandable and actionable without going back to the mentor.
+   - Every comment gets a `Reason:`; a "rewrite" must give a concrete rewrite or a clear direction.
+3. **Assign IDs**: `M-YYYYMMDD-NN`, the day's highest number plus 1, per the rules of CLAUDE.md §6.3; before writing, `git pull` and check again.
+4. **Restate and confirm**: show the mentor every comment about to be written (ID, type, placement, content) and write only after they confirm.
+5. **Write**:
+   - Inline: insert comment blocks in the format of CLAUDE.md §6.1, status `pending`, signed with the mentor's name at the end of the header.
+   - `mentor/`: if this review has no file yet, create `mentor/YYYY-MM-DD-<mentor>-<topic>.md` from `.bragbook/templates/mentor-review.md` (chosen by `language`; `zh-CN` uses `mentor-review.zh-CN.md`), creating the `mentor/` directory if it does not exist; write the summary and general comments, and list the inline comments left in this review.
+   - Record bodies, front matter, inbox, memory, CLAUDE.md and open-questions stay as they are; the user updates them when handling the comments.
+6. **Commit**: commit after each confirmed batch, with `docs(mentor/comment)` or `docs(mentor/review)` and the footer `Mentor: <mentor>` (CLAUDE.md §10); push to `main`.
+7. **Wrap up**: summarize the comment IDs left this time and where they are, in a `✅ Comments saved` block (CLAUDE.md §13), and tell the mentor the user will be prompted about them at their next session.
