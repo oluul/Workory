@@ -35,14 +35,14 @@ description: 记录工作经历、项目、决策、成果或个人偏好到职�
 
 5. **等确认**：以 📝 待确认 开头（CLAUDE.md 第 13 节），把最终要写入的润色版内容给用户过目，并附“未记录的信息”清单（丢弃项 + 存疑项，各附一句理由）。**用户确认前不写任何文件。** 如果会话要结束而用户没确认，只把待确认内容列出来，不写入（CLAUDE.md 第 7 节第 3 步）。
 
-6. **写 inbox**：按 `.bragbook/templates/inbox.md` 新建 `inbox/YYYY-MM-DD-<主题>.md`，写入确认后的润色版（不存原话）。同一主题已有 inbox 文件时追加到原文件；岔到新主题另建文件并互相链接（CLAUDE.md 第 7 节第 4 步）。推测部分标 `（待确认）`，敏感部分加段落级私密标记（CLAUDE.md 第 5 节）。
+6. **写 inbox**：按 `.bragbook/templates/inbox.md`（按 `language` 选择，`zh-CN` 用 `inbox.zh-CN.md`，CLAUDE.md 第 4 节）新建 `inbox/YYYY-MM-DD-<主题>.md`，写入确认后的润色版（不存原话）。同一主题已有 inbox 文件时追加到原文件；岔到新主题另建文件并互相链接（CLAUDE.md 第 7 节第 4 步）。推测部分标 `（待确认）`，敏感部分加段落级私密标记（CLAUDE.md 第 5 节）。
 
 7. **拆分**：把内容拆成两类（CLAUDE.md 第 2 节）——工作相关 → `data/`；偏好、习惯、协作约定 → `memory/preferences.md`（附日期）。一段话两者都有时必须拆开。若用户想改变的是**本库的整理规则**，不要自行修改，只提示“如需修改工作流，请输入 `/bb-workflow`”（CLAUDE.md 第 14 节第 7 条）。
 
 8. **合并进 data**（CLAUDE.md 第 4、7、8 节）：
    - 已有档案 → 合并到对应小标题下，`sources` 追加本次 inbox 文件，更新 `updated`。
    - `inbox/`、`data/experiences/`、`data/projects/` 等目录不存在时直接创建。
-   - 新公司/新项目 → 复制 `.bragbook/templates/experience.md` 或 `.bragbook/templates/project.md` 新建，并在 `data/timeline.md` 加一行。**不要把新项目塞进别的项目文件。** 新项目要在所属经历文件的“主要项目”下加链接，`experience:` 填该经历的文件名（不含 `.md`）；所属公司尚无档案时一并新建。
+   - 新公司/新项目 → 复制 `.bragbook/templates/experience.md` 或 `.bragbook/templates/project.md`（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`）新建，并在 `data/timeline.md` 加一行。**不要把新项目塞进别的项目文件。** 新项目要在所属经历文件的“主要项目”下加链接，`experience:` 填该经历的文件名（不含 `.md`）；所属公司尚无档案时一并新建。
    - 涉及技能 → 更新 `data/skills.md`，链接到项目。
    - 与已有内容冲突 → 两种说法并存（各注来源与日期），并在该文件“待补充”和 `data/open-questions.md` 高优先级中提问。不覆盖。
    - 单值字段冲突（头信息的日期、职位、人数等）→ 保留原值并加注释 `# 待确认，见待补充`，另一说法写进“待补充”和 open-questions（CLAUDE.md 第 8 节）。

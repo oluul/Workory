@@ -37,7 +37,7 @@ description: 导师模式：给导师讲清楚用户的整体情况，并帮导�
 4. **复述确认**：把将要写入的全部意见（编号、类型、放置位置、内容）请导师过目确认，确认后再写入。
 5. **写入**：
    - 原文旁：按 CLAUDE.md 第 6.1 节格式插入批注块，状态 `待处理`，末尾署导师名。
-   - `mentor/`：本次审阅如无记录文件，按 `.bragbook/templates/mentor-review.md` 新建 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（`mentor/` 目录不存在时一并创建）；写总结、整体意见，并列出本次在原文旁留下的意见。
+   - `mentor/`：本次审阅如无记录文件，按 `.bragbook/templates/mentor-review.md`（按 `language` 选择，`zh-CN` 用 `mentor-review.zh-CN.md`）新建 `mentor/YYYY-MM-DD-<导师名>-<主题>.md`（`mentor/` 目录不存在时一并创建）；写总结、整体意见，并列出本次在原文旁留下的意见。
    - 档案正文、头信息、inbox、memory、CLAUDE.md、open-questions 保持原样，由用户在处理意见时更新。
 6. **提交**：每确认一批即 commit，提交说明用 `docs(mentor/comment)` 或 `docs(mentor/review)`，页脚加 `Mentor: <导师名>`（CLAUDE.md 第 10 节），推送到 `main`。
 7. **收尾**：用 `✅ 意见已写入` 块汇总本次留下的意见编号与位置（CLAUDE.md 第 13 节），告诉导师用户下次会话时会收到提示。

@@ -7,7 +7,7 @@ description: 检查职业素材库中某部分还缺哪些信息并列出详细�
 
 写入部分（第 6 步）**仅限用户模式**。导师模式下可以执行第 1～5 步作为只读参考，但不写 `data/open-questions.md`、不提交；导师若要追问，改用 `bb-mentor` 记为意见。
 
-规则来源：仓库根目录 `CLAUDE.md`；检查标准：`.bragbook/templates/` 下的模板。
+规则来源：仓库根目录 `CLAUDE.md`；检查标准：`.bragbook/templates/` 下的模板（按 `language` 选择，`zh-CN` 用 `*.zh-CN.md`，CLAUDE.md 第 4 节）。
 
 ## 步骤
 

@@ -66,8 +66,8 @@ README.md                 本库首页（使用说明 + 你的自由区）；标
 data/                     工作相关的档案（核心）
   profile.md              个人概况、职业定位、求职方向
   timeline.md             全部经历/项目时间线总览，阅读入口
-  experiences/<公司>.md    每段工作经历一份，模板 .bragbook/templates/experience.md
-  projects/<项目>.md       每个项目一份，模板 .bragbook/templates/project.md
+  experiences/<公司>.md    每段工作经历一份，模板 .bragbook/templates/experience[.zh-CN].md（按 language 选，见第 4 节）
+  projects/<项目>.md       每个项目一份，模板 .bragbook/templates/project[.zh-CN].md
   skills.md / education.md / achievements.md
   open-questions.md       全库信息缺口汇总
 inbox/                    经确认的记录整理稿，原则上只增不改（例外见第 7 节）；第一次记录时创建
@@ -76,29 +76,31 @@ mentor/                   导师审阅记录与整体意见，文件名 YYYY-MM-
 CLAUDE.md                 本文件，规则（工作流，与上游同步；工具要求放在根目录）
 AGENTS.md                 非 Claude 助手的入口，指向本文件
 .bragbook/                bragbook 的“机器”，用户无需打开：
-  config.md               个人配置：称呼、导师、上游与同步基线（仅本库，不进上游）
+  config.md               个人配置：称呼、素材库语言 language、导师、上游与同步基线（仅本库，不进上游）
   VERSION                 工作流版本号（更新日志 CHANGELOG.md 只在上游）
   workflow-paths          哪些路径属于工作流的清单（单一来源）
   scripts/                check.py（一致性检查）、bragbook.py（同步、贡献、README）
-  templates/              档案模板（也是“查缺”的检查标准）与 README 手册模板
+  templates/              档案模板（也是“查缺”的检查标准）与 README 手册模板；每份有英文 X.md 与中文 X.zh-CN.md 两版
 .claude/skills/           bb-record / bb-gaps / bb-generate / bb-mentor / bb-mentor-feedback / bb-workflow / bb-sync / bb-contribute / bb-setup
 .agents/skills            指向 .claude/skills 的链接（供 Codex 等工具读取）
 .github/workflows/        推送到 main 时自动运行检查
 ```
 
-- 完整使用说明 `BRAGBOOK.md`、更新日志 `CHANGELOG.md`、初始化骨架 `.bragbook/templates/init/` 只在上游；README 中以 ↗ 链接指向。
+- 完整使用说明 `BRAGBOOK.md`、更新日志 `CHANGELOG.md`、初始化骨架 `.bragbook/templates/init/`（英文）与 `init.zh-CN/`（中文）只在上游；README 中以 ↗ 链接指向。
 - 文件名：中文或英文均可，用简短可辨认的名称，空格用 `-`。同一公司/项目只建一个文件。
 - 目录不存在时，第一次需要写入时再创建，不放空目录占位。
 
 ## 4. 文件格式
 
 - 全部 Markdown，**不用 JSON**。
+- **模板按语言选择**：`.bragbook/templates/` 下每份模板有英文 `X.md` 与中文 `X.zh-CN.md` 两版，按 `.bragbook/config.md` 的 `language` 选用（`en` 用 `X.md`，`zh-CN` 用 `X.zh-CN.md`；没有 `language` 字段按 `zh-CN`）。下文提到 `.bragbook/templates/X.md` 时都按此规则取对应语言的版本。
 - 所有 `data/` 文件都以 YAML 头信息开头，至少含 `type`、`visibility`、`updated`；`data/experiences/`、`data/projects/` 使用模板中的完整头信息，正文使用模板的固定小标题，不增删、不改名（内容为空的小标题保留）。
 - 模板里的说明注释（`<!-- … -->`）**保留不删**：渲染时不可见，能提示该节写什么；某节只有注释视为未填写。
 - 日期写 `YYYY-MM`（头信息）或 `YYYY-MM-DD`（`updated`、inbox）。在职/进行中写 `present`。
 - 关键决策与成果使用稳定锚点，便于日后引用：
   - `### 决策：<标题> {#d-<slug>}`
   - `### 成果：<标题> {#r-<slug>}`
+  - 英文素材库写 `### Decision: <title> {#d-<slug>}`、`### Result: <title> {#r-<slug>}`。
 - `sources` 列出该文件内容来源的 inbox 文件；每次合并新内容后追加来源并更新 `updated`。
 - 新建经历或项目后，同步在 `data/timeline.md` 中加一行。
 
@@ -203,8 +205,8 @@ AGENTS.md                 非 Claude 助手的入口，指向本文件
 
 ## 9. 语言
 
-- 数据以中文记录，专有名词、技术名词保留原文（如 Kafka、OKR）。
-- 本库不维护双语；英文版在生成简历/网站时翻译。
+- 数据用素材库的语言记录（`.bragbook/config.md` 的 `language`：`en` 或 `zh-CN`，缺省为 `zh-CN`），专有名词、技术名词保留原文（如 Kafka、OKR）。
+- 一个库只用一种语言，在初始化（`bb-setup`）时选定，之后不切换；本库不维护双语，需要另一种语言时在生成材料（简历、网站等）时翻译。
 - 用户新的语言偏好记入 `memory/preferences.md`。
 
 ## 10. 提交规范
@@ -348,9 +350,9 @@ AGENTS.md                 非 Claude 助手的入口，指向本文件
 - 隐私词表自动来自 `.bragbook/config.md`（称呼、导师）与资料（公司、项目、学校、文件名、邮箱、电话）。同事姓名、内部系统名、昵称等无法自动识别的，写进配置的 `privacy_extra`；通用词被误判时写进 `privacy_allow`。扫描对英文词不区分大小写、按词边界匹配；提交说明、分支名、PR 文案无法自动扫描，助手须逐字检查。
 - 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按上游 `CHANGELOG.md` 的迁移说明执行。
 - 完整使用说明 `BRAGBOOK.md` **只存在于上游**，不随工作流复制到各素材库；改动它须在上游走 PR。
-- README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 .bragbook/scripts/bragbook.py readme` 根据 `.bragbook/templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
+- README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 .bragbook/scripts/bragbook.py readme` 根据 `.bragbook/templates/readme/managed.md`（`zh-CN` 库用 `managed.zh-CN.md`）生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
 - 版本：`.bragbook/VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“Migration:”说明（旧版写作“迁移：”，两者都认），`bb-sync` 直接读取上游的这份。
-- 同理，初始化骨架 `.bragbook/templates/init/` 只在上游，`bb-setup` 用完即删。
+- 同理，初始化骨架 `.bragbook/templates/init/`、`init.zh-CN/` 只在上游，`bb-setup` 按语言选用其一，用完两个都删。
 
 ## 17. 生成材料
 
