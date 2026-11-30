@@ -9,6 +9,10 @@ AGENTS.md
 .bragbook/templates/project.md
 .bragbook/templates/inbox.md
 .bragbook/templates/mentor-review.md
+.bragbook/templates/experience.zh-CN.md
+.bragbook/templates/project.zh-CN.md
+.bragbook/templates/inbox.zh-CN.md
+.bragbook/templates/mentor-review.zh-CN.md
 .bragbook/templates/readme/
 .claude/skills/
 .agents/skills
