@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 2. **看有什么变化**：
    - 比较 `.bragbook/config.md` 的 `workflow_version` 与 `upstream/main` 的 `.bragbook/VERSION`；相同且 `python3 .bragbook/scripts/bragbook.py sync` 显示无变化 → 告知已是最新，结束。
-   - 读取 `upstream/main` 的 `CHANGELOG.md` 中比本地版本新的条目，用大白话总结：新增了什么、改了什么、对用户有什么影响；**不兼容的变化**单独标出，并说明其“迁移：”步骤。
+   - 读取 `upstream/main` 的 `CHANGELOG.md` 中比本地版本新的条目，用大白话总结：新增了什么、改了什么、对用户有什么影响；**不兼容的变化**单独标出，并说明其“Migration:”（旧版写作“迁移：”，两者都认）步骤。
 
 3. **预览**：运行 `python3 .bragbook/scripts/bragbook.py sync`，把将要 更新 / 新增 / 删除 / 合并 / 冲突 的文件列给用户；“保留本地”表示上游没改、保留你的本地修改。📝 请用户确认。
 

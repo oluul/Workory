@@ -349,7 +349,7 @@ AGENTS.md                 非 Claude 助手的入口，指向本文件
 - 同步：`bb-sync`。只合并清单内路径，三方合并保留本地修改，冲突逐一交给用户决定；不兼容变化按上游 `CHANGELOG.md` 的迁移说明执行。
 - 完整使用说明 `BRAGBOOK.md` **只存在于上游**，不随工作流复制到各素材库；改动它须在上游走 PR。
 - README：`README.md` 中 `<!-- bragbook:begin … -->` 与 `<!-- bragbook:end -->` 之间的内容由 `python3 .bragbook/scripts/bragbook.py readme` 根据 `.bragbook/templates/readme/managed.md` 生成，随同步升级；不要手动修改这一段，自由区的内容由用户自己决定。
-- 版本：`.bragbook/VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“迁移：”说明，`bb-sync` 直接读取上游的这份。
+- 版本：`.bragbook/VERSION` 用语义化版本；更新日志 `CHANGELOG.md` **只在上游**（Keep a Changelog），不兼容变化必须写“Migration:”说明（旧版写作“迁移：”，两者都认），`bb-sync` 直接读取上游的这份。
 - 同理，初始化骨架 `.bragbook/templates/init/` 只在上游，`bb-setup` 用完即删。
 
 ## 17. 生成材料

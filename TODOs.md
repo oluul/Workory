@@ -1,30 +1,30 @@
 # TODOs
 
-bragbook 的后续计划。本文件只在上游仓库，使用者初始化自己的素材库时会被删除。想参与其中某一项，见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+What's planned next for bragbook. This file exists only in the upstream repository; it is deleted when users initialize their own career library. To help with any item, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## 1. 按 JD 生成简历
+## 1. Resumes tailored to a job description
 
-已有基础：`bb-generate` 能把素材写成简历要点和绩效自评（只在对话中给出、注明来源）。下面是还没做的部分。
+Already in place: `bb-generate` turns material into resume bullets and performance self-reviews (shown only in the conversation, with sources). What follows is not done yet.
 
-- 输入一份 JD（岗位描述），助手从素材库中挑选最匹配的经历、项目与成果，调整侧重点与措辞，生成针对该岗位的简历内容。
-- 使用 [Typst](https://typst.app/) 排版，提供几套可选模板，输出 PDF。
-- 每份生成的简历记录下来：对应哪个 JD、用了哪些素材、生成日期，便于复盘。只用 `public-ok` 的内容，`ask` 的内容生成前逐条确认。
+- Given a job description (JD), the assistant picks the best-matching experiences, projects and results from the career library, adjusts emphasis and wording, and generates resume content for that role.
+- Typeset with [Typst](https://typst.app/), offer a few templates, and output PDF.
+- Record each generated resume: which JD it targets, which material it used, and when it was generated, for later review. Use only `public-ok` content; confirm `ask` content item by item before generating.
 
-## 2. 简历打开情况追踪
+## 2. Tracking resume opens
 
-- **指向个人网站的链接**：为每份简历附带唯一参数（如 `?ref=<JD 编号>`），个人网站可以统计每份简历带来的访问。
-- **其他链接**（GitHub、作品等）：使用带统计功能的短链接服务，为每份简历生成独立短链。
-- 注意：PDF 本身被打开的次数无法直接统计，只能统计链接被点击。
+- **Links to the personal website**: give each resume a unique parameter (e.g. `?ref=<JD ID>`) so the website can count visits from each resume.
+- **Other links** (GitHub, portfolio, etc.): use a short-link service with analytics and generate separate short links per resume.
+- Note: how often the PDF itself is opened cannot be measured directly; only link clicks can.
 
-## 3. 个人网站
+## 3. Personal website
 
-- 从素材库生成个人网站内容（经历时间线、项目详情、技术决策文章），与简历共用同一份素材。
+- Generate personal website content from the career library (experience timeline, project details, technical decision write-ups), sharing the same material as the resume.
 
-## 4. 面试准备
+## 4. Interview preparation
 
-- 作为 `bb-generate` 的一种新材料类型：从各项目的“关键决策”“难点与解决”整理出 STAR 格式的面试故事，对应常见的行为面试问题。
+- A new material type for `bb-generate`: turn each project's 「关键决策」 (key decisions) and 「难点与解决」 (challenges and solutions) into STAR-format interview stories that map to common behavioral questions.
 
-## 5. Claude Code 插件
+## 5. Claude Code plugin
 
-- 把 skill 打包成 Claude Code 插件，命令可以写成 `/bragbook:record` 这样的形式，安装与升级更方便。
-- 插件只对 Claude Code 生效，其他 AI 工具用不了，因此模板仓库仍是主线，插件作为可选方式。
+- Package the skills as a Claude Code plugin, so commands can look like `/bragbook:record` and installing and upgrading is easier.
+- A plugin only works in Claude Code, not other AI tools, so the template repository stays the main path and the plugin is optional.

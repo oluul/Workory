@@ -1,66 +1,66 @@
-# 参与贡献与开发
+# Contributing and development
 
-感谢你愿意改进 bragbook！本文件只在上游仓库，使用者初始化自己的素材库时会被删除。
+Thanks for wanting to improve bragbook! This file exists only in the upstream repository; it is deleted when users initialize their own career library.
 
-## 最简单的方式：在自己的素材库里用 `/bb-contribute`
+## The easiest way: `/bb-contribute` in your own career library
 
-在自己的私有素材库里用 `/bb-workflow` 改进工作流之后，运行 `/bb-contribute`。助手会判断改动是否通用、只导出工作流文件、做隐私扫描、在本仓库最新版本上准备分支并更新 `CHANGELOG.md`，再生成 PR 文案，你确认后提交。
+After improving the workflow with `/bb-workflow` in your private career library, run `/bb-contribute`. The assistant decides whether the change is general, exports only workflow files, runs a privacy scan, prepares a branch on the latest version of this repository, updates `CHANGELOG.md`, and drafts the PR text for you to confirm before it is submitted.
 
-## 直接在本仓库开发（维护者与 AI 助手）
+## Developing directly in this repository (maintainers and AI assistants)
 
-### 先弄清楚：在这里，规则是“产品”，不是“指令”
+### First: here, the rules are the product, not instructions
 
-本仓库根目录有 `.bragbook/upstream` 标记文件，说明这里是 bragbook 上游。
+This repository has a `.bragbook/upstream` marker file at its root, which means this is bragbook upstream.
 
-- `CLAUDE.md`、`AGENTS.md`、`.claude/skills/`、`.bragbook/templates/` 等是**要交付给使用者的产品内容**，写给“使用者素材库里的助手”看，**不约束在本仓库开发的你**：
-  - 不需要声明身份，没有用户模式和导师模式；
-  - 核心原则第 7 条（“工作流只在明确输入命令时修改”）不适用，可以直接修改；
-  - 不走记录流程，回复也不必使用 ✅ / 📝 等状态标识。
-- 修改时要站在使用者的角度检查：改完之后，使用者素材库里的助手读到的规则是否正确、一致、好懂。
+- `CLAUDE.md`, `AGENTS.md`, `.claude/skills/`, `.bragbook/templates/` and the like are **product content shipped to users**, written for the assistant in a user's career library. They **do not bind you while developing here**:
+  - no identity declaration, no user mode or mentor mode;
+  - core principle 7 ("the workflow changes only on an explicit command") does not apply; edit directly;
+  - no recording workflow, and replies need not use status markers such as ✅ / 📝.
+- When editing, check from the user's side: after the change, are the rules the assistant reads in a user's career library correct, consistent and easy to follow?
 
-### 工作原理
+### How it works
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/files-dark.svg"><img src=".github/assets/files.svg" alt="文件分三类：仅上游、工作流文件、仅使用者，以及 Use this template、/bb-sync、/bb-contribute 三条路径" width="860"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/files-dark.svg"><img src=".github/assets/files.svg" alt="Files fall into three groups: upstream only, workflow files, user only; plus three paths: Use this template, /bb-sync, /bb-contribute" width="860"></picture></p>
 
-- 清单 `.bragbook/workflow-paths` 决定哪些文件属于“工作流”；同步和贡献都只处理清单里的文件。
-- `.bragbook/scripts/bragbook.py` 负责同步（以上次同步的上游提交为基线做三方合并）、贡献（只导出清单内改动并扫描隐私）和生成 README 中由 bragbook 维护的部分。
-- `.bragbook/scripts/check.py` 在使用者仓库和本仓库都会运行：检查格式、链接、导师意见编号、隐私；在本仓库还会检查 `examples/`，并确保没有个人数据。
+- The list `.bragbook/workflow-paths` decides which files belong to the workflow; sync and contribute only handle files on that list.
+- `.bragbook/scripts/bragbook.py` handles sync (a three-way merge using the last synced upstream commit as the base), contribute (exports only changes to listed files and scans for privacy), and generating the bragbook-maintained part of README.
+- `.bragbook/scripts/check.py` runs in both user repositories and this one: it checks format, links, mentor comment IDs and privacy; here it also checks `examples/` and makes sure there is no personal data.
 
-### 文件分三类
+### Three kinds of files
 
-清单在 [`.bragbook/workflow-paths`](.bragbook/workflow-paths)，是唯一来源。
+The list lives in [`.bragbook/workflow-paths`](.bragbook/workflow-paths) and is the single source.
 
-| 类别 | 包含 | 说明 |
+| Kind | Includes | Notes |
 |---|---|---|
-| 工作流 | 清单所列：`CLAUDE.md`、`AGENTS.md`、`.bragbook/` 下的版本号、脚本与模板、`.claude/skills/`、`.agents/skills`、`.github/workflows/check.yml`、`.gitignore` | 通过 `/bb-sync` 同步到每个素材库；**不得包含任何个人信息** |
-| 仅上游 | `README.md`（上游首页，初始化时被使用者自己的 README 替换）、`README.zh-CN.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`TRY.md`、`TRY.zh-CN.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
-| 仅使用者 | `.bragbook/config.md`、`data/`、`inbox/`、`memory/`、`mentor/`、使用者自己的 `README.md` | **本仓库中不得出现**，检查脚本会报错 |
+| Workflow | What the list names: `CLAUDE.md`, `AGENTS.md`, the version, scripts and templates under `.bragbook/`, `.claude/skills/`, `.agents/skills`, `.github/workflows/check.yml`, `.gitignore` | Synced to every career library via `/bb-sync`; **must not contain any personal information** |
+| Upstream only | `README.md` (the upstream home page, replaced by the user's own README at setup), `README.zh-CN.md`, `BRAGBOOK.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `TODOs.md`, `INSTALL.md`, `TRY.md`, `TRY.zh-CN.md`, `LICENSE`, `examples/`, `.bragbook/templates/init/`, `.bragbook/upstream`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/assets/` (diagrams and their sources) | Not synced; users get them when creating a repository from the template, and `bb-setup` deletes them (`LICENSE` is kept) |
+| User only | `.bragbook/config.md`, `data/`, `inbox/`, `memory/`, `mentor/`, the user's own `README.md` | **Must not appear in this repository**; the check script reports an error |
 
-**保持简单**：使用者的仓库根目录只放他自己的内容和工具必需的 `CLAUDE.md`、`AGENTS.md`；其他东西一律放进 `.bragbook/`，或者只留在上游。新增文件前先想想：使用者真的需要它在自己的仓库里吗？
+**Keep it simple**: a user's repository root holds only their own content plus the `CLAUDE.md` and `AGENTS.md` the tools need; everything else goes into `.bragbook/` or stays upstream. Before adding a file, ask: does the user really need it in their own repository?
 
-### 改动流程
+### Making a change
 
-1. **开分支**：从最新的 `main` 新建，如 `fix/<描述>`、`feat/<描述>`。外部贡献者先 fork 本仓库（只有工作流，公开 fork 是安全的，**不要在 fork 里存放个人资料**）。
-2. **修改**：一次改齐所有受影响的地方：`CLAUDE.md` 的章节与交叉引用、`AGENTS.md`、相关 skill、`.bragbook/templates/`（含 `init/` 与 `readme/managed.md`）、`.bragbook/scripts/`、`BRAGBOOK.md` 与 `README.md`。
-3. **检查**：运行 `python3 .bragbook/scripts/check.py`，必须通过。上游模式下它还会检查 `examples/` 和隐私。
-4. **站在使用者的角度测试**（改动涉及工作流文件时），在临时目录模拟一个素材库：
-   - 复制本仓库，删除仅上游文件，复制 `.bragbook/templates/init/` 的内容，填好 `.bragbook/config.md`；
-   - 运行 `python3 .bragbook/scripts/bragbook.py readme` 与 `python3 .bragbook/scripts/check.py`。
-   - 涉及记录、生成、试用等行为时，手工测试相关场景。
-   - 涉及同步时，还要模拟**旧版使用者**同步到新分支：使用者同步时运行的是**他们本地的旧版脚本**，新脚本里的修复要等下一次同步才生效。旧脚本做不到的事，写进 `CHANGELOG.md` 的“迁移：”。
-5. **更新日志**：在 `CHANGELOG.md` 的 `## [未发布]` 下按“新增 / 变更 / 修复”写一条（每类一个小标题）。需要使用者手动处理的变化必须附“迁移：”，`bb-sync` 会据此引导使用者。
-6. **提交**：英文 [Conventional Commits](https://www.conventionalcommits.org/)，用法见 [`CLAUDE.md`](CLAUDE.md) 第 10 节。
-7. **提 PR**：按 PR 模板填写，GitHub Actions 会自动运行检查。
+1. **Branch**: create one from the latest `main`, e.g. `fix/<description>`, `feat/<description>`. External contributors fork this repository first (it holds only the workflow, so a public fork is safe; **do not keep personal material in the fork**).
+2. **Edit**: update everything affected in one go: `CLAUDE.md` sections and cross-references, `AGENTS.md`, related skills, `.bragbook/templates/` (including `init/` and `readme/managed.md`), `.bragbook/scripts/`, `BRAGBOOK.md` and `README.md`.
+3. **Check**: run `python3 .bragbook/scripts/check.py`; it must pass. In upstream mode it also checks `examples/` and privacy.
+4. **Test from the user's side** (when workflow files change) by simulating a career library in a temporary directory:
+   - copy this repository, delete the upstream-only files, copy in the contents of `.bragbook/templates/init/`, and fill in `.bragbook/config.md`;
+   - run `python3 .bragbook/scripts/bragbook.py readme` and `python3 .bragbook/scripts/check.py`.
+   - For recording, generating, trying out and similar behavior, test the relevant scenarios by hand.
+   - For sync changes, also simulate an **existing user** syncing to the new branch: users sync with **their own older local script**, so fixes in the new script only take effect on the next sync. Anything the old script cannot do goes into a **Migration:** note in `CHANGELOG.md`.
+5. **Changelog**: add an entry under `## [Unreleased]` in `CHANGELOG.md`, grouped as Added / Changed / Fixed (one subheading each). Changes users must handle by hand need a **Migration:** note; `bb-sync` uses it to guide users.
+6. **Commit**: English [Conventional Commits](https://www.conventionalcommits.org/); usage in section 10 of [`CLAUDE.md`](CLAUDE.md).
+7. **Open a PR**: fill in the PR template; GitHub Actions runs the checks automatically.
 
-### 隐私
+### Privacy
 
-- 工作流文件与仅上游文件中，**不得出现任何真实的个人信息**（姓名、导师名、公司、项目、学校、联系方式）。示例用通用写法，或 [`examples/`](examples/) 中的虚构人物林舟。
-- 来自素材库的贡献应已通过 `bb-contribute` 的隐私扫描；合并前仍要人工过一遍改动和提交说明。
-- 核心原则（`CLAUDE.md` 第 14 节）的改动需要特别说明理由。
+- Workflow files and upstream-only files **must not contain any real personal information** (names, mentor names, companies, projects, schools, contact details). Use generic wording in examples, or Lin Zhou (林舟), the fictional person in [`examples/`](examples/).
+- Contributions from a career library should already have passed the `bb-contribute` privacy scan; still review the changes and commit messages by hand before merging.
+- Changes to the core principles (section 14 of `CLAUDE.md`) need a clearly stated reason.
 
-### 发版
+### Releasing
 
-1. 把 `CHANGELOG.md` 中 `## [未发布]` 的内容移到新版本号下，如 `## [0.3.0] - YYYY-MM-DD`，保留一个空的 `## [未发布]`。
-2. 更新 `.bragbook/VERSION`（语义化版本；1.0 之前，不兼容的变化升次版本号）。
-3. 提交 `chore(release): v0.3.0`，合并到 `main`，视需要打 tag。
-4. 使用者运行 `/bb-sync` 时，会看到从他们当前版本到新版本之间的全部变化与迁移说明。
+1. Move the contents of `## [Unreleased]` in `CHANGELOG.md` under a new version heading, e.g. `## [0.3.0] - YYYY-MM-DD`, and leave an empty `## [Unreleased]`.
+2. Update `.bragbook/VERSION` (semantic versioning; before 1.0, breaking changes bump the minor version).
+3. Commit `chore(release): v0.3.0`, merge into `main`, and tag if needed.
+4. When users run `/bb-sync`, they see every change and migration note between their current version and the new one.
