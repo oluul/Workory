@@ -35,11 +35,11 @@ Fixed strings are shown in English; write them into files in the library's langu
    - **Factual information** the mentor states (e.g. "he actually managed people") → record it as a `question` comment, for the user to confirm before it goes into the records (CLAUDE.md §6.4).
    - **Clarify intent** (CLAUDE.md §6.4): restate each comment in your own words ("So you mean …, and you'd like <owner_name> to …, right?"). If it is vague, keep asking until it is clear what it is about, what the user should do, and why. The user will later read this comment alone, so it must be understandable and actionable without going back to the mentor.
    - Every comment gets a `Reason:`; a "rewrite" must give a concrete rewrite or a clear direction.
-3. **Assign IDs**: `M-YYYYMMDD-NN`, the day's highest number plus 1, per the rules of CLAUDE.md §6.3; before writing, `git pull` and check again.
+3. **Assign IDs**: `M-YYYYMMDD-NN`, the day's highest number plus 1, per the rules of CLAUDE.md §6.3; before writing, follow CLAUDE.md §12 and check again. Wait until remote IDs can be verified.
 4. **Restate and confirm**: show the mentor every comment about to be written (ID, type, placement, content) and write only after they confirm.
 5. **Write**:
    - Inline: insert comment blocks in the format of CLAUDE.md §6.1, status `pending`, signed with the mentor's name at the end of the header.
    - `mentor/`: if this review has no file yet, create `mentor/YYYY-MM-DD-<mentor>-<topic>.md` from `.workory/templates/mentor-review.md` (chosen by `language`; `zh-CN` uses `mentor-review.zh-CN.md`), creating the `mentor/` directory if it does not exist; write the summary and general comments, and list the inline comments left in this review.
    - Record bodies, front matter, inbox, memory, CLAUDE.md and open-questions stay as they are; the user updates them when handling the comments.
-6. **Commit**: commit after each confirmed batch, with `docs(mentor/comment)` or `docs(mentor/review)` and the footer `Mentor: <mentor>` (CLAUDE.md §10); push to `main`.
+6. **Commit**: commit after each confirmed batch, with `docs(mentor/comment)` or `docs(mentor/review)` and the footer `Mentor: <mentor>` (CLAUDE.md §10); use the guarded push in CLAUDE.md §12.
 7. **Wrap up**: summarize the comment IDs left this time and where they are, in a `✅ Comments saved` block (CLAUDE.md §13), and tell the mentor the user will be prompted about them at their next session.

@@ -17,9 +17,10 @@ Talk to the user in the language they used. This file lives only in the Workory 
 
 ## Step 0: figure out where to start
 
-- **The current directory is an initialized library** (`.workory/config.md` exists and `owner_name` is filled in): tell the user it is already set up and they can start talking about their work. Stop here.
+- **The current directory contains `.bragbook/`**: stop. Automatic migration is unsupported. Keep the existing library and workflow intact. Back up the entire folder, including hidden files and Git history, before starting a separate private Workory library.
+- **The current directory contains personal setup files**: follow the existing-files check in `bb-setup`. Inspect the setup state, including the baseline, checker, commit and final push. Preserve the files and use the recovery instructions if setup was interrupted.
 - **The current directory is the Workory upstream repository itself** (`git remote get-url origin` points to `oluul/Workory`): do not initialize here. Start from step 1 and create a separate repository.
-- **The current directory is a repository freshly created from the template and not yet initialized** (`.workory/templates/init/` exists and `origin` points to the user's own repository): go to step 4.
+- **The current directory is a repository freshly created from the template and not yet initialized** (`.workory/templates/init/` exists and `origin` points to the user's own repository): check tools and GitHub access (steps 1–2), confirm the intended account and repository, then go to step 4. The same privacy check applies.
 - **You run in a cloud or web environment and cannot create repositories under the user's GitHub account** (for example, Claude Code on the web): ask the user to open <https://github.com/new?template_name=Workory&template_owner=oluul>, choose themselves as Owner, set visibility to **Private**, and click **Create repository**; then start a new session with that repository and send the same sentence again. Stop here.
 - Otherwise (usually the user opened you in some directory on their own computer): start from step 1.
 
@@ -37,16 +38,16 @@ You may run the install command for the user once they agree. If it needs an adm
 
 ## Step 2: log in to GitHub
 
-1. Run `gh auth status`. If logged in, note the account (`gh api user --jq .login`) and go to sub-step 4.
+1. Run `gh auth status --hostname github.com` without `--show-token`. Summarize only the login outcome and account. If logged in, go to sub-step 4.
 2. If not logged in, **do not run the login command yourself**: it blocks while waiting for the browser, and you cannot see the one-time code it prints in time. Ask the user to run it in their own terminal (in Claude Code they can type `!` followed by the command in the input box):
 
    ```bash
    gh auth login -h github.com -p https -w
    ```
 
-   Tell the user: an 8-character code appears and a GitHub page opens in the browser; paste the code and click Authorize. If asked “Authenticate Git with your GitHub credentials?”, choose Yes. Reply “done” when finished.
-3. Run `gh auth status` again to confirm.
-4. Ask before running `gh auth setup-git`: it changes this computer's global Git settings so that pushes to github.com use the gh login (no password prompt later). Run it only if the user agrees; otherwise skip it, and pushes may ask for credentials (see Troubleshooting).
+   Tell the user: an 8-character code appears and a GitHub page opens in the browser; paste the code and click Authorize. If asked “Authenticate Git with your GitHub credentials?”, choose Yes only if you want to configure Git credentials on this computer and have explicitly agreed. Honor a previous refusal unless the user explicitly reverses it. Reply “done” when finished.
+3. Run the same auth status check again to confirm.
+4. Ask before running `gh auth setup-git`: it changes this computer's global Git settings so that pushes to github.com use the gh login. Run it only with explicit consent. If the user previously declined, skip it unless they explicitly reverse that decision. Keep tokens, credentials and raw diagnostic output out of logs and replies.
 
 ## Step 3: create the private repository
 
@@ -58,18 +59,16 @@ You may run the install command for the user once they agree. If it needs an adm
 3. From the parent directory of the local folder, run:
 
    ```bash
-   gh repo create <name> --template oluul/Workory --private --clone
+   gh repo create <account>/<name> --template oluul/Workory --private --clone
    ```
 
 4. Copying the template can take a few seconds. If cloning fails, or the cloned folder has no `CLAUDE.md`, wait 5 seconds and run `gh repo clone <account>/<name>`; retry up to 3 times.
-5. **Confirm it is private**: `gh repo view <account>/<name> --json visibility --jq .visibility` must print `PRIVATE`. If it prints anything else, **stop**: write nothing into it, tell the user, and let them choose to make it private themselves or delete it and start again. Do not change the visibility for them, and continue only once it prints `PRIVATE`.
-6. Change into this folder; run all remaining steps there.
+5. Change into this folder and run all remaining steps there.
 
 ## Step 4: initialize
 
-1. Read the new repository's `CLAUDE.md` in full: once initialized, it is the rulebook for this repository.
-2. Follow the steps in `.claude/skills/bb-setup/SKILL.md` (its privacy check is already done above). Confirm the library's language (English or Chinese, usually the one the user is writing in), then ask about the name, mentors and other settings one question at a time. This includes setting the session title as described in `CLAUDE.md` section 12, if your tool lets you.
-3. Push: `git push origin main`. Career data is written only after this, into a repository already confirmed private.
+1. For both creation paths, run `python3 .workory/scripts/career_git.py private OWNER/REPO` with the confirmed repository. Stop on any failure, including unavailable or unknown visibility. Write no personal settings or data until it succeeds. Only the user may change repository visibility.
+2. Read the new repository's `CLAUDE.md` in full and follow `.claude/skills/bb-setup/SKILL.md` through its guarded final push. Confirm the library language, then ask for personal settings one question at a time. Setup owns the push, so do not push a second time here.
 
 ## Step 5: wrap up
 
@@ -86,7 +85,10 @@ Tell the user, briefly (if the check, commit or push did not finish, say exactly
 |---|---|
 | `gh repo create` says the name already exists | Pick another name and confirm with the user |
 | Template not found, or network timeout | Check the network; a company network or proxy may block GitHub. Ask the user to switch networks, or use the web flow in step 0 |
-| `git push` returns 403 or asks for a password | Run `gh auth setup-git` and retry; if it still fails, run `gh auth status` and show the user the result |
+| Push returns 403 or asks for a password | Check the account and repository access. Use step 2's consent rule before any `gh auth setup-git`, honor a previous refusal, and summarize the outcome without raw diagnostics or credentials. Before retrying, recheck Git state and use the guarded push from `CLAUDE.md` §12. |
+| Privacy verification is unavailable or fails | Stop initialization. Check the intended repository, GitHub access and connectivity. Ask the user to correct visibility themselves if needed, then rerun the verification. |
+| Setup has partially written or committed files | Follow the recovery instructions in `bb-setup`. Preserve the existing files, including uncommitted changes. A filled-in owner name alone does not mean setup finished. |
+| Push is rejected because remote history changed | Keep the local commit. Explain the divergence and ask the user how to reconcile it. Do not automatically merge, rebase or force-push. |
 | The user has several GitHub accounts | Use the active account shown by `gh auth status`, and name it clearly when confirming in step 3 |
 | Python cannot be installed | The records still work as Markdown, but the check script cannot run; say so, and do not report checks as passed |
 | The user wants it under an organization | Use `<org>/<name>` as the repository name, and remind them that organization admins can see it |

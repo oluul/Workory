@@ -13,7 +13,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 ## Steps
 
 1. **Prepare**: if `upstream_synced` in `.workory/config.md` is empty, `sync` detects the upstream commit matching the local workflow and uses it as the baseline; if it cannot, first run `python3 .workory/scripts/workory.py baseline` to see the candidates with the fewest differences, confirm one with the user, and write it with `baseline --write <commit>`.
-   `git pull origin main`; the working tree must be clean (deal with uncommitted changes first). Make sure the `upstream` remote exists (if not, add it from `upstream` in `.workory/config.md`), then `git fetch upstream`.
+   Follow CLAUDE.md §12, including a clean Git state and a verified private origin, then update only by fast-forward. Verify the separate upstream URL against the configured Workory upstream before fetching it (add it if missing). Stop if either check fails.
 
 2. **See what changed**:
    - Compare `workflow_version` in `.workory/config.md` with `.workory/VERSION` on `upstream/main`; if they match and `python3 .workory/scripts/workory.py sync` shows no changes → say it is up to date and stop.
@@ -34,6 +34,6 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 7. **Refresh README**: run `python3 .workory/scripts/workory.py readme` so the maintained part of README follows the new version (content outside the markers is untouched).
 
-8. **Check and commit**: once `python3 .workory/scripts/check.py` passes, commit `chore(sync): update workflow to v<version>` (the body lists the main changes) and push to `main`.
+8. **Check and commit**: once `python3 .workory/scripts/check.py` passes, commit `chore(sync): update workflow to v<version>` (the body lists the main changes) and use the guarded push in CLAUDE.md §12.
 
-9. **Wrap up**: close with a ✅ block; if local changes to the workflow were kept, remind the user they might contribute them upstream with `bb-contribute`.
+9. **Wrap up**: use ✅ only if the workflow finished as described in CLAUDE.md §13; if local changes to the workflow were kept, remind the user they might contribute them upstream with `bb-contribute`.

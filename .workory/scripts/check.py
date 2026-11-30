@@ -5,6 +5,7 @@ Usage: python3 .workory/scripts/check.py [repository root]
 Prints each problem and exits non-zero if any. Needs only the Python standard library.
 """
 import os, re, sys
+from pathlib import Path
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 errors = []
@@ -97,7 +98,7 @@ for p in md_files("data"):
     check_comment_nesting(p, t)
     if fm is None:
         continue
-    rel = os.path.relpath(p, ROOT)
+    rel = Path(p).relative_to(ROOT).as_posix()
     keys = ["type", "visibility", "updated"]
     if rel.startswith("data/experiences/"):
         keys = EXP_KEYS
@@ -148,7 +149,7 @@ for p in md_files(".workory/templates", "mentor"):
 # 4. relative links
 LINK_DIRS = ["data", "inbox", "memory", "mentor", ".workory/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "workory.md", "workory.zh-CN.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "workory.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
-    if os.path.relpath(p, ROOT).startswith((".workory/templates/init/", ".workory/templates/init.zh-CN/", ".workory/templates/readme/")):
+    if Path(p).relative_to(ROOT).as_posix().startswith((".workory/templates/init/", ".workory/templates/init.zh-CN/", ".workory/templates/readme/")):
         continue  # links in the init skeleton are relative to a new repo root; not checked here
     t = strip_comments(strip_code(read(p)))
     for target in re.findall(r"\]\(([^)\s]+)\)", t):
@@ -205,10 +206,15 @@ for p in md_files("data", "mentor"):
 sys.dont_write_bytecode = True  # no __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import workory  # noqa: E402
+workory.reject_legacy(Path(ROOT))
 
 UPSTREAM = os.path.exists(os.path.join(ROOT, ".workory/upstream"))
 manifest_file = os.path.join(ROOT, ".workory/workflow-paths")
 patterns = workory.manifest_patterns(read(manifest_file)) if os.path.exists(manifest_file) else []
+if any(p == "tests" or p.startswith("tests/") for p in patterns):
+    err(manifest_file, "maintainer tests must stay out of the workflow manifest")
+if not UPSTREAM and os.path.lexists(os.path.join(ROOT, "tests")):
+    err(os.path.join(ROOT, "tests"), "maintainer tests belong to upstream only")
 
 
 def manifest_files():

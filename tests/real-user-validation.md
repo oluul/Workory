@@ -1,0 +1,12 @@
+# First Workory user validation
+
+Recruit five to ten people who expect to update a résumé, prepare for interviews or write a review. Include English and Chinese users, mix Git confidence, and include people who have never set up a coding assistant. Record the assistant, model and platform they choose. Use a short participant ID.
+
+1. **Start from the public README.** Ask the participant to find Quick Try and turn one ordinary work episode into a usable draft. Start timing when the README opens. Stop when they first say they would keep a draft, and write down elapsed minutes, how many turns it took and any help given. Record abandoned attempts.
+2. **Compare with plain AI.** Use the same model and starting episode in a fresh chat with “Help me write a résumé bullet about this work.” Give both paths the same time and access to extra facts. Alternate which path goes first across participants. Remove the labels and have the participant or a second reviewer score both drafts from 0 to 2 on factual accuracy, individual contribution, outcome and evidence, usefulness and confidentiality. Ask which they would keep and why.
+3. **Test handoff and installation.** Ask whether they want to save the draft. If yes, ask them to create or open a private library, paste the handoff and confirm the imported facts. Time setup separately. Record the step and reason for each stall, help needed, whether the handoff was produced and pasted, and whether confirmed facts reached a usable library.
+4. **Observe return use.** Tell participants how to keep using Workory and leave them to decide whether to save another item. At the end of day 7–14, ask whether they voluntarily made a second capture, when they did it, and whether they used material for a résumé, review or interview. Ask for the main reason if they stopped.
+
+For each participant, retain only the platform and tool, times, attempts, scores, anonymous friction notes, handoff conversion, voluntary second capture and reuse. Keep personal career data and all access decisions with the participant. Use fictional material during screen sharing unless the participant actively chooses otherwise. Never request repository access, record credentials or add telemetry.
+
+Review failure counts and elapsed times together. Flag any privacy failure, identify the largest installation friction and compare paired draft scores. Pause new feature work until the first feedback has been collected and reviewed.

@@ -81,7 +81,7 @@ MISSING EVIDENCE
 - Whether the support-ticket figure can be shared outside the company.
 ```
 
-The user pastes it into an AI agent working in their private Workory repository. [`bb-record`](../../.claude/skills/bb-record/SKILL.md) treats it as material the user supplied: it imports only `FACTS I STATED`, drops the `DRAFT`, shows one 📝 draft and writes after a single "confirm". Before pushing, it checks that the repository is private. This sample library is set to `language: en`, so its files use the English headings.
+The user pastes it into an AI agent working in their private Workory repository. [`bb-record`](../../.claude/skills/bb-record/SKILL.md) treats it as material the user supplied: it imports only `FACTS I STATED`, drops the `DRAFT`, routes `MISSING EVIDENCE` to open questions, shows one 📝 draft and writes after a single "confirm". Before pushing, it checks that the repository is private. This sample library is set to `language: en`, so its files use the English headings.
 
 The sample library holds the result of that save:
 

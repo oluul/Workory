@@ -37,7 +37,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 8. **Check**: run `python3 .workory/scripts/check.py`; it must pass. Then confirm by reading that the changed rules do not contradict themselves. If the checks themselves need to change, update `.workory/scripts/check.py` as well, and first confirm with a deliberately broken copy that it reports the error.
 
-9. **Commit**: commit per §10 (the commit message says clearly what changed and why) (`feat/fix/refactor(rules|skills|templates)`, with `!` for an incompatible format change), and push to `main`.
+9. **Commit**: commit per §10 (the commit message says clearly what changed and why) (`feat/fix/refactor(rules|skills|templates)`, with `!` for an incompatible format change), and use the guarded push in CLAUDE.md §12.
 
 10. **Suggest contributing upstream** (§15, §16): by default, suggest contributing this change to upstream Workory. Do not suggest it only for clearly personal changes (say why); when unsure, treat it as mixed and offer to split out the general part. If the user agrees, ask them to type `/bb-contribute` to enter that flow (the assistant cannot invoke it for them).
 

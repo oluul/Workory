@@ -21,17 +21,17 @@
 3. **预览改动范围**：`python3 .workory/scripts/workory.py export <BASE> <HEAD>` 查看会贡献哪些工作流文件；它会提示被排除的个人文件。
 
 4. **在上游最新版本上准备分支**（在仓库之外的临时目录操作，不影响本库）：
-   - 克隆上游（或在已有克隆中 `git fetch` 并切到最新 `main`），新建分支 `contrib/<简短英文描述>`。
+   - 从已核实的上游地址新建可丢弃的临时克隆，从刚取得的上游 main 创建贡献分支 `contrib/<英文简述>`。应用改动前检查克隆目录、分支、远端和工作区，确认没有未完成的 Git 操作。
    - 在**本库**运行 `python3 .workory/scripts/workory.py apply-to <上游克隆目录> <BASE> <HEAD>`：按文件内容三方合并并暂存，已存在于上游的改动自动跳过；退出码 2 表示有冲突，逐一向用户说明并在上游克隆中处理。
    - 在 `CHANGELOG.md` 的 `## [Unreleased]` 下按 Added / Changed / Fixed 用英文加一条；不兼容的变化必须附 **Migration:** 说明。
    - 改动涉及某个 skill 时，同步更新同目录的 `SKILL.zh-CN.md`（中文译文）；上游的 `check.py` 会比对两者的结构。
    - 在上游克隆中运行 `python3 .workory/scripts/check.py`，必须通过。
 
-5. **隐私扫描**：`git -C <上游克隆目录> add -A && git -C <上游克隆目录> diff --cached HEAD | python3 .workory/scripts/workory.py privacy -`（必须用 `--cached`，否则新增文件不会被扫描）（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容（若确认是误报，例如通用词恰好与个人信息重名，可在 `.workory/config.md` 的 `privacy_allow` 中加入该词），回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
+5. **隐私扫描**：用 `git -C <上游克隆目录> add -- <路径>` 只暂存核对过的路径，然后运行 `git -C <上游克隆目录> diff --cached HEAD | python3 .workory/scripts/workory.py privacy -`（必须用 `--cached`，否则新增文件不会被扫描）（在本库执行，词表来自本库的配置与资料）。命中即停止，向用户说明命中内容（若确认是误报，例如通用词恰好与个人信息重名，可在 `.workory/config.md` 的 `privacy_allow` 中加入该词），回到本库把工作流文件改成通用写法（走 `bb-workflow`），再从第 3 步开始。通过后在上游克隆中提交：英文 Conventional Commits（第 10 节），提交说明中不出现个人信息。
 
 6. **生成 PR 文案**（按上游 `.github/PULL_REQUEST_TEMPLATE.md`）：动机（遇到了什么问题，不涉及个人资料）/ 改动 / 对现有用户的影响（是否不兼容、如何迁移）/ 验证（检查通过、怎么测的）/ 隐私确认。📝 把标题和正文给用户确认，按用户意见修改。
 
-7. **推送并创建 PR**（用户确认后）：
+7. **推送并创建 PR**（用户确认后）：在临时克隆中再次核实分支、干净的工作区、无未完成操作以及准确的推送地址。明确指定要推送的已审核贡献分支。如被拒绝，先停止并查明原因，再提出重试方案。绝不强制推送。
    - 有上游写权限：推送分支到上游，向 `main` 创建 PR。
    - 没有写权限：在 GitHub 上 fork 上游 Workory（公开 fork 只含工作流，不含个人数据），推送到 fork，再向上游创建 PR。
    - 创建 PR 使用可用的工具：`gh pr create`，或助手环境中的 GitHub 集成；都不可用时，给出比较链接与完整文案，请用户在网页上创建。

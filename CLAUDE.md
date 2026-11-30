@@ -1,8 +1,8 @@
 # CLAUDE.md — career library rules
 
-> ⚠️ **First check which repository you are in:** if the file `.workory/upstream` exists at the repository root, you are **developing Workory itself** (the upstream repository). There, this file, `.claude/skills/`, `.workory/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
+> ⚠️ **First check which repository you are in:** if `.workory/upstream` exists and this is the official Workory checkout or the user explicitly asked to develop Workory itself, follow the upstream development rules. There, this file, `.claude/skills/`, `.workory/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
 >
-> A user's own career library has no such marker file, and the rules below apply as written.
+> A fresh template checkout also carries the marker. In a user's repository, run `bb-setup` before personal recording and keep the setup privacy gate. Setup removes the marker.
 
 Read this at the start of every session. This file is the **single source** of the rules for organizing the library; the skills under `.claude/skills/` cite its sections and do not repeat the rules.
 
@@ -166,7 +166,7 @@ No separate list is kept. Build it on demand by scanning, with these rules:
 - Skip content inside HTML comments and code blocks.
 - Count only real IDs: regex `M-[0-9]{8}-[0-9]{2}`.
 - Pending means the `pending` status in either language (see the vocabulary).
-- The same rules apply when finding the day's highest number; before writing, `git pull` and check the ID again, so as not to collide with a comment someone else wrote at the same time.
+- Before writing, follow the Git preflight in §12 and check the ID again. If up-to-date IDs cannot be verified, defer assigning a new mentor ID until the remote is reachable.
 
 ### 6.4 What the assistant may write in mentor mode
 
@@ -227,7 +227,7 @@ Whenever the user talks about anything work-related or preference-related, follo
 ## 10. Commit conventions
 
 - **Before committing, run `python3 .workory/scripts/check.py`**; fix any problems first.
-- **Stage only the files this task wrote** (`git add -- <files>`, never `git add -A` or `git add .`); leave other uncommitted changes alone.
+- **Stage only the files this task wrote** (`git add -- <files>`, never `git add -A` or `git add .`). Before staging or committing, recheck the repository, branch and operation state, review the complete status and staged diff, and stop if any changes belong to another task.
 - **Commit after each confirmed section**; do not save it all for the end of the session (a topic may run long, and a session may be interrupted at any time). A session may have several commits; never commit unconfirmed content.
 - Commit messages are in **English** and follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <short description>`, the description starting with a lower-case verb and no trailing period; list details as bullets in the body when needed.
 - Choose type and scope from the table below, so the history shows who did what kind of thing:
@@ -273,12 +273,12 @@ Whenever the user talks about anything work-related or preference-related, follo
 ## 12. Collaboration and sync
 
 - Work happens directly on the `main` branch (authorized by the user); no PRs.
-- **Exception: the upstream Workory repository itself** (where the `.workory/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
+- **Exception: the upstream Workory repository itself** (see the repository check at the top): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
 - **At the start of every session, read `.workory/config.md` and `memory/preferences.md`** (the user's preferences shape how the assistant helps).
-- **Before writing**, get the latest `main`: if the working tree is clean and no merge or rebase is in progress, run `git pull origin main`; if there are uncommitted changes or a merge or rebase in progress, say what is in the way and let the user decide. Never discard, stash or overwrite their changes. If the pull fails only because the network or remote is unavailable, go ahead from the local copy and report the result as "committed locally, not pushed". Reading and generating (§17) need no pull.
-- **After every commit, push to `main`** (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). If the push fails, report "committed locally, not pushed" (§13). If `memory/preferences.md` says not to push, commit locally only and say so. The user and mentors may be working at the same time; this reduces conflicts.
-- In environments such as Claude Code on the web that push to a session branch by default, still push to `main` (e.g. `git push origin HEAD:main`); if the push is rejected, first merge with `git pull --no-rebase origin main`, then push.
-- On a merge conflict, do not pick between the other side's content and yours; keep both and tell the current user.
+- **Before writing**, identify the intended career library and its expected GitHub `OWNER/REPO`. If `.bragbook/` exists, stop and explain that migration is unsupported. Keep the old workflow intact and suggest backing up the whole folder, including hidden files and Git history. Reading and generating (§17) need no pull.
+- Run `python3 .workory/scripts/career_git.py local` to verify the repository root, `main`, a clean tree and no unfinished Git operation. Stop on failure. Never switch branches silently, discard, stash or overwrite changes. Before contacting origin for an update, run `python3 .workory/scripts/career_git.py private OWNER/REPO`; only then use `git pull --ff-only origin main`. If the branch diverged or the failure is ambiguous, stop and explain. If origin is missing, public or unavailable, or the network or authentication is unavailable, confirmed recording in an existing library may proceed locally after the local check. Keep those commits local. Setup always requires verified privacy, and new mentor IDs require a current remote.
+- **After each commit**, unless the user or their preferences say to keep it local, use `python3 .workory/scripts/career_git.py push OWNER/REPO`. It rechecks the intended origin and its visibility on every push, including recording, imports, mentor feedback and workflow updates. Push only after a successful check and never change visibility for the user. If it fails, report "committed locally, not pushed" (§13). Never bypass it with a raw push, including from a cloud session branch.
+- On a rejected push, keep the local commit and inspect the intended remote's history before deciding what to do. Do not automatically merge or rebase and never force-push. If a merge is already in conflict, preserve both sides for the user to review.
 - **Session title**: if the tool lets the assistant set the session title, set it at session start to `Workory · <owner_name>'s career library`; once the topic is clear, append ` · <topic>`, e.g. `Workory · <owner_name>'s career library · Payment reconciliation`. In mentor mode, append ` · mentor <name>`. Use the library's language for the title ([`.workory/vocabulary.md`](.workory/vocabulary.md)). If the tool does not support it, let it go; do not ask the person to rename the session by hand.
 
 ## 13. Status markers in replies
