@@ -139,7 +139,7 @@ for p in md_files(".bragbook/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
 # 4. relative links
-LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "before-after.zh-CN.md", "bragbook.config.md", ".claude/skills"]
+LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
     if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/readme/")):
         continue  # links in the init skeleton are relative to a new repo root; not checked here
@@ -253,11 +253,17 @@ if UPSTREAM:
                        "in English whatever language we use"]:
             if phrase not in prompt:
                 err(try_md, f"prompt (```text block) is missing a key constraint: \"{phrase}\"")
-    ex = os.path.join(ROOT, "examples")
-    if os.path.isdir(ex):
+    # examples/<language>/ each hold a sample library in that language
+    for lang_dir in bragbook.LANGUAGES:
+        ex = os.path.join(ROOT, "examples", lang_dir)
+        if not os.path.isdir(ex):
+            err(ex, "sample library is missing")
+            continue
+        if bragbook.language(ex) != lang_dir:
+            err(ex, f"sample library must set language: {lang_dir} in .bragbook/config.md")
         r = __import__("subprocess").run([sys.executable, os.path.abspath(__file__), ex], capture_output=True, text=True)
         if r.returncode:
-            err(ex, "examples failed the check:\n" + r.stdout)
+            err(ex, "sample library failed the check:\n" + r.stdout)
 elif patterns:
     cfg = bragbook.read_config(ROOT)
     if os.path.exists(os.path.join(ROOT, bragbook.LEGACY_CONFIG)):

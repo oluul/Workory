@@ -8,13 +8,13 @@ An open-source career memory for AI agents. Turn everyday work into meaningful c
 
 ## Before / After
 
-A fictional example from [examples/before-after.md](examples/before-after.md): one casual description, two follow-up questions, one draft bullet.
+A fictional example from [examples/en/before-after.md](examples/en/before-after.md): one casual description, two follow-up questions, one draft bullet.
 
 | Before: what the user typed | After: draft resume bullet |
 |---|---|
-| "I built a React component library with theme switching." | Owned the form and table components and theming for a React/TypeScript design-system library (4-person team, 2023); the team chose CSS variables so themes switch at runtime without a re-render. |
+| "I worked on moving our shipment tracking from nightly batches to real time." | Designed the event schema and built the ingestion service for a real-time shipment-tracking pipeline (Python, Kafka; 5-person team, 2023), handling duplicate and out-of-order carrier updates; the pipeline cut the median delay for customer-visible status from about 18 hours to under 5 minutes. |
 
-The follow-up questions found what this person owned and kept the team's decision apart from their own work. No numbers were added, because the user gave none. The person, company and facts are made up.
+The follow-up questions found what this person built and kept the pipeline's result apart from their own work. The only numbers are the ones the user gave; an internal support figure was flagged and left out. The person, company and facts are made up.
 
 ## Try in 2 minutes
 
@@ -187,7 +187,7 @@ Plain language works; type a command when you want to be explicit. `bb` is short
 - [BRAGBOOK.md](BRAGBOOK.md): the full guide (in Chinese): more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates.
 - Data structure: [BRAGBOOK.md](BRAGBOOK.md), first section (what's in the repository) and [CLAUDE.md](CLAUDE.md) sections 3–5 (folder map, file format, visibility).
 - Architecture: [CONTRIBUTING.md](CONTRIBUTING.md) (how the workflow files, sync and contribution work).
-- Examples: [examples/](examples/), a fictional sample library; [before / after walkthrough](examples/before-after.md).
+- Examples: [examples/en/](examples/en/README.md), a fictional sample library in English; [before / after walkthrough](examples/en/before-after.md). A Chinese sample with a different fictional person is in [examples/zh-CN/](examples/zh-CN/README.md).
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute, including how maintainers and AI assistants work in this repository.
 - [CHANGELOG.md](CHANGELOG.md): version history. [TODOs.md](TODOs.md): plans.
 
