@@ -137,7 +137,7 @@ for p in md_files(".bragbook/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
 # 4. 相对链接
-LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "docs/testing.md", "docs/feedback-template.md", "docs/feedback-template.zh-CN.md", "before-after.md", "before-after.zh-CN.md", "bragbook.config.md", ".claude/skills"]
+LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "TRY.zh-CN.md", "before-after.md", "before-after.zh-CN.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
     if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/readme/")):
         continue  # 初始化骨架中的链接相对于新仓库根目录，不在此处检查

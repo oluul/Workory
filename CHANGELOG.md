@@ -8,7 +8,6 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 新增
 
-- **测试与验证指南**：新增 `docs/testing.md`（仅上游，`bb-setup` 初始化时删除）：23 条手工测试矩阵（中英文、无指标、贡献模糊、冲突、跳过追问、要求编造、敏感信息、导入与重复导入、空素材、多项目绩效、快速记录、无仓库、无权限、取消、私有无法确认、只读输出，以及导师 / MCP / 升级 / 校验回归），每条写明预期行为、对应规则和判定方法；回归命令；两分钟首次体验计时规程；对照实验；决策门槛（实际结果只由负责人根据真实用户填写）。新增中英双语的 `docs/feedback-template.md` 试用反馈表（背景、试用前访谈、观察记录、7/14 天回访、公开引用授权）。`check.py` 检查这两个文件中的链接；`CONTRIBUTING.md` 改动流程第 4 步指向测试矩阵。
 - **前后对比示例**：新增 `examples/before-after.md`（英文）与 `examples/before-after.zh-CN.md`（中文），用虚构的林舟设计系统项目演示完整流程：一句随口的描述 → 两个追问（本人贡献、技术决策）→ 用户说过的事实 → 简历要点与绩效自评（每条注明来源，不加数字，区分本人与团队）→ 待补证据 → 可选的 `bragbook handoff` 保存，并指出示例库中存放这些事实的文件；附 60 秒录屏 / GIF 分镜脚本（尚未录制）。`examples/README.md` 加入入口，`check.py` 检查这两个文件中的链接。
 - **快速记录**（`bb-record`，`CLAUDE.md` 第 7 节加一条说明）：简短的“帮我记一下…”不再先追问，直接给一份 📝 草稿（事实、推测、冲突、未记录的信息、还缺什么），用户确认一次就写入并提交，缺的信息留在“待补充”；收尾只用一句事实摘要加 ✅ 块，合适时提示可以写成简历要点。确认后才写入的规则不变。`bb-record` 开头新增意图判断（快速记录 / 逐步记录 / 访谈 / 导入 / 生成），访谈改为按目的和缺口从 Context、Problem、Ownership、Decision、Trade-off、Challenge、Impact、Evidence、Reflection 中挑着问，不再按小标题逐项问完。
 - **试用结果存进素材库**：`TRY.md` 的提示词在用户选择保存而聊天无法写文件时，给出一段以 `bragbook handoff` 开头的交接文本（用户说过的事实、标明是草稿的要点、待补证据），请用户粘贴给在素材库里工作的 AI 助手，没有素材库时指向 `INSTALL.md`。`bb-record` 把粘贴的交接块、旧简历当作用户提供的素材导入：只取事实、草稿要点不入库，确认一次再写入，重复导入只合并新的部分，取消则不写入；推送导入内容前用 `gh` 确认仓库是私有的，公开或无法确认时只在本地提交、不推送。`check.py` 的 `TRY.md` 关键约束检查加入 `bragbook handoff`；`INSTALL.md` 收尾、使用者 README“你可以这样说”相应更新。
@@ -21,7 +20,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 变更
 
-- **一个文件只用一种语言**：中英混写的仅上游文档拆成英文 `X.md` 与中文 `X.zh-CN.md`，开头互相链接。`TRY.md` 的中文说明移到新增的 `TRY.zh-CN.md`（仅上游，`bb-setup` 初始化时删除；不重复提示词，指向 `TRY.md` 复制），`README.zh-CN.md` 的试用入口改指向它；`docs/feedback-template.md` 拆为英文版与 `docs/feedback-template.zh-CN.md`。`README.md` 与 `README.zh-CN.md` 删除开头的语言说明，中文版标语只保留中文。`INSTALL.md` 只保留英文的一句话安装（中文句子在 `README.zh-CN.md` 与 `BRAGBOOK.md`），说明用户可以用任何语言发送、助手用用户的语言交流，会话标题改为引用 `CLAUDE.md` 第 12 节，收尾示例改为英文并提示按用户的语言表述。`examples/before-after.md` 只在示例库的文件名、小标题与名称处保留中文。`check.py` 检查新增文件中的链接；`CONTRIBUTING.md`、`bb-setup`、`docs/testing.md` 的仅上游文件清单加入 `TRY.zh-CN.md`。工作流、规则、模板与资料仍以中文为主，本次不变。
+- **一个文件只用一种语言**：中英混写的仅上游文档拆成英文 `X.md` 与中文 `X.zh-CN.md`，开头互相链接。`TRY.md` 的中文说明移到新增的 `TRY.zh-CN.md`（仅上游，`bb-setup` 初始化时删除；不重复提示词，指向 `TRY.md` 复制），`README.zh-CN.md` 的试用入口改指向它。`README.md` 与 `README.zh-CN.md` 删除开头的语言说明，中文版标语只保留中文。`INSTALL.md` 只保留英文的一句话安装（中文句子在 `README.zh-CN.md` 与 `BRAGBOOK.md`），说明用户可以用任何语言发送、助手用用户的语言交流，会话标题改为引用 `CLAUDE.md` 第 12 节，收尾示例改为英文并提示按用户的语言表述。`examples/before-after.md` 只在示例库的文件名、小标题与名称处保留中文。`check.py` 检查新增文件中的链接；`CONTRIBUTING.md`、`bb-setup` 的仅上游文件清单加入 `TRY.zh-CN.md`。工作流、规则、模板与资料仍以中文为主，本次不变。
 - **README 改为英文为主、价值优先**：`README.md` 改为英文，新增内容一致的简体中文版 `README.zh-CN.md`（仅上游，`bb-setup` 初始化时删除；`check.py` 检查其中的链接），两者开头互相链接，并说明工作流、规则和资料目前以中文为主、英文支持尚未验证。前两屏依次是标语、前后对比（摘自 `examples/before-after.md`）、两分钟试用（`TRY.md`）；之后是 Capture → Explore → Generate → Remember、现在能做什么（计划中的功能单独标出）、有什么不同、开始使用（`INSTALL.md`）、数据与隐私（不承诺绝对隐私，公司保密要求依然适用）、文档链接。原有的“为什么要用它”“适合谁”“和其他工具比”“为什么这样设计”、命令列表和 bragbook-mcp 配置移到下方的折叠块里，内容保留；导师与 MCP 不再出现在首屏。使用者 README 开头的“bragbook ↗”链接改为指向上游的 `README.zh-CN.md`（徽章仍指向仓库首页），其余不变。
 - `CLAUDE.md` 第 13 节：写入、提交或推送任一步失败时不用 ✅，如实说明做到哪一步（如“已在本地提交，未推送”）。第 11 节 `bb-record` 的说明加上快速记录与导入。
 - 文档中的图示改为 GitHub 风格的 SVG（浅色 / 深色两套，随 GitHub 主题自动切换；生成脚本在 `.github/assets/src/`）；`bb-setup` 初始化时删除 `.github/assets/`。
@@ -32,7 +31,7 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 
 ### 修复
 
-- `TRY.md` 提示词：用户主动提到的保密信息（客户名、内部数字）不写进草稿，除非用户确认可以公开，并标出；交接块的首行 `bragbook handoff` 与 FACTS I STATED / DRAFT / MISSING EVIDENCE 标签无论用什么语言都保持英文，便于 `bb-record` 识别。`check.py` 的关键约束检查加入这两句；`docs/testing.md` 相应调整用例 T09、新增 T15b。
+- `TRY.md` 提示词：用户主动提到的保密信息（客户名、内部数字）不写进草稿，除非用户确认可以公开，并标出；交接块的首行 `bragbook handoff` 与 FACTS I STATED / DRAFT / MISSING EVIDENCE 标签无论用什么语言都保持英文，便于 `bb-record` 识别。`check.py` 的关键约束检查加入这两句。
 - `check.py` 的隐私扫描不再把 RFC 2606 占位域名（`example.com`、`example.org`、`example.net`）当作个人信息：资料里写了 `@example.com` 邮箱时，`bragbook.py` 中的字面量 `example.com` 曾被误报。
 - `check.py` 现在检查项目的 `experience:` 所指经历文件的「主要项目」里是否链接了该项目（`CLAUDE.md` 第 7 节第 6 步）。同步后如果报这一条，在对应经历的「主要项目」下补上链接即可。
 
