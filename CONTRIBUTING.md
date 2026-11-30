@@ -25,6 +25,7 @@ This repository has a `.bragbook/upstream` marker file at its root, which means 
 - The list `.bragbook/workflow-paths` decides which files belong to the workflow; sync and contribute only handle files on that list.
 - `.bragbook/scripts/bragbook.py` handles sync (a three-way merge using the last synced upstream commit as the base), contribute (exports only changes to listed files and scans for privacy), and generating the bragbook-maintained part of README.
 - `.bragbook/scripts/check.py` runs in both user repositories and this one: it checks format, links, mentor comment IDs and privacy; here it also checks both sample libraries (`examples/en/`, `examples/zh-CN/`) and makes sure there is no personal data.
+- Paired docs (`README.md` / `README.zh-CN.md`, `BRAGBOOK.md` / `BRAGBOOK.zh-CN.md`) must keep the same structure: same heading levels in the same order and the same number of `<details>` blocks; `check.py` compares them.
 
 ### Three kinds of files
 
