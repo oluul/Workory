@@ -1,6 +1,6 @@
 # Before / After: one sentence to a resume bullet
 
-[简体中文](before-after.zh-CN.md)
+**English** · [简体中文](before-after.zh-CN.md)
 
 > **Fictional example.** 林舟 (Zhou Lin), 星河科技 (Galaxy Tech) and every fact below are made up. They come from the sample library in this folder. This is not a real user's result, and no recording of it exists yet.
 
@@ -32,7 +32,7 @@ The TRY prompt asks about personal contribution first, then picks one more quest
 
 Only these facts may appear in any output:
 
-1. Design-system project at Galaxy Tech (星河科技); the user is a frontend engineer there.
+1. Design-system project at Galaxy Tech; the user is a frontend engineer there.
 2. Mar 2023 – Dec 2023; team of 4; the user was a core developer.
 3. Background: each product line kept its own components; styles didn't match; a lot of work was duplicated.
 4. The user owned the form and table components and the theming approach.
@@ -60,7 +60,7 @@ The user replies "save this experience". The chat can't write files, so it retur
 bragbook handoff
 
 FACTS I STATED
-- Design-system project at Galaxy Tech (星河科技), where I'm a frontend engineer.
+- Design-system project at Galaxy Tech, where I'm a frontend engineer.
 - Mar 2023 – Dec 2023, team of 4, I was a core developer.
 - Background: each product line kept its own components; styles didn't match and work was duplicated.
 - I owned the form and table components and the theming approach.
@@ -106,7 +106,7 @@ Later, a mentor (Alex) reviewed the library and asked on「我的角色与职责
 
 > From March to December 2023 I was a core developer on our four-person design-system project, which set out to build a unified design system and React component library for the company's product lines. It was started because each product line maintained its own components, with inconsistent styles and a lot of duplicated work. I was responsible for the form and table components. The team implemented theming with CSS variables rather than a CSS-in-JS theme object, so themes can switch at runtime without re-rendering.
 
-**依据 / Sources**
+**Sources**
 
 - Bullet 1, review sentences 1 and 3 ← design-system.md header (`role`, `team_size`, `start`, `end`, `tech`),「一句话概述」,「我的角色与职责」(form and table only)
 - Review sentence 2 ← design-system.md「背景与问题」(stated as the reason for the project, not as something solved)
@@ -114,16 +114,16 @@ Later, a mentor (Alex) reviewed the library and asked on「我的角色与职责
 
 **❓ Missing evidence**
 
-- Adoption: how many product lines or teams use the library? → 「设计系统接入了……个业务」
-- Efficiency: any before/after figure for page development? → 「页面开发时间从……降到……」
-- Theming: led the design, or helped implement it? (mentor question M-20260115-01) → 「主题方案是我……（主导设计／参与实现）的」
+- Adoption: how many product lines or teams use the library? → "The design system was adopted by … product lines"
+- Efficiency: any before/after figure for page development? → "Page development time went from … to …"
+- Theming: led the design, or helped implement it? (mentor question M-20260115-01) → "For the theming approach, I … (led the design / helped implement it)"
 
 No 🔒 section: the project and experience files are `visibility: public-ok` and contain no private passages. Storybook is in the project header but left out here; it could be added because it's on record.
 
 ## 7. Reproduce it
 
 1. Paste the prompt from [TRY.md](../TRY.md) into any AI chat. Send the raw description from step 1, then the two answers from step 2 word for word. The wording will vary by model; check that it adds no numbers, credits the CSS-variables decision to the team, and lists adoption and efficiency as missing.
-2. In a clone of bragbook, ask an agent: "Treat `examples/` as the repository root and follow `.claude/skills/bb-generate/SKILL.md`: write resume bullets and a short self-review for 设计系统建设." Compare with step 6, especially the theming line and the ❓ list.
+2. In a clone of bragbook, ask an agent: "Treat `examples/` as the repository root and follow `.claude/skills/bb-generate/SKILL.md`: write resume bullets and a short self-review for the design-system project." Compare with step 6, especially the theming line and the ❓ list.
 
 ## 60-second demo script
 

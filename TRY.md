@@ -1,5 +1,7 @@
 # Try bragbook without installing
 
+**English** · [简体中文](TRY.zh-CN.md)
+
 Turn one real piece of your work into a resume bullet, using the AI assistant you already have.
 
 ## What you need
@@ -44,6 +46,3 @@ The assistant aims to give you a first draft in about two minutes, depending on 
 - **Go deeper**: reply "continue the interview" to work through decisions, challenges and results.
 - **Keep a long-term record**: a chat is easy to lose. Reply "save this experience" to get a `bragbook handoff` block, then paste it into an AI agent working in your private career library on GitHub; to create one, see [INSTALL.md](INSTALL.md). Other outputs, such as performance self-reviews, are available there.
 
-## 中文说明
-
-不用安装，复制上面框里的英文提示词，粘贴到你常用的 AI 助手（Claude、ChatGPT、Kimi、豆包等）里发送，然后**直接用中文回答**就行，助手会跟着用中文。它会先请你讲一个项目或成就，最多追问两个问题（可以跳过或直接要草稿），最后给你一条简历要点、你说过的事实摘要和最多三条待补充的证据。它不会编造数字。想长期保存，回复“save this experience”拿到一段 `bragbook handoff` 交接文本，粘贴给在你的素材库里工作的 AI 助手即可（确认后才保存）；还没有素材库，见 [INSTALL.md](INSTALL.md)。

@@ -6,8 +6,6 @@
 
 An open-source career memory for AI agents. Turn everyday work into meaningful career achievements and keep a private, reusable record of your experience.
 
-> **Language:** the workflow, rules and saved records are Chinese-first today: bragbook stores your data in Chinese. You can ask for outputs such as resume bullets in English, and the [no-install try](TRY.md) is designed to answer in your language. Full English support has not been validated yet.
-
 ## Before / After
 
 A fictional example from [examples/before-after.md](examples/before-after.md): one casual description, two follow-up questions, one draft bullet.
@@ -187,7 +185,7 @@ Plain language works; type a command when you want to be explicit. `bb` is short
 ## Docs
 
 - [BRAGBOOK.md](BRAGBOOK.md): the full guide (in Chinese): more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates.
-- Data structure: [BRAGBOOK.md](BRAGBOOK.md) section 一 (what's in the repository) and [CLAUDE.md](CLAUDE.md) sections 3–5 (folder map, file format, visibility).
+- Data structure: [BRAGBOOK.md](BRAGBOOK.md), first section (what's in the repository) and [CLAUDE.md](CLAUDE.md) sections 3–5 (folder map, file format, visibility).
 - Architecture: [CONTRIBUTING.md](CONTRIBUTING.md) (how the workflow files, sync and contribution work).
 - Examples: [examples/](examples/), a fictional sample library; [before / after walkthrough](examples/before-after.md).
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute, including how maintainers and AI assistants work in this repository.
