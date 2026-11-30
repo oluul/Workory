@@ -55,7 +55,7 @@ The list lives in [`.workory/workflow-paths`](.workory/workflow-paths) and is th
 
 ### Privacy
 
-- Workflow files and upstream-only files **must not contain any real personal information** (names, mentor names, companies, projects, schools, contact details). Use generic wording in examples, or the fictional people of the sample libraries: Robin Vale in [`examples/en/`](examples/en/README.md) and Lin Zhou (林舟) in [`examples/zh-CN/`](examples/zh-CN/README.md).
+- Workflow files and upstream-only files **must not contain any real personal information** (names, mentor names, companies, projects, schools, contact details). In workflow files, write examples with placeholders such as `<owner_name>` and `<mentor>`, never a name: a user whose own name or mentor matched it would fail their privacy check (`check.py` blocks the sample libraries' names there). Upstream-only docs may use the fictional people of the sample libraries: Robin Vale in [`examples/en/`](examples/en/README.md) and Lin Zhou (林舟) in [`examples/zh-CN/`](examples/zh-CN/README.md).
 - Contributions from a career library should already have passed the `bb-contribute` privacy scan; still review the changes and commit messages by hand before merging.
 - Changes to the core principles (section 14 of `CLAUDE.md`) need a clearly stated reason.
 

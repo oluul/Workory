@@ -33,4 +33,4 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 9. **Session title**: once you have the name, if the tool lets you set the session title, set it per `CLAUDE.md` §12 (in the library's language: `Workory · <name>'s career library` for an English library; the Chinese form is in `.workory/vocabulary.md`).
 
-10. **Wrap up**: close with a ✅ block, briefly explain how to start (the quick start in README, and a link to the full guide upstream), and give 👉 You could say next, e.g. "First list all my jobs in order", "I have an old resume, import it".
+10. **Wrap up**: close with a ✅ block, briefly explain how to start (the quick start in README, and a link to the full guide upstream), say in one sentence that each confirmed record is committed and pushed to this private repository (they can say "don't push" to keep commits local), and give 👉 You could say next, e.g. "First list all my jobs in order", "I have an old resume, import it".

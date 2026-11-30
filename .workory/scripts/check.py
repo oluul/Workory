@@ -19,6 +19,7 @@ ID_RE = r"M-[0-9]{8}-[0-9]{2}"
 EXP_KEYS = ["type", "company", "title", "start", "end", "location", "employment", "tags", "visibility", "sources", "updated"]
 PROJ_KEYS = ["type", "name", "experience", "role", "start", "end", "team_size", "tech", "tags", "visibility", "sources", "updated"]
 INBOX_KEYS = ["date", "topic", "processed", "routed_to"]
+DECISION_LABELS = {"Options", "Choice", "Reason", "In hindsight", "选项", "选择", "理由", "事后看"}
 MANUAL_ONLY = {"bb-workflow", "bb-sync", "bb-contribute"}  # skills only the user may invoke
 
 
@@ -109,6 +110,11 @@ for p in md_files("data"):
     if v is not None and v not in VISIBILITY:
         err(p, f"invalid visibility: {v!r} (use private / public-ok / ask)")
     if rel.startswith("data/projects/"):
+        # labelled bullets under a decision must use the template's labels (both languages)
+        for sec in re.findall(r"^### (?:Decision:|决策：).*?\n(.*?)(?=^#{1,3} |\Z)", strip_comments(strip_code(t)), re.M | re.S):
+            for label in re.findall(r"^- \*{0,2}([^:：*\n]{1,30}?)\*{0,2}\s*[:：]", sec, re.M):
+                if label.strip() not in DECISION_LABELS:
+                    err(p, f"decision bullet label {label.strip()!r} is not one of: Options, Choice, Reason, In hindsight (选项, 选择, 理由, 事后看)")
         exp = fm.get("experience", "")
         if exp and exp != "personal" and not os.path.exists(os.path.join(ROOT, "data/experiences", exp + ".md")):
             err(p, f"experience: {exp} has no matching data/experiences/{exp}.md")
@@ -231,12 +237,17 @@ if lang not in workory.LANGUAGES:
     err(os.path.join(ROOT, workory.config_path(ROOT)), f"invalid language: {lang!r} (use {' or '.join(workory.LANGUAGES)})")
 
 if UPSTREAM:
+    # the sample libraries' names count as personal data: a user with the same name or mentor would fail their own check
+    sample_terms = set()
+    for ex in ("examples/en", "examples/zh-CN"):
+        if os.path.isdir(os.path.join(ROOT, ex)):
+            sample_terms |= workory.privacy_terms(os.path.join(ROOT, ex))
     for p in manifest_files():
         try:
             text = read(p)
         except (UnicodeDecodeError, IsADirectoryError):
             continue
-        for _, why, line in workory.scan_text(text, set()):
+        for _, why, line in workory.scan_text(text, sample_terms):
             err(p, f"workflow file contains {why}: {line.strip()[:80]}")
     for p in workory.INSTANCE_ONLY:
         if os.path.exists(os.path.join(ROOT, p.rstrip("/"))):

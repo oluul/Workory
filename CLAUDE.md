@@ -137,7 +137,7 @@ Types, statuses, labels and the reply line below are shown in English; a Chinese
 Placed right after the passage or heading being commented on:
 
 ```markdown
-> [!mentor] M-20261201-01 · rewrite · pending · Alex
+> [!mentor] M-20261201-01 · rewrite · pending · <mentor>
 > Suggested rewrite: "Led the design and rollout of the performance monitoring module, …"
 > Reason: as written, your own contribution is not visible.
 ```
@@ -211,6 +211,7 @@ Whenever the user talks about anything work-related or preference-related, follo
 - **Conflict in a single-value field** (front-matter `start`, `end`, `title`, `team_size` and others that hold one value): keep the original value and add the comment `# unconfirmed, see Open questions` after it; write the other statement, with its source and date, under "Open questions" and in the high-priority section of `data/open-questions.md`.
 - **Inference**: content Claude inferred but the user never explicitly stated is marked `(unconfirmed)` and never written as fact.
 - **No invention**: do not add numbers, technologies or results the user did not state.
+- **Confirmed is not verified**: a confirmed fact is the user's statement. Unless you actually checked a source yourself, never describe it as verified.
 
 (A Chinese library uses the Chinese forms of these markers and headings; see [`.workory/vocabulary.md`](.workory/vocabulary.md).)
 
@@ -274,11 +275,11 @@ Whenever the user talks about anything work-related or preference-related, follo
 - Work happens directly on the `main` branch (authorized by the user); no PRs.
 - **Exception: the upstream Workory repository itself** (where the `.workory/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
 - **At the start of every session, read `.workory/config.md` and `memory/preferences.md`** (the user's preferences shape how the assistant helps).
-- **Before writing**, get the latest `main`: if the working tree is clean and no merge or rebase is in progress, run `git pull origin main`; otherwise say what is in the way and let the user decide. Never discard, stash or overwrite their changes. Reading and generating (§17) need no pull: if the network or remote is unavailable, carry on from the local copy and say so.
-- **After every commit, push to `main`** (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). If the push fails, report "committed locally, not pushed" (§13). The user and mentors may be working at the same time; this reduces conflicts.
+- **Before writing**, get the latest `main`: if the working tree is clean and no merge or rebase is in progress, run `git pull origin main`; if there are uncommitted changes or a merge or rebase in progress, say what is in the way and let the user decide. Never discard, stash or overwrite their changes. If the pull fails only because the network or remote is unavailable, go ahead from the local copy and report the result as "committed locally, not pushed". Reading and generating (§17) need no pull.
+- **After every commit, push to `main`** (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). If the push fails, report "committed locally, not pushed" (§13). If `memory/preferences.md` says not to push, commit locally only and say so. The user and mentors may be working at the same time; this reduces conflicts.
 - In environments such as Claude Code on the web that push to a session branch by default, still push to `main` (e.g. `git push origin HEAD:main`); if the push is rejected, first merge with `git pull --no-rebase origin main`, then push.
 - On a merge conflict, do not pick between the other side's content and yours; keep both and tell the current user.
-- **Session title**: if the tool lets the assistant set the session title, set it at session start to `Workory · <owner_name>'s career library`; once the topic is clear, append ` · <topic>`, e.g. `Workory · Robin Vale's career library · Payment reconciliation`. In mentor mode, append ` · mentor <name>`. Use the library's language for the title ([`.workory/vocabulary.md`](.workory/vocabulary.md)). If the tool does not support it, let it go; do not ask the person to rename the session by hand.
+- **Session title**: if the tool lets the assistant set the session title, set it at session start to `Workory · <owner_name>'s career library`; once the topic is clear, append ` · <topic>`, e.g. `Workory · <owner_name>'s career library · Payment reconciliation`. In mentor mode, append ` · mentor <name>`. Use the library's language for the title ([`.workory/vocabulary.md`](.workory/vocabulary.md)). If the tool does not support it, let it go; do not ask the person to rename the session by hand.
 
 ## 13. Status markers in replies
 
