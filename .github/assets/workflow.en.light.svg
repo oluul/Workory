@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="543" viewBox="0 77 1200 543" role="img" aria-labelledby="title desc">
 <title id="title">Turn everyday work into resume bullets</title>
 <desc id="desc">Fictional example · Illustrative workflow. Say what you did → AI asks what matters → Get a resume draft.</desc>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-<text x="24" y="43" font-size="30" font-weight="700" fill="#1f2328">Turn everyday work into resume bullets</text>
-<text x="24" y="72" font-size="16" font-weight="400" fill="#59636e">Fictional example · Illustrative workflow</text>
 <rect x="24" y="101" width="265" height="354" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
 <path d="M36 101H277a12 12 0 0 1 9 4H27a12 12 0 0 1 9-4z" fill="#0969da"/>
 <circle cx="55" cy="136" r="15" fill="#0969da"/>
