@@ -4,7 +4,7 @@
 
 **Your AI forgets. Your career shouldn't.**
 
-Turn everyday work into resume bullets, performance self-reviews, and a career record you own.
+Turn everyday work into resume bullets, performance self-reviews, and a career library you own.
 
 Open source · Works with your AI assistant · Private by default
 
