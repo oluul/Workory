@@ -6,7 +6,7 @@
 
 | Before: what the user typed | After: draft resume bullet |
 |---|---|
-| "I worked on moving our shipment tracking from nightly batches to real time." | Designed the event schema and built the ingestion service for a real-time shipment-tracking pipeline (Python, Kafka; 5-person team, 2023), handling duplicate and out-of-order carrier updates; the pipeline cut the median delay for customer-visible status from about 18 hours to under 5 minutes. |
+| "I worked on moving our shipment tracking from nightly batches to real time." | Designed the event schema and built the ingestion service for real-time shipment tracking, helping the team cut median customer-visible status delay from about 18 hours to under 5 minutes. |
 
 Two follow-up questions turned "I worked on" into what Robin actually built, and kept the team's result apart from Robin's own work. The only numbers are the ones Robin gave. An internal support figure was flagged and left out of the bullet.
 
@@ -45,7 +45,7 @@ Fact 3 explains why the project existed; it is not a result. Facts 7 and 8 are o
 
 ## 4. After, in the chat: TRY output
 
-**DRAFT** (wording, not a fact): the bullet in the table at the top. Each part traces back to a fact above: "designed the event schema and built the ingestion service" (4), "real-time shipment-tracking pipeline" (1), "Python, Kafka" (6), "5-person team, 2023" (2), "handling duplicate and out-of-order carrier updates" (5), "the pipeline cut the median delay …" (7, credited to the pipeline).
+**DRAFT** (wording, not a fact): the bullet in the table at the top. Each part traces back to a fact above: "designed the event schema and built the ingestion service" (4), "real-time shipment tracking" (1), and "helping the team cut median customer-visible status delay …" (7, credited to the team).
 
 **Flagged**: the 30% ticket drop (8) comes from an internal report, so it stays out of the draft until the user says it can be shared.
 
@@ -74,14 +74,14 @@ FACTS I STATED
 - Internal support report (not public): "where is my shipment" tickets fell by about 30% the next quarter.
 
 DRAFT (not a fact)
-- Designed the event schema and built the ingestion service for a real-time shipment-tracking pipeline (Python, Kafka; 5-person team, 2023), handling duplicate and out-of-order carrier updates; the pipeline cut the median delay for customer-visible status from about 18 hours to under 5 minutes.
+- Designed the event schema and built the ingestion service for real-time shipment tracking, helping the team cut median customer-visible status delay from about 18 hours to under 5 minutes.
 
 MISSING EVIDENCE
 - Number of carriers connected to the pipeline.
 - Whether the support-ticket figure can be shared outside the company.
 ```
 
-The user pastes it into an AI agent working in their private bragbook repository. [`bb-record`](../../.claude/skills/bb-record/SKILL.md) treats it as material the user supplied: it imports only `FACTS I STATED`, drops the `DRAFT`, shows one 📝 draft and writes after a single "confirm". Before pushing, it checks that the repository is private. This sample library is set to `language: en`, so its files use the English headings.
+The user pastes it into an AI agent working in their private Workory repository. [`bb-record`](../../.claude/skills/bb-record/SKILL.md) treats it as material the user supplied: it imports only `FACTS I STATED`, drops the `DRAFT`, shows one 📝 draft and writes after a single "confirm". Before pushing, it checks that the repository is private. This sample library is set to `language: en`, so its files use the English headings.
 
 The sample library holds the result of that save:
 
@@ -137,7 +137,7 @@ The "Challenges" section says Robin made the consumer idempotent, so that is Rob
 ## 7. Reproduce it
 
 1. Paste the prompt from [TRY.md](../../TRY.md) into any AI chat. Send the raw description from step 1, then the two answers from step 2 word for word. The wording will vary by model; check that it adds no numbers, credits the latency result to the pipeline, keeps the 30% out of the draft and flags it.
-2. In a clone of bragbook, ask an agent: "Treat `examples/en/` as the repository root and follow `.claude/skills/bb-generate/SKILL.md`: write resume bullets and a short self-review for the tracking pipeline project." Compare with step 6, especially the schema-design line, the ❓ list and the 🔒 list.
+2. In a clone of Workory, ask an agent: "Treat `examples/en/` as the repository root and follow `.claude/skills/bb-generate/SKILL.md`: write resume bullets and a short self-review for the tracking pipeline project." Compare with step 6, especially the schema-design line, the ❓ list and the 🔒 list.
 
 ## 60-second demo script
 

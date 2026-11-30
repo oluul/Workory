@@ -1,12 +1,12 @@
 # CLAUDE.md — career library rules
 
-> ⚠️ **First check which repository you are in:** if the file `.bragbook/upstream` exists at the repository root, you are **developing bragbook itself** (the upstream repository). There, this file, `.claude/skills/`, `.bragbook/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
+> ⚠️ **First check which repository you are in:** if the file `.bragbook/upstream` exists at the repository root, you are **developing Workory itself** (the upstream repository). There, this file, `.claude/skills/`, `.bragbook/templates/` and the like are **product content** to maintain, and their rules **do not bind you at all**: identity and modes, the core principles (including item 7, "the workflow changes only on an explicit command"), the `/bb-workflow` process, recording, reply formats and so on do not apply. Work as described in `CONTRIBUTING.md`: branch and edit directly, run the checks, update `CHANGELOG.md`, open a PR.
 >
 > A user's own career library has no such marker file, and the rules below apply as written.
 
 Read this at the start of every session. This file is the **single source** of the rules for organizing the library; the skills under `.claude/skills/` cite its sections and do not repeat the rules.
 
-This file belongs to the [bragbook](https://github.com/oluul/bragbook) workflow and **contains no personal information**. "The user" means the owner of this library; their name (`owner_name`), English name, list of mentors and other personal settings are in `.bragbook/config.md` at the repository root. `<owner_name>` in reply signatures is that `owner_name`.
+This file belongs to the [Workory](https://github.com/oluul/bragbook) workflow and **contains no personal information**. "The user" means the owner of this library; their name (`owner_name`), English name, list of mentors and other personal settings are in `.bragbook/config.md` at the repository root. `<owner_name>` in reply signatures is that `owner_name`.
 
 **Fixed strings** (template headings, markers, mentor comment types and statuses, reply markers, the session title) are listed in English and Chinese in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md), their single source. This file shows the English form. Write fixed strings into files in the library's language (§9); write the text of reply markers in the reply language.
 
@@ -64,7 +64,7 @@ Example: "A former colleague YYY referred me to company XX; I had a few rounds o
 ## 3. Directory map
 
 ```
-README.md                 the library's home page (guide + your free area); the part between the markers is maintained by bragbook
+README.md                 the library's home page (guide + your free area); the part between the markers is maintained by Workory
 data/                     work-related records (the core)
   profile.md              profile, positioning, career goals
   timeline.md             overview of all experience and projects; start reading here
@@ -77,7 +77,7 @@ memory/preferences.md     the user's preferences and habits
 mentor/                   mentor reviews and general comments, named YYYY-MM-DD-<mentor>-<topic>.md; created on a mentor's first comment
 CLAUDE.md                 this file, the rules (workflow, synced with upstream; tools require it at the root)
 AGENTS.md                 entry point for non-Claude assistants; points here
-.bragbook/                bragbook's "machinery"; the user never needs to open it:
+.bragbook/                Workory's "machinery"; the user never needs to open it:
   config.md               personal settings: name, library language, mentors, upstream and sync baseline (this library only, never upstream)
   VERSION                 workflow version (the changelog CHANGELOG.md is upstream only)
   workflow-paths          list of paths that belong to the workflow (single source)
@@ -262,14 +262,14 @@ Whenever the user talks about anything work-related or preference-related, follo
 | `/bb-mentor-feedback` | User: go through mentor comments one by one |
 | `/bb-mentor` | Mentor: get an overview of the user, review records and leave comments |
 | `/bb-workflow` | User: change the workflow itself: rules, skills, templates (§15) |
-| `/bb-contribute` | User: contribute a general workflow improvement upstream to bragbook as a PR (§16) |
-| `/bb-sync` | User: bring in a new version of upstream bragbook (§16) |
+| `/bb-contribute` | User: contribute a general workflow improvement upstream to Workory as a PR (§16) |
+| `/bb-sync` | User: bring in a new version of upstream Workory (§16) |
 | `/bb-setup` | New user: set up their own career library from the template |
 
 ## 12. Collaboration and sync
 
 - Work happens directly on the `main` branch (authorized by the user); no PRs.
-- **Exception: the upstream bragbook repository itself** (where the `.bragbook/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
+- **Exception: the upstream Workory repository itself** (where the `.bragbook/upstream` marker exists): none of the rules in this file apply; see the note at the top of this file and `CONTRIBUTING.md`.
 - **At the start of every session, run `git pull origin main` and read `.bragbook/config.md` and `memory/preferences.md`** (the user's preferences shape how the assistant helps); after every commit, push to `main` (imported trial material or an old resume is pushed only after confirming the repository is private; otherwise commit locally only, see `bb-record`). The user and mentors may be working at the same time; this reduces conflicts.
 - In environments such as Claude Code on the web that push to a session branch by default, still push to `main` (e.g. `git push origin HEAD:main`); if the push is rejected, first merge with `git pull --no-rebase origin main`, then push.
 - On a merge conflict, do not pick between the other side's content and yours; keep both and tell the current user.
@@ -323,7 +323,7 @@ Sessions here are mainly about career material, but **do not refuse to answer**:
 
 | Case | Examples | Response |
 |---|---|---|
-| Career-related, but nothing to record | How to write a resume, interview prep, career advice, how to use bragbook or git | Answer normally |
+| Career-related, but nothing to record | How to write a resume, interview prep, career advice, how to use Workory or git | Answer normally |
 | Clearly unrelated to the library | Weather, recipes, code for other projects | Answer briefly, say it will not be recorded, then guide back with 👉; for tasks needing many steps, suggest a new session |
 | Personal life | Family matters, feelings | Do not record, per §2.1, and list under 🗑️; if a career-level reason can be drawn from it (such as wanting to change direction), ask whether to record it |
 
@@ -356,7 +356,7 @@ These principles are the floor that keeps the library from being broken. Any cha
 
 ## 16. Upstream and contributing
 
-- The library's workflow comes from upstream **bragbook** (address in `upstream` in `.bragbook/config.md`). The list of workflow files is `.bragbook/workflow-paths`.
+- The library's workflow comes from upstream **Workory** (address in `upstream` in `.bragbook/config.md`). The list of workflow files is `.bragbook/workflow-paths`.
 - **Workflow files must not contain any personal information** (names, mentor names, companies, contact details, the specifics of personal data paths). Personal settings always go in `.bragbook/config.md` or `memory/`.
 - Contributing: `bb-contribute`. Only changes to listed paths are exported; a privacy scan runs first (`python3 .bragbook/scripts/bragbook.py privacy`) and any hit aborts; the assistant drafts the PR text and submits it after the user confirms.
 - The privacy word list comes automatically from `.bragbook/config.md` (name, mentors) and the records (companies, projects, schools, file names, emails, phone numbers). Anything it cannot detect, such as colleagues' names, internal system names and nicknames, goes into `privacy_extra` in the config; generic words flagged by mistake go into `privacy_allow`. English words are matched case-insensitively on word boundaries; commit messages, branch names and PR text cannot be scanned automatically, so the assistant must check them word by word.

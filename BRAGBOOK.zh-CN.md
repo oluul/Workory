@@ -1,12 +1,12 @@
-# bragbook 使用说明
+# Workory 使用说明
 
 [English](BRAGBOOK.md) · **简体中文**
 
-bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用户口述经历，助手整理成结构化 Markdown；职业导师阅读、提问、留意见；随时可以据此生成简历要点和绩效自评，将来还会生成完整简历和个人网站。
+Workory 是一套用 AI 助手维护**私有职业素材库**的工作流：用户口述经历，助手整理成结构化 Markdown；职业导师阅读、提问、留意见；随时可以据此生成简历要点和绩效自评，将来还会生成完整简历和个人网站。
 
-每个素材库的 `README.md` 是一页上手手册（快速上手、命令、规则速览、给导师、FAQ），由 bragbook 自动维护；本文件是更完整的参考。
+每个素材库的 `README.md` 是一页上手手册（快速上手、命令、规则速览、给导师、FAQ），由 Workory 自动维护；本文件是更完整的参考。
 
-本文件只在 bragbook 上游维护，不会复制到各素材库；各素材库的 README 以 ↗ 链接指向与其版本一致的这份说明。规则全文见 [`CLAUDE.md`](CLAUDE.md)（英文，所有素材库共用一份），固定词的中英对照见 [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md)，素材库的语言见第八节，个人设置见各素材库的 `.bragbook/config.md`。
+本文件只在 Workory 上游维护，不会复制到各素材库；各素材库的 README 以 ↗ 链接指向与其版本一致的这份说明。规则全文见 [`CLAUDE.md`](CLAUDE.md)（英文，所有素材库共用一份），固定词的中英对照见 [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md)，素材库的语言见第八节，个人设置见各素材库的 `.bragbook/config.md`。
 
 ---
 
@@ -14,7 +14,7 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用
 
 ### 整体架构
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="860"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="Workory 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；Workory 提供规则与模板，可以获取新版本、分享改进" width="860"></picture></p>
 
 ### 一条信息的旅程
 
@@ -41,19 +41,19 @@ inbox/         每次记录的整理稿
 memory/        你的偏好（不是简历内容）
 mentor/        导师的意见
 CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工具
-.bragbook/     bragbook 的脚本、模板（中英各一份）、中英对照表和个人配置，平时不用打开
+.bragbook/     Workory 的脚本、模板（中英各一份）、中英对照表和个人配置，平时不用打开
 ```
 
 文件头部的 `visibility` 表示能否对外公开：`private` 不公开（默认），`public-ok` 可公开，`ask` 待定。正文里用 `<!-- private: 说明 -->` … `<!-- /private -->` 包住的段落同样不公开。
 
 ## 二、开始使用
 
-**一句话安装**：在电脑上的 AI 编程助手（Claude Code、Codex 等）里发送「BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。」助手会按 [`INSTALL.md`](INSTALL.md) 建好私有仓库并完成初始化，你只需要登录 GitHub、确认和回答几个问题。
+**一句话安装**：在电脑上的 AI 编程助手（Claude Code、Codex 等）里发送「Workory：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。」助手会按 [`INSTALL.md`](INSTALL.md) 建好私有仓库并完成初始化，你只需要登录 GitHub、确认和回答几个问题。
 
 **手动安装**（例如只用网页版）：
 
-1. 打开 [bragbook](https://github.com/oluul/bragbook) 仓库，点击 **Use this template**，创建一个**私有**仓库。（不要直接 fork：公开仓库的 fork 也是公开的。）
-2. 用 AI 助手打开新仓库，说「初始化」（或 “set up”）。助手会先和你确认素材库用中文还是英文，再问你的称呼，建好目录，连接 bragbook。
+1. 打开 [Workory](https://github.com/oluul/bragbook) 仓库，点击 **Use this template**，创建一个**私有**仓库。（不要直接 fork：公开仓库的 fork 也是公开的。）
+2. 用 AI 助手打开新仓库，说「初始化」（或 “set up”）。助手会先和你确认素材库用中文还是英文，再问你的称呼，建好目录，连接 Workory。
 3. 开始讲你的经历，或者说「我有一份旧简历，帮我导入」。
 
 ## 三、怎么打开仓库
@@ -81,7 +81,7 @@ CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工�
 
 每次助手都会先把整理好的内容给你看，你说「确认」才保存，并告诉你哪些信息没有记录、为什么。
 
-**命令**（可选，前缀 `bb` 是 bragbook 的缩写）：`/bb-record` 记录与访谈 · `/bb-gaps` 查缺 · `/bb-generate` 生成简历要点与绩效自评 · `/bb-mentor-feedback` 处理导师意见。
+**命令**（可选，前缀 `bb` 沿用原名称 bragbook）：`/bb-record` 记录与访谈 · `/bb-gaps` 查缺 · `/bb-generate` 生成简历要点与绩效自评 · `/bb-mentor-feedback` 处理导师意见。
 
 **高级**：`/bb-workflow` 修改规则 · `/bb-sync` 获取新版本 · `/bb-contribute` 分享你的改进。这三个命令必须单独发一条以命令开头的消息，聊天时不会被误触发。
 
@@ -114,7 +114,7 @@ CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工�
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sync-dark.svg"><img src=".github/assets/sync.svg" alt="获取新版本与分享改进" width="860"></picture></p>
 
-- 只有 bragbook 自己的文件会被同步或分享（清单见 `.bragbook/workflow-paths`）；你的资料、偏好、导师意见永远留在你的私有仓库里。
+- 只有 Workory 自己的文件会被同步或分享（清单见 `.bragbook/workflow-paths`）；你的资料、偏好、导师意见永远留在你的私有仓库里。
 - 同步会保留你对规则的本地修改，有冲突会逐个问你。
 
 ## 八、素材库的语言
@@ -130,8 +130,8 @@ CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工�
 | 选择 | 理由 |
 |---|---|
 | 用 GitHub 私有仓库存资料 | 免费、私有，只有你和你邀请的人（比如导师）能看到；每次修改都有记录，改错了可以退回 |
-| 用现成的 AI 编程助手（Claude Code、Codex 等） | 它们本来就能读写仓库，bragbook 不需要单独的 App；不绑定某一家，换个助手也能接着用。整理的质量取决于你用的 AI 工具 |
+| 用现成的 AI 编程助手（Claude Code、Codex 等） | 它们本来就能读写仓库，Workory 不需要单独的 App；不绑定某一家，换个助手也能接着用。整理的质量取决于你用的 AI 工具 |
 | 资料全部用 Markdown | 你和 AI 都能直接读，不依赖任何软件，随时可以带走 |
 | 脚本只用 Python 标准库 | 不用安装任何依赖，也少了第三方代码带来的风险 |
 
-**小而精**：为了让你的资料尽量安全，bragbook 只做核心的事，功能宁少勿多。
+**小而精**：为了让你的资料尽量安全，Workory 只做核心的事，功能宁少勿多。

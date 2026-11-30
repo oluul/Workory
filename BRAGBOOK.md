@@ -1,12 +1,12 @@
-# bragbook guide
+# Workory guide
 
 **English** · [简体中文](BRAGBOOK.zh-CN.md)
 
-bragbook is a workflow for keeping a **private career library** with an AI assistant: you describe your work, the assistant organizes it into structured Markdown, a career mentor can read, ask questions and leave comments, and at any time you can turn it into resume bullets and a performance self-review. Full resumes and a personal website are planned.
+Workory is a workflow for keeping a **private career library** with an AI assistant: you describe your work, the assistant organizes it into structured Markdown, a career mentor can read, ask questions and leave comments, and at any time you can turn it into resume bullets and a performance self-review. Full resumes and a personal website are planned.
 
-The `README.md` of every career library is a one-page quick guide (quick start, commands, rules at a glance, for mentors, FAQ) maintained by bragbook; this file is the fuller reference.
+The `README.md` of every career library is a one-page quick guide (quick start, commands, rules at a glance, for mentors, FAQ) maintained by Workory; this file is the fuller reference.
 
-This file is maintained only in bragbook upstream and is not copied into career libraries; each library's README links with ↗ to the version of this guide that matches it. The full rules are in [`CLAUDE.md`](CLAUDE.md) (one English copy shared by every library), every fixed string in English and Chinese is in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md), the library's language is explained in section 8, and personal settings live in each library's `.bragbook/config.md`.
+This file is maintained only in Workory upstream and is not copied into career libraries; each library's README links with ↗ to the version of this guide that matches it. The full rules are in [`CLAUDE.md`](CLAUDE.md) (one English copy shared by every library), every fixed string in English and Chinese is in [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md), the library's language is explained in section 8, and personal settings live in each library's `.bragbook/config.md`.
 
 ---
 
@@ -14,7 +14,7 @@ This file is maintained only in bragbook upstream and is not copied into career 
 
 ### How it fits together
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="How bragbook works: you talk, the AI assistant organizes it and saves it to your private repository after you confirm; a mentor can leave comments; bragbook provides the rules and templates, gets updates and shares improvements" width="860"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="How Workory works: you talk, the AI assistant organizes it and saves it to your private repository after you confirm; a mentor can leave comments; Workory provides the rules and templates, gets updates and shares improvements" width="860"></picture></p>
 
 ### The journey of one note
 
@@ -41,19 +41,19 @@ inbox/         the confirmed notes from each session
 memory/        your preferences (not resume content)
 mentor/        your mentor's comments
 CLAUDE.md      rules for the AI assistant (English); AGENTS.md for other AI tools
-.bragbook/     bragbook's scripts, templates (in English and Chinese), vocabulary and your personal config; no need to open it
+.bragbook/     Workory's scripts, templates (in English and Chinese), vocabulary and your personal config; no need to open it
 ```
 
 `visibility` at the top of a file says whether it can be made public: `private` (default), `public-ok`, or `ask` (decide later). Passages wrapped in `<!-- private: note -->` … `<!-- /private -->` are private too.
 
 ## 2. Getting started
 
-**One-line install**: in an AI coding assistant on your computer (Claude Code, Codex and so on), send "BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source." The assistant follows [`INSTALL.md`](INSTALL.md) to create a private repository and initialize it; you only log in to GitHub, confirm and answer a few questions.
+**One-line install**: in an AI coding assistant on your computer (Claude Code, Codex and so on), send "Workory: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source." The assistant follows [`INSTALL.md`](INSTALL.md) to create a private repository and initialize it; you only log in to GitHub, confirm and answer a few questions.
 
 **Manual install** (for example, if you only use the web):
 
-1. Open the [bragbook](https://github.com/oluul/bragbook) repository, click **Use this template** and create a **private** repository. (Don't fork: a fork of a public repository is public too.)
-2. Open the new repository with an AI assistant and say "set up" (or 「初始化」). The assistant first confirms whether your library will be in English or Chinese, then asks what to call you, creates the folders and connects to bragbook.
+1. Open the [Workory](https://github.com/oluul/bragbook) repository, click **Use this template** and create a **private** repository. (Don't fork: a fork of a public repository is public too.)
+2. Open the new repository with an AI assistant and say "set up" (or 「初始化」). The assistant first confirms whether your library will be in English or Chinese, then asks what to call you, creates the folders and connects to Workory.
 3. Start describing your work, or say "I have an old resume, import it for me".
 
 ## 3. Opening the repository
@@ -81,7 +81,7 @@ Just talk, for example:
 
 Each time, the assistant first shows you what it put together; it saves only after you say "confirm", and tells you what it left out and why.
 
-**Commands** (optional; the prefix `bb` is short for bragbook): `/bb-record` record and interview · `/bb-gaps` find gaps · `/bb-generate` resume bullets and self-reviews · `/bb-mentor-feedback` handle mentor comments.
+**Commands** (optional; the prefix `bb` is retained from bragbook): `/bb-record` record and interview · `/bb-gaps` find gaps · `/bb-generate` resume bullets and self-reviews · `/bb-mentor-feedback` handle mentor comments.
 
 **Advanced**: `/bb-workflow` change the rules · `/bb-sync` get new versions · `/bb-contribute` share your improvements. Each of these three must be sent as its own message starting with the command, so chatting never triggers them by accident.
 
@@ -114,7 +114,7 @@ It reads only the records under `data/`; `inbox/`, `memory/`, `mentor/` and ment
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sync-dark.svg"><img src=".github/assets/sync.svg" alt="Getting new versions and sharing improvements" width="860"></picture></p>
 
-- Only bragbook's own files are synced or shared (listed in `.bragbook/workflow-paths`); your records, preferences and mentor comments always stay in your private repository.
+- Only Workory's own files are synced or shared (listed in `.bragbook/workflow-paths`); your records, preferences and mentor comments always stay in your private repository.
 - Syncing keeps your local changes to the rules; any conflict is put to you one at a time.
 
 ## 8. Your library's language
@@ -130,8 +130,8 @@ It reads only the records under `data/`; `inbox/`, `memory/`, `mentor/` and ment
 | Choice | Reason |
 |---|---|
 | A private GitHub repository for storage | Free and private: only you and the people you invite (such as a mentor) can see it; every change is recorded and can be rolled back |
-| Existing AI coding assistants (Claude Code, Codex, …) | They can already read and write repositories, so bragbook needs no app of its own and isn't tied to one vendor. The quality of the results depends on the AI tool you use |
+| Existing AI coding assistants (Claude Code, Codex, …) | They can already read and write repositories, so Workory needs no app of its own and isn't tied to one vendor. The quality of the results depends on the AI tool you use |
 | Everything in Markdown | You and the AI can both read it directly, with no special software; take it anywhere |
 | Scripts use only the Python standard library | Nothing to install, and no risk from third-party code |
 
-**Small on purpose**: to keep your data as safe as possible, bragbook does only the core job and keeps features few.
+**Small on purpose**: to keep your data as safe as possible, Workory does only the core job and keeps features few.

@@ -39,6 +39,6 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 9. **Commit**: commit per §10 (the commit message says clearly what changed and why) (`feat/fix/refactor(rules|skills|templates)`, with `!` for an incompatible format change), and push to `main`.
 
-10. **Suggest contributing upstream** (§15, §16): by default, suggest contributing this change to upstream bragbook. Do not suggest it only for clearly personal changes (say why); when unsure, treat it as mixed and offer to split out the general part. If the user agrees, ask them to type `/bb-contribute` to enter that flow (the assistant cannot invoke it for them).
+10. **Suggest contributing upstream** (§15, §16): by default, suggest contributing this change to upstream Workory. Do not suggest it only for clearly personal changes (say why); when unsure, treat it as mixed and offer to split out the general part. If the user agrees, ask them to type `/bb-contribute` to enter that flow (the assistant cannot invoke it for them).
 
 11. **Wrap up**: close with a ✅ block (§13), listing the changed files, the commits, and any affected places left unchanged, with reasons.
