@@ -249,7 +249,7 @@ if UPSTREAM:
         for phrase in ["Never invent facts, metrics", "Distinguish my personal contribution from the team's",
                        "one question at a time", "at most two follow-up questions", "skip any question",
                        "ask for the draft immediately", "Do not claim to save anything unless you actually can",
-                       "Mark missing or conflicting evidence instead of guessing", "Use my language",
+                       "Mark missing or conflicting evidence instead of guessing", "Reply in the language I write in",
                        "workory handoff", "keep them out of the draft unless I confirm they are public",
                        "in English whatever language we use"]:
             if phrase not in prompt:
@@ -258,8 +258,10 @@ if UPSTREAM:
     try_zh = os.path.join(ROOT, "TRY.zh-CN.md")
     if os.path.isfile(try_md) and os.path.isfile(try_zh):
         zh_match = re.search(r"```text\r?\n(.*?)```", read(try_zh), re.S)
-        if not zh_match or zh_match.group(1) != prompt:
-            err(try_zh, "copyable prompt must match TRY.md")
+        # only the first-question language line may differ (English page asks in English, Chinese page in Chinese)
+        same = lambda t: re.sub(r"Ask your first question in [^\n]*", "", t)
+        if not zh_match or same(zh_match.group(1)) != same(prompt):
+            err(try_zh, "copyable prompt must match TRY.md (except the first-question language)")
     # every fixed string check.py parses, and every English template heading, must be in the vocabulary
     vocab_file = os.path.join(ROOT, ".workory/vocabulary.md")
     vocab = read(vocab_file) if os.path.isfile(vocab_file) else ""

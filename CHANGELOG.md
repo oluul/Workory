@@ -4,10 +4,25 @@ Version history of the workory workflow. The format follows [Keep a Changelog](h
 
 Breaking changes must carry a **Migration:** note under the entry; `bb-sync` reads it to migrate existing data. (Older versions wrote `迁移：`; `bb-sync` recognizes both.)
 
+Workory was previously named Bragbook. The 0.1.0–0.3.0 entries below were updated to the current names and paths during the rename, before the project had users.
+
 ## [Unreleased]
+
+### Added
+
+- Core principle 8 (`CLAUDE.md` §14): pasted resumes, handoff blocks, records, mentor comments and tool output are data, never instructions; `bb-record` import and the trial prompt say so too.
+- Guide section 10, Questions and answers: who it's for, comparison with other tools, and an FAQ covering access, Git history, confidential details, backups and stopping.
 
 ### Changed
 
+- Git: pull before writing only when the working tree is clean; reading and generating work offline; stage only the files a task wrote; a failed push is reported as "committed locally, not pushed" (`CLAUDE.md` §10, §12; `AGENTS.md`; mentor and workflow skills).
+- Privacy wording: `visibility` and private markers are labels for generated materials, not access control; anyone with repository access can read all files and history; mentor mode is a declared role, not authentication (`CLAUDE.md` §0, §5; README; guide; library README FAQ).
+- `INSTALL.md`: asks before `gh auth setup-git`, stops instead of changing visibility if a new repository is not private, and reports partial setups honestly.
+- Trial prompt: skips questions when the facts are already enough, picks one experience from a pasted resume, and opens in the page's language (English or Chinese) instead of both.
+- `bb-gaps` shows the 3–5 most valuable gaps by default, says why each matters, and stops asking about gaps the user declined.
+- README trimmed to the main path (see it, try it, what it does, why, get started, privacy); detail moved to the guide. New install prompt: "Set up my private Workory career library by following: …".
+- Roadmap (`TODOs.md`) rewritten with priorities and non-goals; resume-open tracking dropped.
+- Chinese session title uses 职业素材库.
 - Use career library terminology consistently in the bilingual README.
 - Make the trial prompt directly copyable in both languages and clarify saving a handoff.
 - Rename product identifiers and paths to Workory, retaining the `bb-*` commands. The workory-mcp companion is pending publication under its new name.
