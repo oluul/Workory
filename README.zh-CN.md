@@ -14,9 +14,18 @@
 
 ## 看看效果
 
-虚构示例：人物、公司和事实都是编的。完整演示见 [examples/zh-CN/before-after.md](examples/zh-CN/before-after.md)。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/workflow.zh-CN.dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/workflow.zh-CN.light.svg">
+  <img src=".github/assets/workflow.zh-CN.light.svg" alt="虚构物流追踪案例：讲述工作、回答访谈问题、生成简历草稿，并在私有职业素材库中复用确认后的事实。">
+</picture>
 
-<!-- 演示 GIF（45～60 秒，用真实运行录制）放在这里，见 TODOs.md。 -->
+虚构案例 · 流程示意。[阅读物流案例的英文完整过程](examples/en/before-after.md)。
+
+<details>
+<summary>阅读另一则独立的中文文字案例</summary>
+
+下面的组件库案例与上方物流案例彼此独立。[阅读中文完整过程](examples/zh-CN/before-after.md)。
 
 **之前**：用户随口说了一句：“我做过一个 React 组件库，支持主题切换。”
 
@@ -33,6 +42,8 @@
 不编数字，只用用户说过的话：用户没给数字，就一个也不加；“选 CSS 变量”是团队决策，不算到用户一个人头上。
 
 **还缺的证据**：有多少条产品线或团队接入了组件库；有没有效率数据，比如页面开发时间前后对比。
+
+</details>
 
 ## 两分钟试用
 

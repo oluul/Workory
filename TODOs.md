@@ -31,7 +31,7 @@ Already in place: `bb-generate` turns material into resume bullets and performan
 
 ## 6. Project page and evidence
 
-- Record a 45–60 s demo (GIF) from a real run for the README; the shot list is in [`examples/en/before-after.md`](examples/en/before-after.md).
+- Create a new short demo for the README; the existing shot list is in [`examples/en/before-after.md`](examples/en/before-after.md).
 - Add a real, anonymized end-to-end case alongside the fictional examples.
 - Write model compatibility notes based on real tests.
 - Set the GitHub About description and topics.
