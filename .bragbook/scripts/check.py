@@ -289,6 +289,14 @@ if UPSTREAM:
         en_shape, zh_shape = skill_shape(read(sp)), skill_shape(zh)
         if en_shape != zh_shape:
             err(zp, f"structure differs from SKILL.md ([heading level, numbered steps] per heading): SKILL.md {en_shape}, SKILL.zh-CN.md {zh_shape}")
+    # paired English/Chinese docs keep the same structure (TRY.md / TRY.zh-CN.md differ on purpose)
+    for en in ("README.md", "BRAGBOOK.md"):
+        ep, zp = os.path.join(ROOT, en), os.path.join(ROOT, en[:-3] + ".zh-CN.md")
+        if os.path.isfile(ep) and os.path.isfile(zp):
+            et, zt = read(ep), read(zp)
+            el, zl = [lvl for lvl, _ in skill_shape(et)], [lvl for lvl, _ in skill_shape(zt)]
+            if el != zl or et.count("<details") != zt.count("<details"):
+                err(zp, f"structure differs from {en}: heading levels {el} vs {zl}, <details> blocks {et.count('<details')} vs {zt.count('<details')}")
     # examples/<language>/ each hold a sample library in that language
     for lang_dir in bragbook.LANGUAGES:
         ex = os.path.join(ROOT, "examples", lang_dir)

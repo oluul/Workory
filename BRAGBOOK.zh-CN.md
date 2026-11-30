@@ -14,7 +14,7 @@ bragbook 是一套用 AI 助手维护**私有职业素材库**的工作流：用
 
 ### 整体架构
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="整体架构" width="860"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="860"></picture></p>
 
 ### 一条信息的旅程
 
@@ -124,3 +124,14 @@ CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工�
 - **规则和命令只有一份，用英文写**：`CLAUDE.md`、`AGENTS.md` 和各 skill 的 `SKILL.md` 所有素材库共用。每个 skill 旁有一份中文译文 `SKILL.zh-CN.md`，只供阅读，助手不加载。用中文说「记一下」「采访我关于某某项目」「我是导师 Alex」，照样会用到对应的命令。
 - **回复跟着你说的语言走**，与素材库的语言无关。生成材料时可以直接要另一种语言（例如「写成英文简历要点」），翻译不增删事实。
 - **示例**：中文示例库 [examples/zh-CN/](examples/zh-CN/README.md)（虚构人物林舟），英文示例库 [examples/en/](examples/en/README.md)（另一位虚构人物 Robin Vale）。
+
+## 九、为什么这样设计
+
+| 选择 | 理由 |
+|---|---|
+| 用 GitHub 私有仓库存资料 | 免费、私有，只有你和你邀请的人（比如导师）能看到；每次修改都有记录，改错了可以退回 |
+| 用现成的 AI 编程助手（Claude Code、Codex 等） | 它们本来就能读写仓库，bragbook 不需要单独的 App；不绑定某一家，换个助手也能接着用。整理的质量取决于你用的 AI 工具 |
+| 资料全部用 Markdown | 你和 AI 都能直接读，不依赖任何软件，随时可以带走 |
+| 脚本只用 Python 标准库 | 不用安装任何依赖，也少了第三方代码带来的风险 |
+
+**小而精**：为了让你的资料尽量安全，bragbook 只做核心的事，功能宁少勿多。

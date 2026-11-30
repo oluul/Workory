@@ -14,7 +14,7 @@ This file is maintained only in bragbook upstream and is not copied into career 
 
 ### How it fits together
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="How it fits together" width="860"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="How bragbook works: you talk, the AI assistant organizes it and saves it to your private repository after you confirm; a mentor can leave comments; bragbook provides the rules and templates, gets updates and shares improvements" width="860"></picture></p>
 
 ### The journey of one note
 
@@ -124,3 +124,14 @@ It reads only the records under `data/`; `inbox/`, `memory/`, `mentor/` and ment
 - **One English copy of the rules and commands**: `CLAUDE.md`, `AGENTS.md` and each skill's `SKILL.md` are shared by every library. Next to each skill is a Chinese translation, `SKILL.zh-CN.md`, for reading only; the assistant does not load it. Requests in Chinese such as 「记一下」 or 「我是导师 Alex」 still lead to the right command.
 - **Replies follow the language you speak**, whatever the library's language. You can ask for generated material in the other language (for example "write these as English resume bullets"); translation adds and drops no facts.
 - **Examples**: an English sample library in [examples/en/](examples/en/README.md) (the fictional Robin Vale) and a Chinese one in [examples/zh-CN/](examples/zh-CN/README.md) (a different fictional person, 林舟 / Lin Zhou).
+
+## 9. Why it's built this way
+
+| Choice | Reason |
+|---|---|
+| A private GitHub repository for storage | Free and private: only you and the people you invite (such as a mentor) can see it; every change is recorded and can be rolled back |
+| Existing AI coding assistants (Claude Code, Codex, …) | They can already read and write repositories, so bragbook needs no app of its own and isn't tied to one vendor. The quality of the results depends on the AI tool you use |
+| Everything in Markdown | You and the AI can both read it directly, with no special software; take it anywhere |
+| Scripts use only the Python standard library | Nothing to install, and no risk from third-party code |
+
+**Small on purpose**: to keep your data as safe as possible, bragbook does only the core job and keeps features few.
