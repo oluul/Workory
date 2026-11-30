@@ -2,7 +2,7 @@
 
 **English** · [简体中文](../zh-CN/before-after.md)
 
-> **Fictional example.** Robin Vale, Kestrel Freight and every fact below are made up. They come from the sample library in this folder. This is not a real user's result, and no recording of it exists yet. The Chinese walkthrough uses a different fictional person.
+> **Fictional example.** Robin Vale, Kestrel Freight and every fact below are made up. They come from the sample library in this folder. The same shipment-tracking scenario appears in the [README illustration](../../README.md#see-it-in-action). The Chinese walkthrough uses a different fictional person.
 
 | Before: what the user typed | After: draft resume bullet |
 |---|---|
@@ -141,7 +141,7 @@ The "Challenges" section says Robin made the consumer idempotent, so that is Rob
 
 ## 60-second demo script
 
-A shot list for a screen recording or GIF. Nothing has been recorded yet; make one only from a real run.
+A shot list for a future demonstration of the TRY flow.
 
 | Time | On screen | Type or do | Viewer should notice |
 |---|---|---|---|

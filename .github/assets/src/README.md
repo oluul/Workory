@@ -23,3 +23,9 @@ python3 .github/assets/src/diagrams.py fonts .github/assets
 ```
 
 These files exist only upstream; `bb-setup` deletes the whole `.github/assets/` during setup.
+
+The bilingual README workflow illustrations use a separate standard-library generator and editable system-font text:
+
+```bash
+python3 .github/assets/src/workflow.py
+```

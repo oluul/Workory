@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">Turn everyday work into resume bullets</title>
+<desc id="desc">Fictional example · Illustrative workflow. Say what you did → AI asks what matters → Get a resume draft.</desc>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="24" y="43" font-size="30" font-weight="700" fill="#1f2328">Turn everyday work into resume bullets</text>
+<text x="24" y="72" font-size="16" font-weight="400" fill="#59636e">Fictional example · Illustrative workflow</text>
+<rect x="24" y="101" width="265" height="354" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<path d="M36 101H277a12 12 0 0 1 9 4H27a12 12 0 0 1 9-4z" fill="#0969da"/>
+<circle cx="55" cy="136" r="15" fill="#0969da"/>
+<text x="55" y="142" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="80" y="143" font-size="22" font-weight="700" fill="#1f2328">Say what you did</text>
+<rect x="308" y="101" width="474" height="354" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<path d="M320 101H770a12 12 0 0 1 9 4H311a12 12 0 0 1 9-4z" fill="#0969da"/>
+<circle cx="339" cy="136" r="15" fill="#0969da"/>
+<text x="339" y="142" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="364" y="143" font-size="22" font-weight="700" fill="#1f2328">AI asks what matters</text>
+<rect x="801" y="101" width="375" height="354" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<path d="M813 101H1164a12 12 0 0 1 9 4H804a12 12 0 0 1 9-4z" fill="#1a7f37"/>
+<circle cx="832" cy="136" r="15" fill="#1a7f37"/>
+<text x="832" y="142" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="857" y="143" font-size="22" font-weight="700" fill="#1f2328">Get a resume draft</text>
+<path d="M290 280H298" fill="none" stroke="#8c959f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M307 280l-10 -5v10z" fill="#8c959f"/>
+<path d="M783 280H791" fill="none" stroke="#8c959f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800 280l-10 -5v10z" fill="#8c959f"/>
+<g id="capture">
+<path d="M48 181h21v16H58l-7 6v-6h-3z" fill="none" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="232" font-size="18" font-weight="400" fill="#1f2328">“I worked on moving</text>
+<text x="48" y="261" font-size="18" font-weight="400" fill="#1f2328">shipment tracking from</text>
+<text x="48" y="290" font-size="18" font-weight="400" fill="#1f2328">nightly batches to</text>
+<text x="48" y="319" font-size="18" font-weight="400" fill="#1f2328">real time.”</text>
+</g><g id="explore">
+<text x="332" y="194" font-size="19" font-weight="700" fill="#0969da">What did you personally do?</text>
+<text x="332" y="224" font-size="17" font-weight="400" fill="#1f2328">Designed the event schema, built ingestion,</text>
+<text x="332" y="249" font-size="17" font-weight="400" fill="#1f2328">and handled duplicate and out-of-order updates.</text>
+<path d="M332 270H758" fill="none" stroke="#eaeef2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="303" font-size="19" font-weight="700" fill="#0969da">What changed, and how do you know?</text>
+<text x="332" y="336" font-size="16" font-weight="400" fill="#59636e">Team result · median customer-visible delay</text>
+<rect x="332" y="352" width="426" height="68" rx="9" fill="#ddf4ff"/>
+<text x="348" y="381" font-size="23" font-weight="700" fill="#0969da">~18 hours  →  under 5 minutes</text>
+<text x="348" y="405" font-size="15" font-weight="400" fill="#59636e">Source: operations dashboard</text>
+</g><g id="generate">
+<text x="825" y="187" font-size="15" font-weight="700" fill="#1a7f37">EDITABLE RESUME BULLET</text>
+<text x="825" y="222" font-size="18" font-weight="400" fill="#1f2328">Designed the event schema and built</text>
+<text x="825" y="250" font-size="18" font-weight="400" fill="#1f2328">the ingestion service for real-time</text>
+<text x="825" y="278" font-size="18" font-weight="400" fill="#1f2328">shipment tracking, helping the team</text>
+<text x="825" y="306" font-size="18" font-weight="400" fill="#1f2328">cut median customer-visible delay</text>
+<text x="825" y="334" font-size="18" font-weight="400" fill="#1f2328">from about 18 hours to under 5 minutes.</text>
+<path d="M825 376H1152" fill="none" stroke="#eaeef2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="825" y="408" font-size="16" font-weight="400" fill="#59636e">Missing: number of carriers</text>
+</g><g id="remember">
+<rect x="24" y="483" width="1152" height="95" rx="12" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+<path d="M47 514v-4a8 8 0 0 1 16 0v4 M44 514h22v19H44z" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="518" font-size="19" font-weight="700" fill="#1f2328">Save confirmed facts in your private Markdown / Git library</text>
+<text x="83" y="548" font-size="18" font-weight="400" fill="#59636e">Reuse for: resume bullets  ·  performance self-reviews</text>
+</g></g></svg>

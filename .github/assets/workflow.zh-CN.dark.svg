@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">把日常工作变成简历要点</title>
+<desc id="desc">虚构案例 · 流程示意. 说一句工作 → AI 追问关键细节 → 得到简历草稿.</desc>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="24" y="43" font-size="30" font-weight="700" fill="#e6edf3">把日常工作变成简历要点</text>
+<text x="24" y="72" font-size="16" font-weight="400" fill="#9198a1">虚构案例 · 流程示意</text>
+<rect x="24" y="101" width="265" height="354" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<path d="M36 101H277a12 12 0 0 1 9 4H27a12 12 0 0 1 9-4z" fill="#4493f8"/>
+<circle cx="55" cy="136" r="15" fill="#4493f8"/>
+<text x="55" y="142" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="80" y="143" font-size="22" font-weight="700" fill="#e6edf3">说一句工作</text>
+<rect x="308" y="101" width="474" height="354" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<path d="M320 101H770a12 12 0 0 1 9 4H311a12 12 0 0 1 9-4z" fill="#4493f8"/>
+<circle cx="339" cy="136" r="15" fill="#4493f8"/>
+<text x="339" y="142" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="364" y="143" font-size="22" font-weight="700" fill="#e6edf3">AI 追问关键细节</text>
+<rect x="801" y="101" width="375" height="354" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<path d="M813 101H1164a12 12 0 0 1 9 4H804a12 12 0 0 1 9-4z" fill="#3fb950"/>
+<circle cx="832" cy="136" r="15" fill="#3fb950"/>
+<text x="832" y="142" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="857" y="143" font-size="22" font-weight="700" fill="#e6edf3">得到简历草稿</text>
+<path d="M290 280H298" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M307 280l-10 -5v10z" fill="#6e7681"/>
+<path d="M783 280H791" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800 280l-10 -5v10z" fill="#6e7681"/>
+<g id="capture">
+<path d="M48 181h21v16H58l-7 6v-6h-3z" fill="none" stroke="#4493f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="232" font-size="18" font-weight="400" fill="#e6edf3">“我参与了把物流追踪从</text>
+<text x="48" y="261" font-size="18" font-weight="400" fill="#e6edf3">每晚批处理改成实时更新</text>
+<text x="48" y="290" font-size="18" font-weight="400" fill="#e6edf3">的项目。”</text>
+</g><g id="explore">
+<text x="332" y="194" font-size="19" font-weight="700" fill="#4493f8">你本人具体做了什么？</text>
+<text x="332" y="224" font-size="17" font-weight="400" fill="#e6edf3">设计事件 schema、搭建接入服务，</text>
+<text x="332" y="249" font-size="17" font-weight="400" fill="#e6edf3">并处理重复和乱序更新。</text>
+<path d="M332 270H758" fill="none" stroke="#262c36" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="303" font-size="19" font-weight="700" fill="#4493f8">上线后有什么变化？证据是什么？</text>
+<text x="332" y="336" font-size="16" font-weight="400" fill="#9198a1">团队系统成果 · 客户可见状态的中位延迟</text>
+<rect x="332" y="352" width="426" height="68" rx="9" fill="#0d2a52"/>
+<text x="348" y="381" font-size="23" font-weight="700" fill="#4493f8">约 18 小时  →  不足 5 分钟</text>
+<text x="348" y="405" font-size="15" font-weight="400" fill="#9198a1">来源：运营仪表板</text>
+</g><g id="generate">
+<text x="825" y="187" font-size="15" font-weight="700" fill="#3fb950">可编辑的简历要点</text>
+<text x="825" y="222" font-size="18" font-weight="400" fill="#e6edf3">设计事件 schema 并搭建实时物流</text>
+<text x="825" y="250" font-size="18" font-weight="400" fill="#e6edf3">追踪的接入服务，协助团队将客户</text>
+<text x="825" y="278" font-size="18" font-weight="400" fill="#e6edf3">可见状态的中位延迟从约 18 小时</text>
+<text x="825" y="306" font-size="18" font-weight="400" fill="#e6edf3">缩短至不足 5 分钟。</text>
+<path d="M825 376H1152" fill="none" stroke="#262c36" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="825" y="408" font-size="16" font-weight="400" fill="#9198a1">缺少证据：接入的承运商数量</text>
+</g><g id="remember">
+<rect x="24" y="483" width="1152" height="95" rx="12" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
+<path d="M47 514v-4a8 8 0 0 1 16 0v4 M44 514h22v19H44z" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="518" font-size="19" font-weight="700" fill="#e6edf3">确认后保存到私有 Markdown / Git 职业素材库</text>
+<text x="83" y="548" font-size="18" font-weight="400" fill="#9198a1">可复用于：简历要点  ·  绩效自评</text>
+</g></g></svg>

@@ -14,9 +14,16 @@ Copy the prompt, paste it into a new chat, and describe one piece of work.
 
 ## See it in action
 
-A fictional example: the person, company and facts are made up. Full walkthrough: [examples/en/before-after.md](examples/en/before-after.md).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/workflow.en.dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/workflow.en.light.svg">
+  <img src=".github/assets/workflow.en.light.svg" alt="Fictional shipment-tracking example: describe work, answer interview questions, draft a resume bullet, and reuse confirmed facts in a private career library.">
+</picture>
 
-<!-- Demo GIF (45–60 s, recorded from a real run) goes here; see TODOs.md. -->
+Fictional example · Illustrative workflow. [Read the full walkthrough](examples/en/before-after.md).
+
+<details>
+<summary>Read the text example</summary>
 
 **Before**: the user types one casual line: "I worked on moving our shipment tracking from nightly batches to real time."
 
@@ -33,6 +40,8 @@ A fictional example: the person, company and facts are made up. Full walkthrough
 No invented metrics: only what the user said, the latency result credited to the pipeline, the internal ticket figure flagged and left out.
 
 **Missing evidence**: how many carriers send updates; whether the ticket figure can be shared outside the company.
+
+</details>
 
 ## Try in 2 minutes
 
