@@ -265,6 +265,30 @@ if UPSTREAM:
     for tok in sorted(tokens):
         if not re.search(r"\|\s*`?" + re.escape(tok) + r"`?\s", vocab):
             err(vocab_file, f"fixed string missing from the vocabulary table: {tok!r}")
+    # every skill has a Chinese translation SKILL.zh-CN.md for reading: no front matter (so no tool loads it),
+    # and the same headings (by level) with the same number of top-level numbered steps under each
+    def skill_shape(text):
+        shape = []
+        for line in strip_comments(strip_code(text)).split("\n"):
+            h = re.match(r"(#{1,6}) ", line)
+            if h:
+                shape.append([len(h.group(1)), 0])
+            elif shape and re.match(r"\d+\. ", line):
+                shape[-1][1] += 1
+        return shape
+    for d in sorted(os.listdir(skills_dir)) if os.path.isdir(skills_dir) else []:
+        sp, zp = os.path.join(skills_dir, d, "SKILL.md"), os.path.join(skills_dir, d, "SKILL.zh-CN.md")
+        if not os.path.isfile(sp):
+            continue
+        if not os.path.isfile(zp):
+            err(zp, "missing: every skill needs its Chinese translation next to SKILL.md")
+            continue
+        zh = read(zp)
+        if zh.startswith("---"):
+            err(zp, "must have no front matter (it is a translation for reading, not a skill)")
+        en_shape, zh_shape = skill_shape(read(sp)), skill_shape(zh)
+        if en_shape != zh_shape:
+            err(zp, f"structure differs from SKILL.md ([heading level, numbered steps] per heading): SKILL.md {en_shape}, SKILL.zh-CN.md {zh_shape}")
     # examples/<language>/ each hold a sample library in that language
     for lang_dir in bragbook.LANGUAGES:
         ex = os.path.join(ROOT, "examples", lang_dir)
