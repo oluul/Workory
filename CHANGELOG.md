@@ -32,6 +32,8 @@ bragbook 工作流的版本变化。格式参考 [Keep a Changelog](https://keep
 ### 修复
 
 - `TRY.md` 提示词：用户主动提到的保密信息（客户名、内部数字）不写进草稿，除非用户确认可以公开，并标出；交接块的首行 `bragbook handoff` 与 FACTS I STATED / DRAFT / MISSING EVIDENCE 标签无论用什么语言都保持英文，便于 `bb-record` 识别。`check.py` 的关键约束检查加入这两句；`docs/testing.md` 相应调整用例 T09、新增 T15b。
+- `check.py` 的隐私扫描不再把 RFC 2606 占位域名（`example.com`、`example.org`、`example.net`）当作个人信息：资料里写了 `@example.com` 邮箱时，`bragbook.py` 中的字面量 `example.com` 曾被误报。
+- `check.py` 现在检查项目的 `experience:` 所指经历文件的「主要项目」里是否链接了该项目（`CLAUDE.md` 第 7 节第 6 步）。同步后如果报这一条，在对应经历的「主要项目」下补上链接即可。
 
 ## [0.2.0] - 2026-11-28
 

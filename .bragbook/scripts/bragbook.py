@@ -180,8 +180,11 @@ def privacy_terms(root=ROOT):
                 if fn.endswith(".md"):
                     t = open(os.path.join(dp, fn), encoding="utf-8").read()
                     for email in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", t):
+                        domain = email.split("@")[1]
+                        if domain.lower() in ("example.com", "example.org", "example.net"):
+                            continue  # RFC 2606 占位域名，不是个人信息
                         terms.add(email)
-                        terms.add(email.split("@")[1])
+                        terms.add(domain)
                     terms.update(re.findall(r"\+?\d[\d -]{9,}\d", t))
     allow = set(cfg.get("privacy_allow", []) or [])
     return {t for t in terms if len(t) >= 2 and t not in allow}
