@@ -33,7 +33,7 @@
 | 类别 | 包含 | 说明 |
 |---|---|---|
 | 工作流 | 清单所列：`CLAUDE.md`、`AGENTS.md`、`.bragbook/` 下的版本号、脚本与模板、`.claude/skills/`、`.agents/skills`、`.github/workflows/check.yml`、`.gitignore` | 通过 `/bb-sync` 同步到每个素材库；**不得包含任何个人信息** |
-| 仅上游 | `README.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`LICENSE`、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
+| 仅上游 | `README.md`（上游首页，初始化时被使用者自己的 README 替换）、`README.zh-CN.md`、`BRAGBOOK.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`TRY.md`、`LICENSE`、`docs/`（测试指南与反馈表）、`examples/`、`.bragbook/templates/init/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（图示与源文件） | 不同步；使用者用模板创建仓库时会带上，`bb-setup` 负责删除（`LICENSE` 保留） |
 | 仅使用者 | `.bragbook/config.md`、`data/`、`inbox/`、`memory/`、`mentor/`、使用者自己的 `README.md` | **本仓库中不得出现**，检查脚本会报错 |
 
 **保持简单**：使用者的仓库根目录只放他自己的内容和工具必需的 `CLAUDE.md`、`AGENTS.md`；其他东西一律放进 `.bragbook/`，或者只留在上游。新增文件前先想想：使用者真的需要它在自己的仓库里吗？
@@ -46,6 +46,7 @@
 4. **站在使用者的角度测试**（改动涉及工作流文件时），在临时目录模拟一个素材库：
    - 复制本仓库，删除仅上游文件，复制 `.bragbook/templates/init/` 的内容，填好 `.bragbook/config.md`；
    - 运行 `python3 .bragbook/scripts/bragbook.py readme` 与 `python3 .bragbook/scripts/check.py`。
+   - 涉及记录、生成、试用等行为时，按 [`docs/testing.md`](docs/testing.md) 的测试矩阵手工测相关用例。
    - 涉及同步时，还要模拟**旧版使用者**同步到新分支：使用者同步时运行的是**他们本地的旧版脚本**，新脚本里的修复要等下一次同步才生效。旧脚本做不到的事，写进 `CHANGELOG.md` 的“迁移：”。
 5. **更新日志**：在 `CHANGELOG.md` 的 `## [未发布]` 下按“新增 / 变更 / 修复”写一条（每类一个小标题）。需要使用者手动处理的变化必须附“迁移：”，`bb-sync` 会据此引导使用者。
 6. **提交**：英文 [Conventional Commits](https://www.conventionalcommits.org/)，用法见 [`CLAUDE.md`](CLAUDE.md) 第 10 节。

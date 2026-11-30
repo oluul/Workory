@@ -17,7 +17,7 @@ description: 第一次使用 bragbook 时初始化私有素材库：填写称呼
 
 3. **建立骨架**：把 `.bragbook/templates/init/` 下的文件复制到仓库根目录（`README.md`、`.bragbook/config.md`、`data/`、`memory/`；`inbox/`、`mentor/` 不预先创建，第一次用到时再建），填入上一步的设置；`README.md` 中的 `<用户称呼>` 替换为称呼；各 `data/` 文件的 `updated` 填当天日期。
 
-4. **移除仅属于上游的文件**：`examples/`、`.bragbook/templates/init/`（上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（保留 `LICENSE`）。
+4. **移除仅属于上游的文件**：`README.zh-CN.md`、`examples/`、`.bragbook/templates/init/`（上一步已用完）、`CHANGELOG.md`、`BRAGBOOK.md`、`CONTRIBUTING.md`、`TODOs.md`、`INSTALL.md`、`TRY.md`、`docs/`、`.bragbook/upstream`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/assets/`（保留 `LICENSE`）。
 
 5. **连接上游**：
    - `git remote add upstream https://github.com/<.bragbook/config.md 中的 upstream>.git`（已存在则跳过）；`git fetch upstream`。
