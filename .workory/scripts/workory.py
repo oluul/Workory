@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""bragbook workflow tool: sync with upstream, export contribution patches, privacy scan. Needs only the Python standard library and git.
+"""workory workflow tool: sync with upstream, export contribution patches, privacy scan. Needs only the Python standard library and git.
 
 Usage:
-  python3 .bragbook/scripts/bragbook.py paths [REF]              list workflow files (default: working tree)
-  python3 .bragbook/scripts/bragbook.py export [BASE] [HEAD]     export the diff of workflow paths (default HEAD~1..HEAD)
-  python3 .bragbook/scripts/bragbook.py privacy [FILE|-]         scan a patch / text for personal information (exit 1 on a hit)
-  python3 .bragbook/scripts/bragbook.py sync [--apply] [REF]     three-way merge workflow files from upstream (default upstream/main, preview only)
-  python3 .bragbook/scripts/bragbook.py sync --resolved          after resolving conflicts, verify and update the sync baseline
-  python3 .bragbook/scripts/bragbook.py baseline [--write] [REF] find the upstream commit matching the local workflow, as sync baseline
-  python3 .bragbook/scripts/bragbook.py readme [--check]         refresh the bragbook-maintained part of README
-  python3 .bragbook/scripts/bragbook.py apply-to DIR [BASE] [HEAD]
+  python3 .workory/scripts/workory.py paths [REF]              list workflow files (default: working tree)
+  python3 .workory/scripts/workory.py export [BASE] [HEAD]     export the diff of workflow paths (default HEAD~1..HEAD)
+  python3 .workory/scripts/workory.py privacy [FILE|-]         scan a patch / text for personal information (exit 1 on a hit)
+  python3 .workory/scripts/workory.py sync [--apply] [REF]     three-way merge workflow files from upstream (default upstream/main, preview only)
+  python3 .workory/scripts/workory.py sync --resolved          after resolving conflicts, verify and update the sync baseline
+  python3 .workory/scripts/workory.py baseline [--write] [REF] find the upstream commit matching the local workflow, as sync baseline
+  python3 .workory/scripts/workory.py readme [--check]         refresh the workory-maintained part of README
+  python3 .workory/scripts/workory.py apply-to DIR [BASE] [HEAD]
                                                        three-way merge this repo's BASE..HEAD workflow changes into upstream clone DIR
 """
 import os, re, subprocess, sys
 
 # The repo the script lives in (not the current directory), so privacy terms always come from this repo
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # two levels above .bragbook/scripts/
-MANIFEST = ".bragbook/workflow-paths"
-CONFIG = ".bragbook/config.md"
-LEGACY_CONFIG = "bragbook.config.md"  # location before 0.2.0
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # two levels above .workory/scripts/
+MANIFEST = ".workory/workflow-paths"
+CONFIG = ".workory/config.md"
+LEGACY_CONFIG = "workory.config.md"  # location before 0.2.0
 INSTANCE_ONLY = ["data/", "inbox/", "memory/", "mentor/", CONFIG, LEGACY_CONFIG]
-VERSION_PATHS = [".bragbook/VERSION", "VERSION"]
+VERSION_PATHS = [".workory/VERSION", "VERSION"]
 
 
 def config_path(root=None):
@@ -287,7 +287,7 @@ def blob_bytes(blob):
     return git("cat-file", "-p", blob, binary=True).stdout if blob else None
 
 
-PENDING = os.path.join(ROOT, ".git", "bragbook-sync", "pending")
+PENDING = os.path.join(ROOT, ".git", "workory-sync", "pending")
 
 
 def find_baseline(ref):
@@ -337,7 +337,7 @@ def cmd_sync_resolved():
     write_config({"upstream_synced": sha, "workflow_version": version})
     git("add", "--", config_path())
     os.remove(PENDING)
-    print(f"Conflicts resolved; sync baseline updated to {sha[:7]} (version {version}). Run python3 .bragbook/scripts/check.py, then commit.")
+    print(f"Conflicts resolved; sync baseline updated to {sha[:7]} (version {version}). Run python3 .workory/scripts/check.py, then commit.")
 
 
 def cmd_sync(args):
@@ -399,7 +399,7 @@ def cmd_sync(args):
         # both sides changed
         if o and t and b and o[0] == t[0] == "100644":
             if apply:
-                tmp = os.path.join(ROOT, ".git", "bragbook-sync")
+                tmp = os.path.join(ROOT, ".git", "workory-sync")
                 os.makedirs(tmp, exist_ok=True)
                 fb, ft = os.path.join(tmp, "base"), os.path.join(tmp, "theirs")
                 open(fb, "wb").write(blob_bytes(b[1]))
@@ -435,7 +435,7 @@ def cmd_sync(args):
         sys.exit(2)
     write_config({"upstream_synced": theirs_sha, "workflow_version": version})
     git("add", "--", config_path())
-    print(f"\nSynced and updated {config_path()}. Run python3 .bragbook/scripts/check.py, then commit.")
+    print(f"\nSynced and updated {config_path()}. Run python3 .workory/scripts/check.py, then commit.")
 
 
 def print_report(k, v, notes):
@@ -452,7 +452,7 @@ def cmd_apply_to(args):
     base, head = workflow_files(base_ref, patterns), workflow_files(head_ref, patterns)
     report = {"Updated": [], "Added": [], "Removed": [], "Merged": [], "Already upstream": [], "Conflicts": []}
     notes = {}
-    tmp = os.path.join(ROOT, ".git", "bragbook-contrib")
+    tmp = os.path.join(ROOT, ".git", "workory-contrib")
     os.makedirs(tmp, exist_ok=True)
     for path in sorted(set(base) | set(head)):
         b, h = base.get(path), head.get(path)
@@ -510,11 +510,11 @@ def cmd_apply_to(args):
     print(f"\nApplied and staged in {dest}. Run the check there, then privacy-scan git diff --cached.")
 
 
-README_BEGIN = "<!-- bragbook:begin generated by python3 .bragbook/scripts/bragbook.py readme; do not edit by hand -->"
-README_END = "<!-- bragbook:end -->"
-README_TEMPLATE = ".bragbook/templates/readme/managed.md"
-README_TEMPLATE_ZH = ".bragbook/templates/readme/managed.zh-CN.md"
-README_BEGIN_RE = re.compile(r"<!-- bragbook:begin[^>]*-->")
+README_BEGIN = "<!-- workory:begin generated by python3 .workory/scripts/workory.py readme; do not edit by hand -->"
+README_END = "<!-- workory:end -->"
+README_TEMPLATE = ".workory/templates/readme/managed.md"
+README_TEMPLATE_ZH = ".workory/templates/readme/managed.zh-CN.md"
+README_BEGIN_RE = re.compile(r"<!-- workory:begin[^>]*-->")
 
 
 def render_readme(root=ROOT):
@@ -532,7 +532,7 @@ def render_readme(root=ROOT):
     version_files = [os.path.join(root, p) for p in VERSION_PATHS if os.path.exists(os.path.join(root, p))]
     values = {
         "version": open(version_files[0], encoding="utf-8").read().strip() if version_files else "",
-        "upstream": cfg.get("upstream") or "oluul/bragbook",
+        "upstream": cfg.get("upstream") or "oluul/Workory",
         "owner_name": cfg.get("owner_name") or "",
         "synced": cfg.get("upstream_synced") or "main",
     }
@@ -551,7 +551,7 @@ def cmd_readme(args):
         sys.exit(f"README.md has no maintained-section markers ({README_BEGIN} … {README_END}), or {README_TEMPLATE} is missing.")
     current, expected = r
     if "--check" in args:
-        print("README is up to date ✅" if current == expected else "README needs a refresh: run python3 .bragbook/scripts/bragbook.py readme")
+        print("README is up to date ✅" if current == expected else "README needs a refresh: run python3 .workory/scripts/workory.py readme")
         sys.exit(0 if current == expected else 1)
     if current == expected:
         print("README is up to date ✅")

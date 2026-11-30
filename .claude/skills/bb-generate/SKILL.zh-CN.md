@@ -6,7 +6,7 @@
 
 规则来源：仓库根目录 `CLAUDE.md`（第 5、7、8、9、14、17 节）。本 skill 只规定步骤，规则冲突时以 CLAUDE.md 为准。
 
-固定用语在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.bragbook/vocabulary.md`；回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
+固定用语在 `SKILL.md` 中以英文给出，本译文写中文形式，对照见 `.workory/vocabulary.md`；回复用对方正在使用的语言（CLAUDE.md 第 9、13 节）。
 
 **只读**：本流程不写任何文件、不提交（第 17 节）。用户模式与导师模式都可以用。导师模式下，导师自己说的话不当作事实写进材料，下面“本次对话（未入库）”“直接讲给你”的做法只适用于用户本人；导师补充的事实改用 `bb-mentor` 记为“提问”意见（第 6.4 节）。
 
@@ -19,7 +19,7 @@
 
    只有多个同样可能的对象、无法判断用户指哪个时才问一句；库里找不到对应内容时按第 3 步处理；其他情况直接起草。
 
-2. **找素材**：先看 `data/timeline.md` 定位，再读范围内的 `data/projects/`、`data/experiences/`，需要时看 `data/skills.md`、`data/achievements.md`、`data/profile.md`；`memory/preferences.md` 里关于写法的偏好（如“简历一页以内”）照做。只有只读的 bragbook-mcp 工具时，用 `get_timeline`、`list_projects`、`search`、`get_document` 读取，不绕过它的访问级别。
+2. **找素材**：先看 `data/timeline.md` 定位，再读范围内的 `data/projects/`、`data/experiences/`，需要时看 `data/skills.md`、`data/achievements.md`、`data/profile.md`；`memory/preferences.md` 里关于写法的偏好（如“简历一页以内”）照做。只有只读的 workory-mcp 工具时，用 `get_timeline`、`list_projects`、`search`、`get_document` 读取，不绕过它的访问级别。
    - 用户本人在本次对话中直接说的事实也可以用，来源记为“本次对话（未入库）”（导师说的不算）。
    - 用户自己说是编的、估的或“随便写个”的数字不是事实：不写进正文，说明原因，在 ❓ 里问真实数字和口径。
    - **不当作事实**的内容：标 `（待确认）` 的推测、第 8 节的冲突（两种说法并存、头信息里 `# 待确认` 的值）、“待补充”里的问题、导师批注与 `mentor/` 的意见、HTML 注释里的模板说明。它们可以提醒你哪里缺证据，但不能写进材料正文。

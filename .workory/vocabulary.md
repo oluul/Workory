@@ -1,17 +1,17 @@
-# bragbook vocabulary (en ↔ zh-CN)
+# workory vocabulary (en ↔ zh-CN)
 
-The single source of every fixed string in bragbook: template headings, inline markers, mentor comment tokens, reply markers, the session title and common trigger phrases. `CLAUDE.md` and the skills show the English form and point here.
+The single source of every fixed string in workory: template headings, inline markers, mentor comment tokens, reply markers, the session title and common trigger phrases. `CLAUDE.md` and the skills show the English form and point here.
 
-- **What goes into files** (headings, markers, mentor tokens, reply lines in comments) uses the library's language: `language` in `.bragbook/config.md` (`en` or `zh-CN`; missing means `zh-CN`).
+- **What goes into files** (headings, markers, mentor tokens, reply lines in comments) uses the library's language: `language` in `.workory/config.md` (`en` or `zh-CN`; missing means `zh-CN`).
 - **What goes into replies** (reply markers and labels, questions to the person) uses the language the person is currently speaking.
 - When updating an existing mentor comment, keep the language its header already uses.
-- Never translated: front-matter keys and values (`visibility: private | public-ok | ask`, `present`, `personal`), anchors `{#d-…}` / `{#r-…}`, `[!mentor]`, IDs `M-YYYYMMDD-NN`, the ` · ` separator, `<!-- private -->` / `<!-- /private -->`, dates (including ranges such as `2021-07 ~ present`), inbox sections `## YYYY-MM-DD`, `/bb-*` commands, commit messages and footers (`Mentor:`, `Refs:`), and the handoff tokens `bragbook handoff`, `FACTS I STATED`, `DRAFT`, `MISSING EVIDENCE`.
+- Never translated: front-matter keys and values (`visibility: private | public-ok | ask`, `present`, `personal`), anchors `{#d-…}` / `{#r-…}`, `[!mentor]`, IDs `M-YYYYMMDD-NN`, the ` · ` separator, `<!-- private -->` / `<!-- /private -->`, dates (including ranges such as `2021-07 ~ present`), inbox sections `## YYYY-MM-DD`, `/bb-*` commands, commit messages and footers (`Mentor:`, `Refs:`), and the handoff tokens `workory handoff`, `FACTS I STATED`, `DRAFT`, `MISSING EVIDENCE`.
 - English headings and labels use sentence case and an ASCII colon (`Reason: …`); Chinese uses a full-width colon (`理由：…`).
 - Headings marked **[MCP]** or **[check.py]** are parsed by tools; never rename them.
 
 ## 1. Template headings
 
-### 1.1 Project (`.bragbook/templates/project.md`)
+### 1.1 Project (`.workory/templates/project.md`)
 
 | en | zh-CN |
 |---|---|
@@ -38,7 +38,7 @@ Decision bullets:
 | Reason | 理由 |
 | In hindsight | 事后看 |
 
-### 1.2 Experience (`.bragbook/templates/experience.md`)
+### 1.2 Experience (`.workory/templates/experience.md`)
 
 | en | zh-CN |
 |---|---|
@@ -51,7 +51,7 @@ Decision bullets:
 | Reflection | 收获与反思 |
 | Open questions | 待补充 |
 
-### 1.3 Mentor review (`.bragbook/templates/mentor-review.md`)
+### 1.3 Mentor review (`.workory/templates/mentor-review.md`)
 
 | en | zh-CN |
 |---|---|
@@ -62,7 +62,7 @@ Decision bullets:
 | Overall review / Review of one experience (example `topic`) | 整体审阅 / 某段经历审阅 |
 | `- M-… → data/…/x.md "Heading"` (list line) | `- M-… → data/…/x.md「小标题」` |
 
-### 1.4 Inbox (`.bragbook/templates/inbox.md`)
+### 1.4 Inbox (`.workory/templates/inbox.md`)
 
 | en | zh-CN |
 |---|---|
@@ -99,7 +99,7 @@ Decision bullets:
 | | Recording and organizing / Language / Privacy / Mentor-related wording / Resume and website style | 记录与整理 / 语言 / 隐私 / 与导师相关的表述 / 简历与网站风格 |
 | `README.md` | `<owner_name>'s career library` | `<用户称呼>的职业素材库` |
 
-### 1.6 README guide (`.bragbook/templates/readme/managed.md`)
+### 1.6 README guide (`.workory/templates/readme/managed.md`)
 
 | en | zh-CN |
 |---|---|
@@ -179,10 +179,10 @@ Decision bullets:
 
 | en | zh-CN |
 |---|---|
-| `BragBook · <owner_name>'s career library` | `BragBook · <用户称呼>的职业数据源` |
+| `Workory · <owner_name>'s career library` | `Workory · <用户称呼>的职业数据源` |
 | ` · <topic>` (once the topic is clear) | ` · <主题>` |
 | ` · mentor <name>` (mentor mode) | ` · 导师<导师名>` |
-| e.g. `BragBook · Robin Vale's career library · Payment reconciliation` | 例：`BragBook · 林舟的职业数据源 · 支付对账项目` |
+| e.g. `Workory · Robin Vale's career library · Payment reconciliation` | 例：`Workory · 林舟的职业数据源 · 支付对账项目` |
 
 ## 6. Trigger phrases (what people say)
 

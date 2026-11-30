@@ -36,7 +36,7 @@ No invented metrics: only what the user said, the latency result credited to the
 
 ## Try in 2 minutes
 
-Copy the full prompt in **[TRY.md](TRY.md)**, paste it into a new AI chat and describe one piece of your work. Answer or skip the follow-up questions to get a draft, your stated facts and missing evidence. The trial in an ordinary chat does not write to your career library. When you want to save, ask for a `bragbook handoff`, then paste it into an agent working in your private library and confirm the facts. Avoid confidential details; check your AI provider’s policies. Two minutes is the aim, not a guarantee: it depends on the model and your input.
+Copy the full prompt in **[TRY.md](TRY.md)**, paste it into a new AI chat and describe one piece of your work. Answer or skip the follow-up questions to get a draft, your stated facts and missing evidence. The trial in an ordinary chat does not write to your career library. When you want to save, ask for a `workory handoff`, then paste it into an agent working in your private library and confirm the facts. Avoid confidential details; check your AI provider’s policies. Two minutes is the aim, not a guarantee: it depends on the model and your input.
 
 ## What you can do
 
@@ -44,7 +44,7 @@ Copy the full prompt in **[TRY.md](TRY.md)**, paste it into a new AI chat and de
 |---|---|
 | "Note this down: …" | **Quick capture**: one draft, one confirmation, saved; missing details stay as open questions |
 | "Interview me about project X" | **Interview**: one question at a time on contribution, decisions, challenges, impact and evidence |
-| "Import my old resume" / paste a `bragbook handoff` block from TRY | **Import**: only the facts are taken, shown once for confirmation, re-imports merge |
+| "Import my old resume" / paste a `workory handoff` block from TRY | **Import**: only the facts are taken, shown once for confirmation, re-imports merge |
 | "Write resume bullets for project X" | **Resume bullets**: 1–3 bullets from confirmed facts, each claim with its source |
 | "Write my self-review for this year" | **Performance self-review** for one project or a time range |
 | "What's still missing?" | **Gap check**: lists missing details, each with a question you can answer |
@@ -60,7 +60,7 @@ Generated text appears only in the chat; nothing is written to your records unti
 3. **Generate**: it writes resume bullets or a performance self-review from the facts you confirmed, citing where each claim comes from.
 4. **Remember**: confirmed facts are saved as Markdown in your own private Git repository, ready to reuse next time.
 
-Your AI assistant does the work, a private GitHub repository is your career library, and Workory is the assistant's handbook ([diagram in the guide](BRAGBOOK.md#at-a-glance)).
+Your AI assistant does the work, a private GitHub repository is your career library, and Workory is the assistant's handbook ([diagram in the guide](workory.md#at-a-glance)).
 
 ## Why Workory
 
@@ -125,14 +125,14 @@ To keep a long-term record, set up your own private career library ([INSTALL.md]
 Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
 
 ```text
-Workory: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
+Workory: please follow https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md to set up my career data source.
 ```
 
 It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; during setup you choose whether your library is stored in English or Chinese.
 
 ### On the web: nothing to install
 
-1. Open [create a repository from the template](https://github.com/new?template_name=bragbook&template_owner=oluul), set visibility to **Private**, and click **Create repository**.
+1. Open [create a repository from the template](https://github.com/new?template_name=Workory&template_owner=oluul), set visibility to **Private**, and click **Create repository**.
    > ⚠️ Don't fork: a fork of a public repository is public too.
 2. Open Claude Code on the web (<https://claude.ai/code>) and pick the new repository.
 3. Say "set up": the assistant confirms your library's language (English or Chinese), asks what to call you and creates the folders.
@@ -153,28 +153,28 @@ Once set up, start describing your work, or say "I have an old resume, import it
 - Your employer's confidentiality rules still apply. The assistant marks likely-sensitive content (internal figures, client names, colleagues' names) as private, but you decide what is safe to record.
 - Everything defaults to private (`visibility: private`); you decide item by item what can be made public later.
 
-Why it's built this way: see [the guide](BRAGBOOK.md#9-why-its-built-this-way).
+Why it's built this way: see [the guide](workory.md#9-why-its-built-this-way).
 
 ## Advanced
 
 <details>
 <summary><b>Mentor review</b></summary>
 
-A mentor or career coach you invite to your private repository opens a session with "I'm mentor <name>" (in English or Chinese). The assistant gives them an overview, and they read your records and leave comments next to the text: questions, suggestions, rewrites, notes. Comments are never deleted, and your records change only after you accept. Say "show me my mentor's comments" to go through them one by one. Details: [the guide, section 5](BRAGBOOK.md#5-for-mentors).
+A mentor or career coach you invite to your private repository opens a session with "I'm mentor <name>" (in English or Chinese). The assistant gives them an overview, and they read your records and leave comments next to the text: questions, suggestions, rewrites, notes. Comments are never deleted, and your records change only after you accept. Say "show me my mentor's comments" to go through them one by one. Details: [the guide, section 5](workory.md#5-for-mentors).
 
 </details>
 
 <details>
 <summary><b>Sync: get new Workory versions</b></summary>
 
-Send `/bb-sync` as its own message to get new Workory versions while keeping your own rule edits; any conflict is put to you one at a time. `/bb-workflow` changes the rules in your library, and `/bb-contribute` shares a general improvement back as a pull request. Only Workory's own files are synced or shared; your records stay in your repository. Details: [the guide, section 7](BRAGBOOK.md#7-updating-and-sharing-improvements).
+Send `/bb-sync` as its own message to get new Workory versions while keeping your own rule edits; any conflict is put to you one at a time. `/bb-workflow` changes the rules in your library, and `/bb-contribute` shares a general improvement back as a pull request. Only Workory's own files are synced or shared; your records stay in your repository. Details: [the guide, section 7](workory.md#7-updating-and-sharing-improvements).
 
 </details>
 
 <details>
 <summary><b>Commands</b></summary>
 
-Plain language works; type a command when you want to be explicit. `bb` is the legacy command prefix from bragbook.
+Plain language works; type a command when you want to be explicit. `bb` is the command prefix.
 
 | Command | Purpose |
 |---|---|
@@ -187,15 +187,15 @@ Plain language works; type a command when you want to be explicit. `bb` is the l
 </details>
 
 <details>
-<summary><b>Let other AI tools read your library (bragbook-mcp)</b></summary>
+<summary><b>Let other AI tools read your library (workory-mcp)</b></summary>
 
-[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) is a companion read-only MCP[^mcp] server. It lets Claude Desktop, Cursor and similar tools query your records (timeline, projects, full-text search) straight from GitHub, without copying files into the chat; it never changes your repository. Run `npx bragbook-mcp setup` once in a terminal, log in with GitHub, choose your library and an access level (`full` for everything, `public` for `public-ok` content only), then paste the configuration it prints into your AI tool. Details: [the guide, section 6](BRAGBOOK.md#6-letting-other-ai-tools-read-it-bragbook-mcp).
+The planned read-only companion, workory-mcp, is not yet published under its new name. Setup instructions will be added after release. See [the guide](workory.md#6-letting-other-ai-tools-read-it-workory-mcp).
 
 </details>
 
 ## Docs
 
-- [BRAGBOOK.md](BRAGBOOK.md): the full user guide: diagrams, what's in the repository, what to say, mentors, MCP, updates, your library's language.
+- [workory.md](workory.md): the full user guide: diagrams, what's in the repository, what to say, mentors, MCP, updates, your library's language.
 - Examples: [examples/en/](examples/en/README.md), a fictional sample library in English, with the [before / after walkthrough](examples/en/before-after.md); a Chinese sample with a different fictional person in [examples/zh-CN/](examples/zh-CN/README.md).
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute and how the workflow files, sync and contribution work.
 - Roadmap: [TODOs.md](TODOs.md). Version history: [CHANGELOG.md](CHANGELOG.md).

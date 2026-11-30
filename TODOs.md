@@ -1,6 +1,6 @@
 # TODOs
 
-What's planned next for bragbook. This file exists only in the upstream repository; it is deleted when users initialize their own career library. To help with any item, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+What's planned next for workory. This file exists only in the upstream repository; it is deleted when users initialize their own career library. To help with any item, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## 1. Resumes tailored to a job description
 
@@ -26,7 +26,7 @@ Already in place: `bb-generate` turns material into resume bullets and performan
 
 ## 5. Claude Code plugin
 
-- Package the skills as a Claude Code plugin, so commands can look like `/bragbook:record` and installing and upgrading is easier.
+- Package the skills as a Claude Code plugin, so commands can look like `/workory:record` and installing and upgrading is easier.
 - A plugin only works in Claude Code, not other AI tools, so the template repository stays the main path and the plugin is optional.
 
 ## 6. Project page and evidence

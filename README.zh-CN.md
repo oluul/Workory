@@ -36,7 +36,7 @@
 
 ## 两分钟试用
 
-按 **[免安装试用](TRY.zh-CN.md)** 的说明复制完整提示词，粘贴到新 AI 对话，讲一件你做过的事。回答或跳过追问，即可获得草稿、你说过的事实和缺失证据。普通聊天中的试用不会写入职业素材库；想保存时索取 `bragbook handoff`，粘贴给在私有素材库中工作的助手并确认事实。避免输入保密细节，也请查看 AI 服务商的数据政策。两分钟是目标，不是保证：取决于模型和输入。
+按 **[免安装试用](TRY.zh-CN.md)** 的说明复制完整提示词，粘贴到新 AI 对话，讲一件你做过的事。回答或跳过追问，即可获得草稿、你说过的事实和缺失证据。普通聊天中的试用不会写入职业素材库；想保存时索取 `workory handoff`，粘贴给在私有素材库中工作的助手并确认事实。避免输入保密细节，也请查看 AI 服务商的数据政策。两分钟是目标，不是保证：取决于模型和输入。
 
 ## 能做什么
 
@@ -44,7 +44,7 @@
 |---|---|
 | 「帮我记一下：……」 | **快速记录**：一份草稿、确认一次就保存；缺的细节留作待补充问题 |
 | 「采访我关于某某项目」 | **访谈**：一次一个问题，问贡献、决策、难点、影响和证据 |
-| 「我有一份旧简历，帮我导入」/ 粘贴试用得到的 `bragbook handoff` 交接块 | **导入**：只取事实，确认一次再写入，重复导入只合并新的部分 |
+| 「我有一份旧简历，帮我导入」/ 粘贴试用得到的 `workory handoff` 交接块 | **导入**：只取事实，确认一次再写入，重复导入只合并新的部分 |
 | 「把某某项目写成简历要点」 | **简历要点**：用已确认的事实写 1～3 条，每条说法注明来源 |
 | 「帮我写今年的绩效自评」 | **绩效自评**：单个项目或一个时间范围 |
 | 「还差哪些？」 | **查缺**：列出还缺的信息，每条附一个可以直接回答的问题 |
@@ -60,7 +60,7 @@
 3. **写（Generate）**：用你确认过的事实写简历要点或绩效自评，每条说法注明出处。
 4. **记（Remember）**：确认后的事实以 Markdown 存进你自己的私有 Git 仓库，下次直接用。
 
-AI 助手负责干活，GitHub 上的私有仓库是你的素材库，Workory 是助手的工作手册（[使用说明里的图示](BRAGBOOK.zh-CN.md#一图看懂)）。
+AI 助手负责干活，GitHub 上的私有仓库是你的素材库，Workory 是助手的工作手册（[使用说明里的图示](workory.zh-CN.md#一图看懂)）。
 
 ## 为什么用 Workory
 
@@ -125,14 +125,14 @@ Workory 不替代下面这些工具，它更像是它们的“素材底稿”。
 在电脑上打开 AI 编程助手（Claude Code、Codex 等），把这句话发给它：
 
 ```text
-Workory：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。
+Workory：请按 https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md 的说明，帮我建好我的职业数据源。
 ```
 
 剩下的它来办：检查环境、在你的 GitHub 账号下建一个**私有**仓库、完成初始化。你只需要做三件事：还没登录 GitHub 的话，按提示在浏览器里点一下授权；确认账号和仓库名；回答几个问题（比如怎么称呼你）。助手会用你的语言回复；素材库用中文还是英文保存，初始化时由你选定。
 
 ### 网页版：什么都不用装
 
-1. 打开 [从模板新建仓库](https://github.com/new?template_name=bragbook&template_owner=oluul)，可见性选 **Private**，点 **Create repository**。
+1. 打开 [从模板新建仓库](https://github.com/new?template_name=Workory&template_owner=oluul)，可见性选 **Private**，点 **Create repository**。
    > ⚠️ 不要直接 fork：公开仓库的 fork 也是公开的。
 2. 打开网页版 Claude Code（<https://claude.ai/code>），选中刚建的仓库。
 3. 说「初始化」：助手会先确认素材库用中文还是英文，再问你的称呼，建好目录。
@@ -153,28 +153,28 @@ Workory：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.m
 - 公司的保密要求依然适用。助手会把可能敏感的内容（内部数字、客户名称、同事姓名等）标为不公开，但哪些能记，由你判断。
 - 一切默认不公开（`visibility: private`）；以后哪些内容可以公开，由你逐条决定。
 
-为什么这样设计：见[使用说明](BRAGBOOK.zh-CN.md#九为什么这样设计)。
+为什么这样设计：见[使用说明](workory.zh-CN.md#九为什么这样设计)。
 
 ## 进阶
 
 <details>
 <summary><b>导师审阅</b></summary>
 
-你邀请进私有仓库的导师或职业教练，会话开头说「我是导师 + 名字」（中英文都可以）。助手先给导师一份概览，导师阅读档案、在原文旁留意见：提问、建议、建议改为、注意。意见永不删除，档案只在你采纳后才改。说「看看导师的意见」就能逐条处理。详见[使用说明第五节](BRAGBOOK.zh-CN.md#五给导师)。
+你邀请进私有仓库的导师或职业教练，会话开头说「我是导师 + 名字」（中英文都可以）。助手先给导师一份概览，导师阅读档案、在原文旁留意见：提问、建议、建议改为、注意。意见永不删除，档案只在你采纳后才改。说「看看导师的意见」就能逐条处理。详见[使用说明第五节](workory.zh-CN.md#五给导师)。
 
 </details>
 
 <details>
 <summary><b>同步：获取 Workory 新版本</b></summary>
 
-单独发一条 `/bb-sync`，即可获取 Workory 的新版本，同时保留你对规则的修改；有冲突会逐个问你。`/bb-workflow` 用来修改你素材库里的规则，`/bb-contribute` 把通用的改进以 PR 贡献回上游。只有 Workory 自己的文件会被同步或分享，你的资料始终留在你的仓库里。详见[使用说明第七节](BRAGBOOK.zh-CN.md#七升级与分享改进)。
+单独发一条 `/bb-sync`，即可获取 Workory 的新版本，同时保留你对规则的修改；有冲突会逐个问你。`/bb-workflow` 用来修改你素材库里的规则，`/bb-contribute` 把通用的改进以 PR 贡献回上游。只有 Workory 自己的文件会被同步或分享，你的资料始终留在你的仓库里。详见[使用说明第七节](workory.zh-CN.md#七升级与分享改进)。
 
 </details>
 
 <details>
 <summary><b>命令列表</b></summary>
 
-直接说话就能用；想更明确时可以输入命令。前缀 `bb` 沿用原名称 bragbook 的命令。
+直接说话就能用；想更明确时可以输入命令。命令前缀为 `bb`。
 
 | 命令 | 用途 |
 |---|---|
@@ -187,15 +187,15 @@ Workory：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.m
 </details>
 
 <details>
-<summary><b>让其他 AI 读取你的资料（bragbook-mcp）</b></summary>
+<summary><b>让其他 AI 读取你的资料（workory-mcp）</b></summary>
 
-[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) 是配套的只读 MCP[^mcp] 服务。它让 Claude Desktop、Cursor 等工具直接从 GitHub 查询你的档案（时间线、项目、全文搜索），不用把文件复制进对话，也不会改动你的仓库。在终端运行一次 `npx bragbook-mcp setup`，用 GitHub 登录，选择素材库和访问级别（`full` 为全部内容，`public` 只含 `public-ok` 的内容），再把它给出的配置粘贴到 AI 工具里。详见[使用说明第六节](BRAGBOOK.zh-CN.md#六让其他-ai-读取bragbook-mcp)。
+计划中的只读配套服务 workory-mcp 尚未以新名称发布；发布后再提供安装说明。详见[使用说明第六节](workory.zh-CN.md#六让其他-ai-读取workory-mcp)。
 
 </details>
 
 ## 文档
 
-- [BRAGBOOK.zh-CN.md](BRAGBOOK.zh-CN.md)：完整使用说明：图示、仓库里有什么、可以怎么说、导师、MCP、升级、素材库的语言。
+- [workory.zh-CN.md](workory.zh-CN.md)：完整使用说明：图示、仓库里有什么、可以怎么说、导师、MCP、升级、素材库的语言。
 - 示例：[examples/zh-CN/](examples/zh-CN/README.md)，一个虚构人物的中文示例素材库，附[前后对比演示](examples/zh-CN/before-after.md)；另一位虚构人物的英文示例见 [examples/en/](examples/en/README.md)。
 - [CONTRIBUTING.md](CONTRIBUTING.md)：参与贡献，以及工作流文件、同步与贡献的工作原理。
 - 后续计划：[TODOs.md](TODOs.md)。版本变化：[CHANGELOG.md](CHANGELOG.md)。

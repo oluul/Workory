@@ -1,12 +1,12 @@
 # Workory 使用说明
 
-[English](BRAGBOOK.md) · **简体中文**
+[English](workory.md) · **简体中文**
 
 Workory 是一套用 AI 助手维护**私有职业素材库**的工作流：用户口述经历，助手整理成结构化 Markdown；职业导师阅读、提问、留意见；随时可以据此生成简历要点和绩效自评，将来还会生成完整简历和个人网站。
 
 每个素材库的 `README.md` 是一页上手手册（快速上手、命令、规则速览、给导师、FAQ），由 Workory 自动维护；本文件是更完整的参考。
 
-本文件只在 Workory 上游维护，不会复制到各素材库；各素材库的 README 以 ↗ 链接指向与其版本一致的这份说明。规则全文见 [`CLAUDE.md`](CLAUDE.md)（英文，所有素材库共用一份），固定词的中英对照见 [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md)，素材库的语言见第八节，个人设置见各素材库的 `.bragbook/config.md`。
+本文件只在 Workory 上游维护，不会复制到各素材库；各素材库的 README 以 ↗ 链接指向与其版本一致的这份说明。规则全文见 [`CLAUDE.md`](CLAUDE.md)（英文，所有素材库共用一份），固定词的中英对照见 [`.workory/vocabulary.md`](.workory/vocabulary.md)，素材库的语言见第八节，个人设置见各素材库的 `.workory/config.md`。
 
 ---
 
@@ -41,18 +41,18 @@ inbox/         每次记录的整理稿
 memory/        你的偏好（不是简历内容）
 mentor/        导师的意见
 CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工具
-.bragbook/     Workory 的脚本、模板（中英各一份）、中英对照表和个人配置，平时不用打开
+.workory/     Workory 的脚本、模板（中英各一份）、中英对照表和个人配置，平时不用打开
 ```
 
 文件头部的 `visibility` 表示能否对外公开：`private` 不公开（默认），`public-ok` 可公开，`ask` 待定。正文里用 `<!-- private: 说明 -->` … `<!-- /private -->` 包住的段落同样不公开。
 
 ## 二、开始使用
 
-**一句话安装**：在电脑上的 AI 编程助手（Claude Code、Codex 等）里发送「Workory：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。」助手会按 [`INSTALL.md`](INSTALL.md) 建好私有仓库并完成初始化，你只需要登录 GitHub、确认和回答几个问题。
+**一句话安装**：在电脑上的 AI 编程助手（Claude Code、Codex 等）里发送「Workory：请按 https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md 的说明，帮我建好我的职业数据源。」助手会按 [`INSTALL.md`](INSTALL.md) 建好私有仓库并完成初始化，你只需要登录 GitHub、确认和回答几个问题。
 
 **手动安装**（例如只用网页版）：
 
-1. 打开 [Workory](https://github.com/oluul/bragbook) 仓库，点击 **Use this template**，创建一个**私有**仓库。（不要直接 fork：公开仓库的 fork 也是公开的。）
+1. 打开 [Workory](https://github.com/oluul/Workory) 仓库，点击 **Use this template**，创建一个**私有**仓库。（不要直接 fork：公开仓库的 fork 也是公开的。）
 2. 用 AI 助手打开新仓库，说「初始化」（或 “set up”）。助手会先和你确认素材库用中文还是英文，再问你的称呼，建好目录，连接 Workory。
 3. 开始讲你的经历，或者说「我有一份旧简历，帮我导入」。
 
@@ -81,7 +81,7 @@ CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工�
 
 每次助手都会先把整理好的内容给你看，你说「确认」才保存，并告诉你哪些信息没有记录、为什么。
 
-**命令**（可选，前缀 `bb` 沿用原名称 bragbook）：`/bb-record` 记录与访谈 · `/bb-gaps` 查缺 · `/bb-generate` 生成简历要点与绩效自评 · `/bb-mentor-feedback` 处理导师意见。
+**命令**（可选，命令前缀为 `bb`）：`/bb-record` 记录与访谈 · `/bb-gaps` 查缺 · `/bb-generate` 生成简历要点与绩效自评 · `/bb-mentor-feedback` 处理导师意见。
 
 **高级**：`/bb-workflow` 修改规则 · `/bb-sync` 获取新版本 · `/bb-contribute` 分享你的改进。这三个命令必须单独发一条以命令开头的消息，聊天时不会被误触发。
 
@@ -101,26 +101,21 @@ CLAUDE.md      给 AI 助手的规则（英文）；AGENTS.md 给其他 AI 工�
 
 类型有 提问 / 建议 / 建议改为 / 注意；状态有 待处理 / 已采纳 / 部分采纳 / 未采纳 / 已回复。英文素材库里对应写作 `question` / `suggestion` / `rewrite` / `note` 和 `pending` / `accepted` / `partial` / `declined` / `answered`；意见可以用您习惯的语言写，批注头跟随素材库的语言。用户处理后会在下面追加回复，意见本身不会被删除。您提到的事实性信息（如“他其实带过人”）会记成一条提问，由用户确认。
 
-## 六、让其他 AI 读取（bragbook-mcp）
+## 六、让其他 AI 读取（workory-mcp）
 
-想让 Claude Desktop、Cursor 或简历工具查询你的资料时，可以用配套的只读服务 [bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp)：
-
-1. 在电脑终端运行 `npx bragbook-mcp setup`：用 GitHub 登录，选择你的素材库，选择访问级别（`full` 全部内容 / `public` 只含 `public-ok`）。
-2. 把它给出的配置粘贴到 AI 工具里。
-
-它只读 `data/` 下的档案；`inbox/`、`memory/`、`mentor/` 和导师批注永远不会被读到。`public` 级别下，私密段落和指向不公开档案的链接也会被去掉。给别人或第三方工具用时，只给 `public`，不要给仓库权限。
+只读配套服务 workory-mcp 尚未以新名称发布，发布后将补充安装及访问说明。
 
 ## 七、升级与分享改进
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sync-dark.svg"><img src=".github/assets/sync.svg" alt="获取新版本与分享改进" width="860"></picture></p>
 
-- 只有 Workory 自己的文件会被同步或分享（清单见 `.bragbook/workflow-paths`）；你的资料、偏好、导师意见永远留在你的私有仓库里。
+- 只有 Workory 自己的文件会被同步或分享（清单见 `.workory/workflow-paths`）；你的资料、偏好、导师意见永远留在你的私有仓库里。
 - 同步会保留你对规则的本地修改，有冲突会逐个问你。
 
 ## 八、素材库的语言
 
-- **初始化时选定**：`en`（英文）或 `zh-CN`（中文），写在 `.bragbook/config.md` 的 `language` 里。没有这一项按 `zh-CN` 处理，所以 0.3.0 之前建的中文素材库什么都不用改。之后不提供切换命令。
-- **档案按素材库的语言写**：小标题、标记、导师意见的类型和状态都用这种语言。模板中英各一份：英文 `X.md`，中文 `X.zh-CN.md`（如 `.bragbook/templates/project.zh-CN.md`）；初始化骨架分别是 `init/` 和 `init.zh-CN/`。全部固定词的中英对照见 [`.bragbook/vocabulary.md`](.bragbook/vocabulary.md)。
+- **初始化时选定**：`en`（英文）或 `zh-CN`（中文），写在 `.workory/config.md` 的 `language` 里。没有这一项按 `zh-CN` 处理，所以 0.3.0 之前建的中文素材库什么都不用改。之后不提供切换命令。
+- **档案按素材库的语言写**：小标题、标记、导师意见的类型和状态都用这种语言。模板中英各一份：英文 `X.md`，中文 `X.zh-CN.md`（如 `.workory/templates/project.zh-CN.md`）；初始化骨架分别是 `init/` 和 `init.zh-CN/`。全部固定词的中英对照见 [`.workory/vocabulary.md`](.workory/vocabulary.md)。
 - **规则和命令只有一份，用英文写**：`CLAUDE.md`、`AGENTS.md` 和各 skill 的 `SKILL.md` 所有素材库共用。每个 skill 旁有一份中文译文 `SKILL.zh-CN.md`，只供阅读，助手不加载。用中文说「记一下」「采访我关于某某项目」「我是导师 Alex」，照样会用到对应的命令。
 - **回复跟着你说的语言走**，与素材库的语言无关。生成材料时可以直接要另一种语言（例如「写成英文简历要点」），翻译不增删事实。
 - **示例**：中文示例库 [examples/zh-CN/](examples/zh-CN/README.md)（虚构人物林舟），英文示例库 [examples/en/](examples/en/README.md)（另一位虚构人物 Robin Vale）。

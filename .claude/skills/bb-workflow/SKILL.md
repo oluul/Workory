@@ -10,7 +10,7 @@ Rules: `CLAUDE.md` at the repository root (§14, §15).
 
 **Run only when the user explicitly types `/bb-workflow`** (§14 item 7). **User mode only** (§0). A mentor's suggestions about the process itself are recorded as mentor comments through `bb-mentor`, and the user decides whether to adopt them through this flow.
 
-Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.workory/vocabulary.md`).
 
 ## Steps
 
@@ -20,10 +20,10 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 3. **Impact check**: search every place that might be affected and list each one:
    - every section of `CLAUDE.md` (especially section numbers and cross-references), `AGENTS.md`, `README.md` (including diagrams, the roles table and the commands table);
-   - `.claude/skills/*/SKILL.md` (including descriptions and references in the steps) and each skill's Chinese translation `SKILL.zh-CN.md`; upstream's `CHANGELOG.md` and the full guide `BRAGBOOK.md` (upstream only; related changes are updated during `bb-contribute`);
-   - `.bragbook/vocabulary.md` when a fixed string is added or changed (in both languages);
+   - `.claude/skills/*/SKILL.md` (including descriptions and references in the steps) and each skill's Chinese translation `SKILL.zh-CN.md`; upstream's `CHANGELOG.md` and the full guide `workory.md` (upstream only; related changes are updated during `bb-contribute`);
+   - `.workory/vocabulary.md` when a fixed string is added or changed (in both languages);
    - **no personal information** may be written into workflow files (§16); examples always use generic wording;
-   - `.bragbook/templates/` (both language versions), `.bragbook/scripts/check.py` (whether its checks need to follow);
+   - `.workory/templates/` (both language versions), `.workory/scripts/check.py` (whether its checks need to follow);
    - whether existing data (`data/`, `inbox/`, `mentor/`) needs migrating;
    - preferences in `memory/preferences.md` (e.g. wording about mentors should be polite).
 
@@ -35,7 +35,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 7. **Migrate data** (if needed): in a separate commit `refactor(data): ...`, migrating format only, never facts.
 
-8. **Check**: run `python3 .bragbook/scripts/check.py`; it must pass. Then confirm by reading that the changed rules do not contradict themselves. If the checks themselves need to change, update `.bragbook/scripts/check.py` as well, and first confirm with a deliberately broken copy that it reports the error.
+8. **Check**: run `python3 .workory/scripts/check.py`; it must pass. Then confirm by reading that the changed rules do not contradict themselves. If the checks themselves need to change, update `.workory/scripts/check.py` as well, and first confirm with a deliberately broken copy that it reports the error.
 
 9. **Commit**: commit per §10 (the commit message says clearly what changed and why) (`feat/fix/refactor(rules|skills|templates)`, with `!` for an incompatible format change), and push to `main`.
 

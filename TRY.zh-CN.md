@@ -19,4 +19,4 @@
 ## 接下来
 
 - **继续深挖**：回复 “continue the interview”，接着聊决策、难点和成果。
-- **长期保存**：聊天记录容易丢。回复 “save this experience” 拿到一段以 `bragbook handoff` 开头的交接文本，粘贴给在你的 GitHub 私有素材库里工作的 AI 助手，确认后才会保存；还没有素材库，见 [INSTALL.md](INSTALL.md)。绩效自评等其他材料也在素材库里生成。
+- **长期保存**：聊天记录容易丢。回复 “save this experience” 拿到一段以 `workory handoff` 开头的交接文本，粘贴给在你的 GitHub 私有素材库里工作的 AI 助手，确认后才会保存；还没有素材库，见 [INSTALL.md](INSTALL.md)。绩效自评等其他材料也在素材库里生成。

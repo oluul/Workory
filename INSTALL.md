@@ -2,7 +2,7 @@
 
 The user sent you a sentence like this one, possibly in another language:
 
-> Workory: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
+> Workory: please follow https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md to set up my career data source.
 
 Your job: create a **private** repository under the user's own GitHub account to serve as their career library, and initialize it. **Do everything you can yourself.** Ask the user to act only for these three things: logging in to GitHub, answering setup questions (such as what to call them), and confirming the account and repository name.
 
@@ -17,10 +17,10 @@ Talk to the user in the language they used. This file lives only in the Workory 
 
 ## Step 0: figure out where to start
 
-- **The current directory is an initialized library** (`.bragbook/config.md` exists and `owner_name` is filled in): tell the user it is already set up and they can start talking about their work. Stop here.
-- **The current directory is the Workory upstream repository itself** (`git remote get-url origin` points to `oluul/bragbook`): do not initialize here. Start from step 1 and create a separate repository.
-- **The current directory is a repository freshly created from the template and not yet initialized** (`.bragbook/templates/init/` exists and `origin` points to the user's own repository): go to step 4.
-- **You run in a cloud or web environment and cannot create repositories under the user's GitHub account** (for example, Claude Code on the web): ask the user to open <https://github.com/new?template_name=bragbook&template_owner=oluul>, choose themselves as Owner, set visibility to **Private**, and click **Create repository**; then start a new session with that repository and send the same sentence again. Stop here.
+- **The current directory is an initialized library** (`.workory/config.md` exists and `owner_name` is filled in): tell the user it is already set up and they can start talking about their work. Stop here.
+- **The current directory is the Workory upstream repository itself** (`git remote get-url origin` points to `oluul/Workory`): do not initialize here. Start from step 1 and create a separate repository.
+- **The current directory is a repository freshly created from the template and not yet initialized** (`.workory/templates/init/` exists and `origin` points to the user's own repository): go to step 4.
+- **You run in a cloud or web environment and cannot create repositories under the user's GitHub account** (for example, Claude Code on the web): ask the user to open <https://github.com/new?template_name=Workory&template_owner=oluul>, choose themselves as Owner, set visibility to **Private**, and click **Create repository**; then start a new session with that repository and send the same sentence again. Stop here.
 - Otherwise (usually the user opened you in some directory on their own computer): start from step 1.
 
 ## Step 1: check the tools
@@ -58,7 +58,7 @@ You may run the install command for the user once they agree. If it needs an adm
 3. From the parent directory of the local folder, run:
 
    ```bash
-   gh repo create <name> --template oluul/bragbook --private --clone
+   gh repo create <name> --template oluul/Workory --private --clone
    ```
 
 4. Copying the template can take a few seconds. If cloning fails, or the cloned folder has no `CLAUDE.md`, wait 5 seconds and run `gh repo clone <account>/<name>`; retry up to 3 times.
@@ -78,7 +78,7 @@ Tell the user, briefly:
 - the repository URL (`https://github.com/<account>/<name>`) and the local folder;
 - how to use it from now on: open the AI assistant in this folder (for example `cd ~/career-library && claude`), or pick this repository in Claude Code on the web (<https://claude.ai/code>), then just talk;
 - 2–3 things they can send right away, such as “I have an old résumé, import it for me” or “First list all my jobs in order” (phrase them in the user's language).
-- if they tried Workory first ([TRY.md](TRY.md)), they can paste the `bragbook handoff` block here; the assistant restates the facts and saves them once they confirm.
+- if they tried Workory first ([TRY.md](TRY.md)), they can paste the `workory handoff` block here; the assistant restates the facts and saves them once they confirm.
 
 ## Troubleshooting
 

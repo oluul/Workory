@@ -3,7 +3,7 @@ owner_name:
 owner_name_en:
 language: en        # en | zh-CN: language of this library's records, chosen at setup
 mentors: []
-upstream: oluul/bragbook
+upstream: oluul/Workory
 upstream_synced:
 workflow_version:
 privacy_extra: []

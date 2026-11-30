@@ -7,9 +7,9 @@ description: Check what information is still missing in part of the career libra
 
 The writing part (step 6) is **user mode only**. In mentor mode, steps 1–5 may run as a read-only reference, but do not write `data/open-questions.md` and do not commit; if the mentor wants to ask follow-up questions, record them as comments through `bb-mentor`.
 
-Rules: `CLAUDE.md` at the repository root; yardstick: the templates under `.bragbook/templates/` (chosen by `language`; `zh-CN` uses `*.zh-CN.md`, CLAUDE.md §4).
+Rules: `CLAUDE.md` at the repository root; yardstick: the templates under `.workory/templates/` (chosen by `language`; `zh-CN` uses `*.zh-CN.md`, CLAUDE.md §4).
 
-Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.workory/vocabulary.md`).
 
 ## Steps
 

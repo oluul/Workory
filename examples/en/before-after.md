@@ -61,7 +61,7 @@ If the user asks the assistant to "just say it handled millions of events", the 
 The user replies "save this experience". The chat can't write files, so it returns:
 
 ```text
-bragbook handoff
+workory handoff
 
 FACTS I STATED
 - Real-time shipment-tracking project at Kestrel Freight, where I'm a backend engineer.
@@ -151,5 +151,5 @@ A shot list for a screen recording or GIF. Nothing has been recorded yet; make o
 | 20–32 s | Chat | Answer Q1 (contribution) | It asks what *you* did, not what the team did |
 | 32–40 s | Chat | Answer Q2 (impact) | At most two questions |
 | 40–50 s | Chat output | Scroll through DRAFT, FACTS I STATED, MISSING EVIDENCE | Only the user's numbers; the result goes to the pipeline; the internal 30% is flagged, not in the bullet |
-| 50–56 s | Chat | Type "save this experience" | A `bragbook handoff` block; nothing is claimed as saved |
+| 50–56 s | Chat | Type "save this experience" | A `workory handoff` block; nothing is claimed as saved |
 | 56–60 s | End card | — | Link to TRY.md; "fictional example" stays visible throughout |

@@ -7,7 +7,7 @@ description: Mentor mode. After someone states, in any language, that they are t
 
 Rules: `CLAUDE.md` at the repository root (§0, §6, §12).
 
-Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.bragbook/vocabulary.md`).
+Fixed strings are shown in English; write them into files in the library's language and reply in the language the person is speaking (CLAUDE.md §9, §13; `.workory/vocabulary.md`).
 
 ## 1. Start
 
@@ -39,7 +39,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 4. **Restate and confirm**: show the mentor every comment about to be written (ID, type, placement, content) and write only after they confirm.
 5. **Write**:
    - Inline: insert comment blocks in the format of CLAUDE.md §6.1, status `pending`, signed with the mentor's name at the end of the header.
-   - `mentor/`: if this review has no file yet, create `mentor/YYYY-MM-DD-<mentor>-<topic>.md` from `.bragbook/templates/mentor-review.md` (chosen by `language`; `zh-CN` uses `mentor-review.zh-CN.md`), creating the `mentor/` directory if it does not exist; write the summary and general comments, and list the inline comments left in this review.
+   - `mentor/`: if this review has no file yet, create `mentor/YYYY-MM-DD-<mentor>-<topic>.md` from `.workory/templates/mentor-review.md` (chosen by `language`; `zh-CN` uses `mentor-review.zh-CN.md`), creating the `mentor/` directory if it does not exist; write the summary and general comments, and list the inline comments left in this review.
    - Record bodies, front matter, inbox, memory, CLAUDE.md and open-questions stay as they are; the user updates them when handling the comments.
 6. **Commit**: commit after each confirmed batch, with `docs(mentor/comment)` or `docs(mentor/review)` and the footer `Mentor: <mentor>` (CLAUDE.md §10); push to `main`.
 7. **Wrap up**: summarize the comment IDs left this time and where they are, in a `✅ Comments saved` block (CLAUDE.md §13), and tell the mentor the user will be prompted about them at their next session.
