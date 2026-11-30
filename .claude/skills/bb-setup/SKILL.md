@@ -29,6 +29,6 @@ description: 第一次使用 bragbook 时初始化私有素材库：选定素材
 
 8. **检查与提交**：运行 `python3 .bragbook/scripts/check.py`，通过后提交 `chore: initialize bragbook`，推送。
 
-9. **会话标题**：拿到称呼后，如果所用工具允许设置会话标题，设为 `BragBook · <称呼>的职业数据源`（`CLAUDE.md` 第 12 节）。
+9. **会话标题**：拿到称呼后，如果所用工具允许设置会话标题，按 `CLAUDE.md` 第 12 节设置（中文库为 `BragBook · <称呼>的职业数据源`，英文库见 `.bragbook/vocabulary.md`）。
 
 10. **收尾**：✅ 块收尾，简要介绍怎么开始（README 中的“快速上手”，以及链接到上游的完整使用说明），并给出 👉 接下来可以说，例如「先帮我把所有工作经历按时间列一遍」「我有一份旧简历，帮我导入」。
