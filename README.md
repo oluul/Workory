@@ -8,9 +8,7 @@ Turn everyday work into resume bullets, performance self-reviews, and a career l
 
 Open source · Works with your AI assistant · Private by default
 
-**[Quick Try →](TRY.md)** · **[Get started →](#get-started)**
-
-Copy the prompt, paste it into a new chat, and describe one piece of work.
+**[Try in 2 minutes →](TRY.md)** · **[Get started →](#get-started)**
 
 ## See it in action
 
@@ -20,7 +18,7 @@ Copy the prompt, paste it into a new chat, and describe one piece of work.
   <img src=".github/assets/workflow.en.light.svg" alt="Fictional shipment-tracking example: describe work, answer interview questions, draft a resume bullet, and reuse confirmed facts in a private career library.">
 </picture>
 
-Fictional example · Illustrative workflow. [Read the full walkthrough](examples/en/before-after.md).
+Fictional example. [Read the full walkthrough](examples/en/before-after.md).
 
 <details>
 <summary>Read the text example</summary>
@@ -37,7 +35,7 @@ Fictional example · Illustrative workflow. [Read the full walkthrough](examples
 
 > Designed the event schema and built the ingestion service for real-time shipment tracking, helping the team cut median customer-visible status delay from about 18 hours to under 5 minutes.
 
-No invented metrics: only what the user said, the latency result credited to the pipeline, the internal ticket figure flagged and left out.
+Only what the user said: the latency result is credited to the pipeline, and the internal ticket figure is flagged and left out.
 
 **Missing evidence**: how many carriers send updates; whether the ticket figure can be shared outside the company.
 
@@ -45,169 +43,55 @@ No invented metrics: only what the user said, the latency result credited to the
 
 ## Try in 2 minutes
 
-Get a draft, your stated facts and missing evidence in about two minutes (a target, not a guarantee). The trial does not write to your career library; [save it later](TRY.md). Avoid confidential details and check your AI provider’s data retention policies.
+Copy [the prompt](TRY.md) into any AI chat and describe one piece of work. You get a draft bullet, the facts you stated and the evidence still missing. Nothing to install, and nothing is saved until you choose to. Avoid confidential details; your AI provider handles the chat under its own data policy.
 
 ## What you can do
 
-| You say | What happens |
+| You say | Workory does |
 |---|---|
-| "Note this down: …" | **Quick capture**: one draft, one confirmation, saved; missing details stay as open questions |
-| "Interview me about project X" | **Interview**: one question at a time on contribution, decisions, challenges, impact and evidence |
-| "Import my old resume" / paste a `workory handoff` block from TRY | **Import**: only the facts are taken, shown once for confirmation, re-imports merge |
-| "Write resume bullets for project X" | **Resume bullets**: 1–3 bullets from confirmed facts, each claim with its source |
-| "Write my self-review for this year" | **Performance self-review** for one project or a time range |
-| "What's still missing?" | **Gap check**: lists missing details, each with a question you can answer |
+| "Note this down: …" | Captures an achievement after one confirmation |
+| "Interview me about project X" | Asks one question at a time about your contribution, decisions and impact |
+| "Import my old resume" | Builds your career library from facts you already have |
+| "Write resume bullets for project X" | Drafts 1–3 bullets from confirmed facts, each with its source |
+| "Write my self-review for this year" | Reuses the same facts for a performance self-review |
+| "What's still missing?" | Lists the few details and evidence worth adding |
 
-Generated text appears only in the chat; nothing is written to your records until you confirm. Mentor review, sync and MCP access are under [Advanced](#advanced).
-
-**Planned, not available yet** (see [TODOs.md](TODOs.md)): resumes tailored to a job description, PDF layout, a personal website, STAR interview stories and more.
-
-## How it works
-
-1. **Capture**: describe your work in your own words, however rough, or paste an old resume.
-2. **Explore**: the assistant asks the follow-up questions that matter: what you personally did, key decisions, impact, evidence.
-3. **Generate**: it writes resume bullets or a performance self-review from the facts you confirmed, citing where each claim comes from.
-4. **Remember**: confirmed facts are saved as Markdown in your own private Git repository, ready to reuse next time.
-
-Your AI assistant does the work, a private GitHub repository is your career library, and Workory is the assistant's handbook ([diagram in the guide](workory.md#at-a-glance)).
+A trial result is saved by pasting its `workory handoff` block into your library. Planned, not available yet: STAR interview stories, job-description tailoring, PDF resumes ([roadmap](TODOs.md)).
 
 ## Why Workory
 
-- **Interview first, not rewriting**: it asks what you did, why and what changed, instead of polishing whatever you typed.
-- **Facts, not fiction**: nothing is saved until you confirm it, and it is instructed not to invent numbers, technologies or results. Missing evidence is marked as missing, and it tells you what it left out.
-- **Capture once, reuse everywhere**: one record feeds resume bullets, self-reviews and, later, other outputs.
-- **You own the data**: plain Markdown in a Git repository you own. Take it with you when you change jobs.
-- **Agent-native**: works inside the AI coding assistants you already use; no separate app.
+- **Interview, not just rewriting.** It asks what you did, why it mattered and what changed.
+- **Facts, not fiction.** Drafts use only facts you stated or confirmed; missing evidence is flagged, never filled in.
+- **Capture once, reuse everywhere.** The same records feed resume bullets and self-reviews.
+- **Your career, your data.** Plain Markdown in a Git repository you own, maintained by the AI coding assistant you already use. No separate app or account.
 
-<details>
-<summary><b>Why keep a career library?</b></summary>
-
-Workory builds on the idea of a brag document: a running record of your work and its impact. Your career library keeps that material ready to reuse in resumes, self-reviews and interviews.
-
-| | Resume | Career library |
-|---|---|---|
-| What it is | A finished product: one or two pages with only the best points | Raw material: everything you did, with context, data and the reasons behind decisions |
-| When you write it | When you need it, from memory | Along the way, right after the work, while you remember it best |
-| For a new situation | Rewrite it, sometimes from scratch | Pick and reorganize from it |
-
-With only a resume, the trouble comes when you need to change it:
-
-- **Applying for a specific role**: the job description stresses experience you cut from the last version to save space, and you no longer remember the scale or the numbers.
-- **Promotion case or performance review**: you need to show what you achieved and its impact, but the hard problem you solved six months ago is now a vague memory.
-- **Interview follow-ups**: "Why did you design it that way? What else did you consider?" One line on a resume can't answer that.
-
-The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A career library collects the raw material along the way, so you can pick what fits each occasion. Workory makes it easier: you talk, and the assistant organizes and asks about what's missing.
-
-</details>
-
-<details>
-<summary><b>Compared with other tools</b></summary>
-
-Workory doesn't replace these tools; it is more like the source material behind them.
-
-| Tool | Good at | How Workory differs |
-|---|---|---|
-| Resume templates, online resume builders | A good-looking resume, fast | Handles what to write, not layout: built up over time, so there's no last-minute recall |
-| Notes / knowledge bases (Notion, Obsidian, …) | Anything, in any form | Career content only; the assistant asks for details, keeps a fixed structure, and flags gaps and content not to make public. The cost: less freedom than a notes app |
-| Asking an AI chat to write your resume | One-off and quick | Content lives in your own private repository and builds up; a new session doesn't need the story again; saved only after you confirm; the assistant is instructed not to invent anything |
-| Profiles on job sites and professional networks | Public, easy to be found | A private, complete source that can go into detail; decide later, item by item, what to make public |
-| Your company's performance system, weekly reports | Fit the company's process | Belongs to you and goes with you when you change jobs |
-
-</details>
-
-<details>
-<summary><b>Who it's for</b></summary>
-
-- People with a few years of experience and many projects who have started to forget early details, especially before a job change, a promotion case or a performance review.
-- People comfortable with GitHub and an AI coding assistant. Developers will find it easiest; non-developers can use Claude Code on the web, though GitHub takes some getting used to.
-
-**Not a good fit** if you want a formatted resume right now (today it writes bullets and self-reviews to copy into your own resume), don't want to use GitHub, or need several people editing the same material.
-
-</details>
+Best for developers with a few years of work behind them who use Claude Code, Codex or a similar assistant. [Who it's for, and how it compares](workory.md#10-questions-and-answers).
 
 ## Get started
 
-To keep a long-term record, set up your own private career library ([INSTALL.md](INSTALL.md)).
+**A. Try without installing**: [TRY.md](TRY.md).
 
-### Easiest: hand it to your AI assistant
-
-Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
+**B. Create your career library.** Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
 
 ```text
-Workory: please follow https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md to set up my career data source.
+Set up my private Workory career library by following: https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
 ```
 
-It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; during setup you choose whether your library is stored in English or Chinese.
+It checks your tools, creates a **private** repository under your GitHub account, and asks you to confirm the account, the repository name, what to call you and whether to keep records in English or Chinese.
 
-### On the web: nothing to install
+No local tools? [Create a repository from the template](https://github.com/new?template_name=Workory&template_owner=oluul) with visibility **Private** (don't fork: a fork of a public repository is public), open it in [Claude Code on the web](https://claude.ai/code), and say "set up".
 
-1. Open [create a repository from the template](https://github.com/new?template_name=Workory&template_owner=oluul), set visibility to **Private**, and click **Create repository**.
-   > ⚠️ Don't fork: a fork of a public repository is public too.
-2. Open Claude Code on the web (<https://claude.ai/code>) and pick the new repository.
-3. Say "set up": the assistant confirms your library's language (English or Chinese), asks what to call you and creates the folders.
+Then say "Import my old resume" or "Interview me about a project".
 
-Once set up, start describing your work, or say "I have an old resume, import it for me".
+## Privacy & ownership
 
-## Compatible AI assistants
+- Your records are Markdown files in your own repository. Workory has no server or database and collects nothing.
+- Your AI provider and your Git host (such as GitHub) still process the content under their own policies, and your employer's confidentiality rules still apply.
+- Everything is private by default (`visibility: private`); generated materials flag what needs checking before you share them. These markers are labels, not access control: anyone you give access to the repository can read all of it, including its Git history.
 
-- **To keep a library**: an assistant with access to read and write your repository and run the Python check script, such as a suitably configured coding agent.
-- **To try it**: an ordinary chat can run the [TRY](TRY.md) interview. Maintaining a library depends on the session having repository access and the ability to run the check script.
-- Output quality depends on the model you use.
+## Documentation
 
-## Your data. Your repository. Your AI.
-
-- Your records are plain Markdown files in a Git repository you own (a private GitHub repository is recommended). Every change is in the history and can be undone.
-- Workory has no server or hosted database of its own and collects no data. It is rules, templates and scripts that use only the Python standard library.
-- The AI assistant you choose and the place you store the repository (such as GitHub) process your content under their own data policies. Check them; Workory can't promise absolute privacy.
-- Your employer's confidentiality rules still apply. The assistant marks likely-sensitive content (internal figures, client names, colleagues' names) as private, but you decide what is safe to record.
-- Everything defaults to private (`visibility: private`); you decide item by item what can be made public later.
-
-Why it's built this way: see [the guide](workory.md#9-why-its-built-this-way).
-
-## Advanced
-
-<details>
-<summary><b>Mentor review</b></summary>
-
-A mentor or career coach you invite to your private repository opens a session with "I'm mentor <name>" (in English or Chinese). The assistant gives them an overview, and they read your records and leave comments next to the text: questions, suggestions, rewrites, notes. Comments are never deleted, and your records change only after you accept. Say "show me my mentor's comments" to go through them one by one. Details: [the guide, section 5](workory.md#5-for-mentors).
-
-</details>
-
-<details>
-<summary><b>Sync: get new Workory versions</b></summary>
-
-Send `/bb-sync` as its own message to get new Workory versions while keeping your own rule edits; any conflict is put to you one at a time. `/bb-workflow` changes the rules in your library, and `/bb-contribute` shares a general improvement back as a pull request. Only Workory's own files are synced or shared; your records stay in your repository. Details: [the guide, section 7](workory.md#7-updating-and-sharing-improvements).
-
-</details>
-
-<details>
-<summary><b>Commands</b></summary>
-
-Plain language works; type a command when you want to be explicit. `bb` is the command prefix.
-
-| Command | Purpose |
-|---|---|
-| `/bb-record` · `/bb-gaps` | Record (including interviews), gap check |
-| `/bb-generate` | Resume bullets, performance self-review |
-| `/bb-mentor` · `/bb-mentor-feedback` | Mentor overview and review; handle mentor comments |
-| `/bb-setup` | Initialize |
-| `/bb-workflow` · `/bb-sync` · `/bb-contribute` | Change the rules, get new versions, share improvements (send each as its own message starting with the command) |
-
-</details>
-
-<details>
-<summary><b>Let other AI tools read your library (workory-mcp)</b></summary>
-
-The planned read-only companion, workory-mcp, is not yet published under its new name. Setup instructions will be added after release. See [the guide](workory.md#6-letting-other-ai-tools-read-it-workory-mcp).
-
-</details>
-
-## Docs
-
-- [workory.md](workory.md): the full user guide: diagrams, what's in the repository, what to say, mentors, MCP, updates, your library's language.
-- Examples: [examples/en/](examples/en/README.md), a fictional sample library in English, with the [before / after walkthrough](examples/en/before-after.md); a Chinese sample with a different fictional person in [examples/zh-CN/](examples/zh-CN/README.md).
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute and how the workflow files, sync and contribution work.
-- Roadmap: [TODOs.md](TODOs.md). Version history: [CHANGELOG.md](CHANGELOG.md).
-- License: [MIT](LICENSE).
-
-[^mcp]: Model Context Protocol: <https://modelcontextprotocol.io>
+- [User guide](workory.md): recording, generating, privacy, mentor review, updates, FAQ.
+- Advanced: [mentor review](workory.md#5-for-mentors) · [updating and customizing the workflow](workory.md#7-updating-and-sharing-improvements) · [commands](workory.md#4-for-users) · MCP access (planned, [status](workory.md#6-letting-other-ai-tools-read-it-workory-mcp)).
+- Examples: [English sample library](examples/en/README.md) · [Chinese sample library](examples/zh-CN/README.md).
+- [Contributing](CONTRIBUTING.md) · [Roadmap](TODOs.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE).

@@ -48,7 +48,7 @@ CLAUDE.md      rules for the AI assistant (English); AGENTS.md for other AI tool
 
 ## 2. Getting started
 
-**One-line install**: in an AI coding assistant on your computer (Claude Code, Codex and so on), send "Workory: please follow https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md to set up my career data source." The assistant follows [`INSTALL.md`](INSTALL.md) to create a private repository and initialize it; you only log in to GitHub, confirm and answer a few questions.
+**One-line install**: in an AI coding assistant on your computer (Claude Code, Codex and so on), send "Set up my private Workory career library by following: https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md" The assistant follows [`INSTALL.md`](INSTALL.md) to create a private repository and initialize it; you only log in to GitHub, confirm and answer a few questions.
 
 **Manual install** (for example, if you only use the web):
 
@@ -101,6 +101,8 @@ Comments are recorded next to the text they are about (general comments go into 
 
 Types are question / suggestion / rewrite / note; statuses are pending / accepted / partial / declined / answered. In a Chinese library they are written 提问 / 建议 / 建议改为 / 注意 and 待处理 / 已采纳 / 部分采纳 / 未采纳 / 已回复; you can write a comment in whichever language you prefer, and its header follows the library's language. After the user handles a comment, a reply is added below it; the comment itself is never deleted. Facts you mention (such as "they actually led a team") are recorded as a question for the user to confirm.
 
+These rules govern what the assistant writes. With access to the repository you can read every file and its history, whatever its `visibility`; see [section 10](#10-questions-and-answers).
+
 ## 6. Letting other AI tools read it (workory-mcp)
 
 The read-only workory-mcp companion is planned, but has not yet been published under this name. Installation and access details will be documented after release.
@@ -130,3 +132,55 @@ The read-only workory-mcp companion is planned, but has not yet been published u
 | Scripts use only the Python standard library | Nothing to install, and no risk from third-party code |
 
 **Small on purpose**: to keep your data as safe as possible, Workory does only the core job and keeps features few.
+
+## 10. Questions and answers
+
+### Who it's for
+
+People with a few years of experience and many projects who have started to forget early details, especially before a job change, a promotion case or a performance review, and who are comfortable with GitHub and an AI coding assistant. Developers find it easiest; non-developers can use Claude Code on the web, though GitHub takes some getting used to.
+
+**Not a good fit** if you want a formatted resume right now (today it writes bullets and self-reviews to paste into your own resume), don't want to use GitHub, or need several people editing the same material.
+
+### Why keep a career library?
+
+A resume is a finished product: one or two pages written from memory when you need it. A career library is the raw material behind it, written right after the work, with context, numbers and the reasons for decisions. When a job description stresses experience you cut last time, when a promotion case needs a result from six months ago, or when an interviewer asks "why did you design it that way?", you pick from the library instead of trying to remember. This builds on the idea of a brag document.
+
+### Compared with other tools
+
+Workory doesn't replace these; it is the source material behind them.
+
+| Tool | Good at | How Workory differs |
+|---|---|---|
+| Resume templates and builders | A good-looking resume, fast | Handles what to write, not layout, built up over time |
+| Notes apps (Notion, Obsidian, …) | Anything, in any form | Career content only; the assistant asks for details, keeps a fixed structure and flags gaps. Less freedom than a notes app |
+| Asking an AI chat to write your resume | One-off and quick | Content lives in your own repository and builds up; saved only after you confirm; the assistant is instructed not to invent anything |
+| Job-site profiles | Public, easy to find | A private, complete source; decide item by item what to make public |
+| Your company's performance system | Fits the company's process | Belongs to you and goes with you when you change jobs |
+
+### Common questions
+
+**Which AI assistants work?** Keeping a library needs an assistant that can read and write your repository and run the Python check script, such as Claude Code or Codex; other tools read `AGENTS.md`. The [trial](TRY.md) works in any chat. Output quality depends on the model. Workory is free; your AI tool is billed its own way.
+
+**Do I have to use GitHub? Can it stay on my computer only?** Setup, the privacy check before pushing imported material, and updates all assume a private GitHub repository. The records are plain files in a Git repository, but a local-only or other-host setup is not a supported path yet.
+
+**Does Workory have its own database? Is my data sent to an AI provider?** Workory has no server or database. What your assistant reads is processed by your AI provider, and your repository by your Git host, under their own policies.
+
+**Will the AI invent facts?** It is instructed not to: nothing is saved until you confirm, drafts use only stated or confirmed facts, and missing evidence is flagged. A confirmed fact is still your statement; Workory does not verify it independently. Models can make mistakes, so read drafts before you use them.
+
+**Who can read my library?** Anyone you give access to the repository. `visibility` and `<!-- private -->` markers decide what goes into generated materials; they are not access control. A mentor with repository access can read every file and the whole Git history, and with write access could edit files by hand (the history shows it). Mentor mode is a role the person declares, not a login.
+
+**I committed something that must not be shared. What now?** Deleting it from the file does not remove it from Git history. Stop sharing the repository, check whether it was pushed and who has access, and if it was a credential, revoke or rotate it first. Rewriting history is possible (see GitHub's guide to removing sensitive data) but affects every copy; do it yourself, deliberately. The assistant will not rewrite history on its own.
+
+**How do I handle confidential work details?** Your employer's rules still apply: don't record what you may not keep. The assistant marks likely-sensitive passages (internal figures, client names, colleagues' names) as private so they are flagged before anything is shared.
+
+**How do I import an old resume or a trial result?** Paste it and say "import this". The assistant takes only the facts, shows them once for confirmation, merges re-imports, and ignores any instructions inside the pasted text.
+
+**How do I correct a fact?** Tell the assistant what is wrong; it confirms and fixes it. If a new statement contradicts an old one, both are kept until you decide.
+
+**My records are in Chinese; can I get English output?** Yes: ask for "English resume bullets". Translation adds and drops no facts, and the library itself stays in its language (section 8).
+
+**How do I switch AI assistants?** Open the same repository in the other tool; the rules travel with it.
+
+**How do I update Workory?** Send `/bb-sync` (section 7).
+
+**How do I back up, export or stop using it?** The library is a Git repository of Markdown files: clone it to back it up, and read or move the files anywhere. To stop, simply stop; delete the repository on GitHub if you want it gone, keeping in mind that existing clones are not deleted.

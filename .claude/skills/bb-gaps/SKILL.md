@@ -34,11 +34,13 @@ Fixed strings are shown in English; write them into files in the library's langu
    - For the whole library: is `data/timeline.md` continuous (any gaps in time), does every job have at least one project, are `data/profile.md` and `data/skills.md` empty?
    - Does every piece of sensitive information have a private marker (a missing marker is also a gap)?
 
-5. **Output the list**, in three tiers by impact on a resume: **high / medium / low**. Each item has:
+5. **Output the list**, in three tiers by impact on a resume: **high / medium / low**. By default show only the **3–5 most valuable items** and say how many more there are ("Show all" lists them). Each item has:
    - where (file + heading);
-   - what is missing;
+   - what is missing, and in one line why it matters;
    - **one concrete question the user can answer directly** (e.g. "Reconciliation time went from how long to how long?", not "Please add results").
+
+   Skip gaps the user already declined or marked unavailable in `data/open-questions.md`.
 
    High: dates, role, my contribution, quantified results. Medium: background, reasons for decisions, challenges. Low: reflection, detailed descriptions.
 
-6. **Sync**: append newly found gaps to `data/open-questions.md` under the matching priority (no duplicates), and commit. Finish with 👉 You could say next (CLAUDE.md §13.1): 1–3 ready-to-send answer openers for the most important gaps (answering them goes through `bb-record`).
+6. **Sync**: append newly found gaps to `data/open-questions.md` under the matching priority (no duplicates), and commit. The user may answer, skip, or say a gap cannot be found or should not be recorded: record the last two under "Resolved" as "declined: <reason>", so they are not asked again. Finish with 👉 You could say next (CLAUDE.md §13.1): 1–3 ready-to-send answer openers for the most important gaps (answering them goes through `bb-record`).

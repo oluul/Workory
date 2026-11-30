@@ -2,7 +2,7 @@
 
 The user sent you a sentence like this one, possibly in another language:
 
-> Workory: please follow https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md to set up my career data source.
+> Set up my private Workory career library by following: https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
 
 Your job: create a **private** repository under the user's own GitHub account to serve as their career library, and initialize it. **Do everything you can yourself.** Ask the user to act only for these three things: logging in to GitHub, answering setup questions (such as what to call them), and confirming the account and repository name.
 
@@ -46,7 +46,7 @@ You may run the install command for the user once they agree. If it needs an adm
 
    Tell the user: an 8-character code appears and a GitHub page opens in the browser; paste the code and click Authorize. If asked “Authenticate Git with your GitHub credentials?”, choose Yes. Reply “done” when finished.
 3. Run `gh auth status` again to confirm.
-4. Run `gh auth setup-git` so that git pushes use the gh login (no password prompt later).
+4. Ask before running `gh auth setup-git`: it changes this computer's global Git settings so that pushes to github.com use the gh login (no password prompt later). Run it only if the user agrees; otherwise skip it, and pushes may ask for credentials (see Troubleshooting).
 
 ## Step 3: create the private repository
 
@@ -62,18 +62,18 @@ You may run the install command for the user once they agree. If it needs an adm
    ```
 
 4. Copying the template can take a few seconds. If cloning fails, or the cloned folder has no `CLAUDE.md`, wait 5 seconds and run `gh repo clone <account>/<name>`; retry up to 3 times.
-5. **Confirm it is private**: `gh repo view <account>/<name> --json visibility --jq .visibility` must print `PRIVATE`. If not, immediately run `gh repo edit <account>/<name> --visibility private --accept-visibility-change-consequences` and tell the user.
+5. **Confirm it is private**: `gh repo view <account>/<name> --json visibility --jq .visibility` must print `PRIVATE`. If it prints anything else, **stop**: write nothing into it, tell the user, and let them choose to make it private themselves or delete it and start again. Do not change the visibility for them, and continue only once it prints `PRIVATE`.
 6. Change into this folder; run all remaining steps there.
 
 ## Step 4: initialize
 
 1. Read the new repository's `CLAUDE.md` in full: once initialized, it is the rulebook for this repository.
 2. Follow the steps in `.claude/skills/bb-setup/SKILL.md` (its privacy check is already done above). Confirm the library's language (English or Chinese, usually the one the user is writing in), then ask about the name, mentors and other settings one question at a time. This includes setting the session title as described in `CLAUDE.md` section 12, if your tool lets you.
-3. Push: `git push origin main`.
+3. Push: `git push origin main`. Career data is written only after this, into a repository already confirmed private.
 
 ## Step 5: wrap up
 
-Tell the user, briefly:
+Tell the user, briefly (if the check, commit or push did not finish, say exactly how far it got instead of calling it ready):
 
 - the repository URL (`https://github.com/<account>/<name>`) and the local folder;
 - how to use it from now on: open the AI assistant in this folder (for example `cd ~/career-library && claude`), or pick this repository in Claude Code on the web (<https://claude.ai/code>), then just talk;
@@ -88,4 +88,5 @@ Tell the user, briefly:
 | Template not found, or network timeout | Check the network; a company network or proxy may block GitHub. Ask the user to switch networks, or use the web flow in step 0 |
 | `git push` returns 403 or asks for a password | Run `gh auth setup-git` and retry; if it still fails, run `gh auth status` and show the user the result |
 | The user has several GitHub accounts | Use the active account shown by `gh auth status`, and name it clearly when confirming in step 3 |
+| Python cannot be installed | The records still work as Markdown, but the check script cannot run; say so, and do not report checks as passed |
 | The user wants it under an organization | Use `<org>/<name>` as the repository name, and remind them that organization admins can see it |

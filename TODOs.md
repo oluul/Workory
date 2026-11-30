@@ -1,37 +1,45 @@
-# TODOs
+# Roadmap
 
-What's planned next for workory. This file exists only in the upstream repository; it is deleted when users initialize their own career library. To help with any item, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+What's planned for Workory, in priority order. This file exists only in the upstream repository; it is deleted when users initialize their own career library. Shipped work moves to [`CHANGELOG.md`](CHANGELOG.md). To help with any item, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## 1. Resumes tailored to a job description
+## Current focus
 
-Already in place: `bb-generate` turns material into resume bullets and performance self-reviews (shown only in the conversation, with sources). What follows is not done yet.
+Validate the core career-memory loop with real users: do they come back, without a reminder, to record a second and a third piece of work, and reuse it?
 
-- Given a job description (JD), the assistant picks the best-matching experiences, projects and results from the career library, adjusts emphasis and wording, and generates resume content for that role.
-- Typeset with [Typst](https://typst.app/), offer a few templates, and output PDF.
-- Record each generated resume: which JD it targets, which material it used, and when it was generated, for later review. Use only `public-ok` content; confirm `ask` content item by item before generating.
+## P0: release readiness
 
-## 2. Tracking resume opens
+- Test with real agents (Claude Code first, Codex if available) and keep a pass/fail log: Quick Try, quick capture, interview, resume import, handoff import (including duplicate, conflicting and malicious blocks), resume bullets, self-review, gap check, private content in outside materials.
+- Test a fresh English and Chinese setup end to end, including `INSTALL.md` on macOS, Windows and Linux.
+- Compare the Quick Try prompt with a plain "help me write a resume bullet" prompt on the same model and the same work description.
+- Check en ↔ zh docs and skills for meaning, not only structure (`check.py` compares structure).
+- First round of 5–10 real users: find the Quick Try, get a useful draft, save it, come back.
 
-- **Links to the personal website**: give each resume a unique parameter (e.g. `?ref=<JD ID>`) so the website can count visits from each resume.
-- **Other links** (GitHub, portfolio, etc.): use a short-link service with analytics and generate separate short links per resume.
-- Note: how often the PDF itself is opened cannot be measured directly; only link clicks can.
+## P1: career outputs
 
-## 3. Personal website
+- **STAR interview stories**: a new `bb-generate` type built from each project's "Key decisions" and "Challenges".
+- **Resumes tailored to a job description**: pick the best-matching experiences, adjust emphasis, use only `public-ok` content and confirm `ask` content item by item.
+- Better evidence coaching during interviews and gap checks.
+- A real, anonymized end-to-end case next to the fictional examples.
+- Model compatibility notes based on the tests above.
 
-- Generate personal website content from the career library (experience timeline, project details, technical decision write-ups), sharing the same material as the resume.
+## P2: ecosystem and advanced workflows
 
-## 4. Interview preparation
+- **workory-mcp**: publish the read-only companion under its new name after verifying the package name, install, read-only behaviour, full and public modes, and conservative handling of missing or invalid `visibility`.
+- An AI mentor and an anonymized review package, as lighter alternatives to inviting a person into the whole repository.
+- Optional Claude Code plugin (commands like `/workory:record`); the template repository stays the main path.
+- A short demo of a real agent session (no real personal data); shot list in [`examples/en/before-after.md`](examples/en/before-after.md).
 
-- A new material type for `bb-generate`: turn each project's "Key decisions" and "Challenges" sections into STAR-format interview stories that map to common behavioral questions.
+## P3: later
 
-## 5. Claude Code plugin
+- Typst / PDF resume layout.
+- Personal website generated from `public-ok` content.
+- Importing work records from other tools.
+- Other storage hosts and a supported local-only setup.
 
-- Package the skills as a Claude Code plugin, so commands can look like `/workory:record` and installing and upgrading is easier.
-- A plugin only works in Claude Code, not other AI tools, so the template repository stays the main path and the plugin is optional.
+## Non-goals
 
-## 6. Project page and evidence
-
-- Create a new short demo for the README; the existing shot list is in [`examples/en/before-after.md`](examples/en/before-after.md).
-- Add a real, anonymized end-to-end case alongside the fictional examples.
-- Write model compatibility notes based on real tests.
-- Set the GitHub About description and topics.
+- Tracking who opens a resume or clicks its links.
+- A hosted Workory database, accounts or a SaaS resume builder.
+- Enterprise HR or team performance management.
+- Automatic career scores or rankings.
+- Telemetry of any kind.

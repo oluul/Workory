@@ -16,7 +16,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 1. **Finish the current record**: if you are in the middle of recording (`bb-record`), first confirm and write that record, or mark it ⏸️ Not saved yet, before entering this flow. The two lines of work never share a commit.
 
-2. **Sync and restate**: `git pull origin main`. In your own words, restate what to change, why, and the intended effect. Ask about anything ambiguous.
+2. **Sync and restate**: get the latest `main` as in CLAUDE.md §12. In your own words, restate what to change, why, and the intended effect. Ask about anything ambiguous.
 
 3. **Impact check**: search every place that might be affected and list each one:
    - every section of `CLAUDE.md` (especially section numbers and cross-references), `AGENTS.md`, `README.md` (including diagrams, the roles table and the commands table);

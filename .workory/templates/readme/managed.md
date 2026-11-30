@@ -36,7 +36,7 @@ Your records live in [`data/`](data/); [`data/timeline.md`](data/timeline.md) is
 <summary><b>❓ FAQ</b></summary>
 
 **Who can see my records?**
-The repository is private: only you and the people you invite (such as a mentor) can see it.
+The repository is private: only you and the people you invite (such as a mentor) can see it. Anyone you invite can read every file and its Git history; `visibility` and private markers only decide what goes into generated materials. Deleting text later does not remove it from history.
 
 **Does it cost anything?**
 Workory itself is free and open source. You need a GitHub account (private repositories are free) and an AI assistant such as Claude Code; AI tools are billed their own way.
@@ -45,7 +45,7 @@ Workory itself is free and open source. You need a GitHub account (private repos
 Tell it what is wrong and what it should be; it confirms with you and fixes it.
 
 **Can my mentor change my records directly?**
-No. A mentor's suggestions stay as comments where they apply; you decide whether to accept them, and only then are the records updated.
+Not through the assistant: a mentor's suggestions stay as comments where they apply, and the records change only after you accept. Someone with write access could still edit files by hand; the history shows every change.
 
 **Can I read it without an AI tool?**
 Yes. Everything is plain Markdown that you can read directly on GitHub.
