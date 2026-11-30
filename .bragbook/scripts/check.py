@@ -132,7 +132,7 @@ for p in md_files(".bragbook/templates", "mentor"):
     check_comment_nesting(p, read(p))
 
 # 4. 相对链接
-LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "bragbook.config.md", ".claude/skills"]
+LINK_DIRS = ["data", "inbox", "memory", "mentor", ".bragbook/templates", "README.md", "README.zh-CN.md", "CLAUDE.md", "AGENTS.md", "BRAGBOOK.md", "CONTRIBUTING.md", "TODOs.md", "INSTALL.md", "TRY.md", "docs/testing.md", "docs/feedback-template.md", "before-after.md", "before-after.zh-CN.md", "bragbook.config.md", ".claude/skills"]
 for p in md_files(*[d for d in LINK_DIRS if os.path.exists(os.path.join(ROOT, d))]):
     if os.path.relpath(p, ROOT).startswith((".bragbook/templates/init/", ".bragbook/templates/readme/")):
         continue  # 初始化骨架中的链接相对于新仓库根目录，不在此处检查
@@ -229,6 +229,19 @@ if UPSTREAM:
     for p in bragbook.INSTANCE_ONLY:
         if os.path.exists(os.path.join(ROOT, p.rstrip("/"))):
             err(os.path.join(ROOT, p), "上游仓库不得包含仅属于个人仓库的内容")
+    # TRY.md 的提示词脱离仓库独立运行，须保留这些关键约束，防止与访谈规范漂移
+    try_md = os.path.join(ROOT, "TRY.md")
+    if os.path.isfile(try_md):
+        m = re.search(r"```text\r?\n(.*?)```", read(try_md), re.S)
+        prompt = m.group(1) if m else ""
+        for phrase in ["Never invent facts, metrics", "Distinguish my personal contribution from the team's",
+                       "one question at a time", "at most two follow-up questions", "skip any question",
+                       "ask for the draft immediately", "Do not claim to save anything unless you actually can",
+                       "Mark missing or conflicting evidence instead of guessing", "Use my language",
+                       "bragbook handoff", "keep them out of the draft unless I confirm they are public",
+                       "in English whatever language we use"]:
+            if phrase not in prompt:
+                err(try_md, f"提示词（```text 代码块）缺少关键约束：“{phrase}”")
     ex = os.path.join(ROOT, "examples")
     if os.path.isdir(ex):
         r = __import__("subprocess").run([sys.executable, os.path.abspath(__file__), ex], capture_output=True, text=True)

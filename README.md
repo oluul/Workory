@@ -1,153 +1,221 @@
 # bragbook
 
-> **English:** bragbook is a workflow for keeping a private, AI-maintained career library (your "brag document"). You talk; an AI assistant (Claude Code, Codex, …) turns it into structured Markdown, asks follow-up questions, and keeps facts, preferences and mentor feedback apart — raw material for résumés, personal websites and interview prep. Docs are in Chinese for now.
+**English** · [简体中文](README.zh-CN.md)
 
-bragbook 帮你用 AI 助手维护一个**私有的职业素材库**（career library）。名字来自职场里的 “brag document”：平时随手记下自己做成的事，写简历、做绩效、准备面试时直接拿来用。
+**Your AI forgets. Your career shouldn't.**
 
-- 🗣️ **随口讲就行**：零散、口语化地讲经历，AI 助手帮你整理成清楚的档案，有不清楚的会问你。
-- ✍️ **你确认了才保存**：助手不会编造，也不会记录和简历无关的内容。
-- 🎓 **可以邀请导师**：导师能阅读、提问、留建议，采纳与否由你决定。
-- 🔒 **默认私密**：仓库是私有的；将来做简历、网站时，再决定公开哪些内容。
-- 🔄 **持续改进**：bragbook 有新版本时一条命令就能更新，你的改进也可以分享回来。
+An open-source career memory for AI agents. Turn everyday work into meaningful career achievements and keep a private, reusable record of your experience.
 
-## 为什么要用它
+> **Language:** the workflow, rules and saved records are Chinese-first today: bragbook stores your data in Chinese. You can ask for outputs such as resume bullets in English, and the [no-install try](TRY.md) is designed to answer in your language. Full English support has not been validated yet.
 
-简历和 brag document 是两样东西：
+## Before / After
 
-| | 简历 | brag document |
-|---|---|---|
-| 是什么 | 成品：一两页纸，只留最亮眼的几条 | 原料：做过的事都记下来，连同背景、数据和当时的决策理由 |
-| 什么时候写 | 要用的时候，凭记忆临时写 | 平时，事情刚做完、记得最清楚的时候 |
-| 换个场景 | 得重新改，甚至重写 | 从里面重新挑、重新组织 |
+A fictional example from [examples/before-after.md](examples/before-after.md): one casual description, two follow-up questions, one draft bullet.
 
-只有简历的话，麻烦往往出在“改简历”的时候：
-
-- **投一个特定岗位**：JD 很看重某项经验，可上一版简历为了篇幅早把那段删了，当时的规模、数据也想不起来了。
-- **晋升答辩、写绩效**：要讲清楚这段时间做成了什么、影响有多大，半年前解决的难题却只剩一个模糊的印象。
-- **面试被追问**：“当时为什么这么设计？还考虑过别的方案吗？”简历上的一行字答不了这些。
-
-经历越丰富，忘掉的细节越多，每改一次简历都要重新回忆一遍。brag document 的做法反过来：平时把原料攒全，到时候按场景挑着用。bragbook 让这件事更省力：你随口讲，AI 助手负责整理，并追问缺的细节。
-
-## 适合谁
-
-- 有几年工作经验、做过不少项目，已经开始记不清早期细节的人。
-- 近期要换工作、晋升答辩或写绩效的人。
-- 有导师或职业教练愿意帮你看材料、提建议的人。
-- 能接受用 GitHub 和 AI 编程助手（如 Claude Code）的人。开发者用起来最顺手；不写代码的人用网页版 Claude Code 也可以，但第一次需要花点时间熟悉 GitHub。
-
-**常见用法**：项目上线、解决了一个难题、拿到一个好结果时，随手跟助手讲两句；换工作前请助手「采访」你，把某段经历挖完整；请导师看一遍，帮你理清定位和写法。
-
-**不太适合**：
-
-- 只想马上得到一份排好版的简历：bragbook 目前只负责积累和整理素材，“按岗位描述生成简历”还在计划中（见 [`TODOs.md`](TODOs.md)）。
-- 不想使用 GitHub，或身边没有可用的 AI 编程助手。
-- 需要多人同时编辑同一份资料的团队场景。
-- 以英文为主：目前规则和文档都是中文。
-
-## 和其他工具有什么不同
-
-bragbook 不替代下面这些工具，它更像是它们的“素材底稿”。
-
-| 工具类型 | 它们擅长 | bragbook 的不同 |
-|---|---|---|
-| 简历模板、在线简历工具 | 很快排出一份好看的简历 | 不管排版，管“写什么”：平时持续积累，写简历时不用临时回忆 |
-| 笔记 / 知识库（Notion、Obsidian 等） | 什么都能记，形式自由 | 只记职业相关的内容；助手会追问细节、按固定结构整理、标出缺口和不宜公开的信息。代价是不如笔记软件自由 |
-| 直接让 AI 聊天帮你写简历 | 一次性、很快 | 内容存在你自己的私有仓库里，长期累积，换个会话不用重新讲；你确认了才保存，不编造 |
-| 招聘网站、职业社交平台上的资料 | 公开展示，方便被找到 | 是私有的完整底稿，可以写得很细；哪些内容公开，以后再逐条决定 |
-| 公司内部的绩效系统、周报 | 贴合公司流程 | 属于你自己，换工作也带得走 |
-
-## 它是怎么工作的
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="bragbook 是怎么工作的：你讲经历，AI 助手整理并在你确认后写进私有仓库；导师可以留意见；bragbook 提供规则与模板，可以获取新版本、分享改进" width="860"></picture></p>
-
-打个比方：**AI 助手是你的助理，GitHub 上的私有仓库是你的数据库（career library），bragbook 是这位助理的工作手册。**
-
-很多人讲自己的经历时说不清楚，这很正常。助理会像一位有经验的职业顾问，顺着你的话一步步追问：当时是什么背景、你具体做了什么、结果怎样、为什么这么做。哪怕一开始讲得稀里糊涂，也会被慢慢引导到讲清楚为止，再整理成档案存进仓库。
-
-更多图示（一条信息从讲出来到写进档案的完整过程、角色分工、升级与分享）见 [`BRAGBOOK.md`](BRAGBOOK.md)。
-
-### 为什么这样设计
-
-| 选择 | 理由 |
+| Before: what the user typed | After: draft resume bullet |
 |---|---|
-| 用 GitHub 私有仓库存资料 | 免费、私有，只有你和你邀请的人（比如导师）能看到；每次修改都有记录，改错了可以退回 |
-| 用现成的 AI 编程助手（Claude Code、Codex 等） | 它们本来就能读写仓库，bragbook 不需要单独的 App；不绑定某一家，换个助手也能接着用。整理的质量取决于你用的 AI 工具 |
-| 资料全部用 Markdown | 你和 AI 都能直接读，不依赖任何软件，随时可以带走 |
-| 脚本只用 Python 标准库 | 不用安装任何依赖，也少了第三方代码带来的风险 |
+| "I built a React component library with theme switching." | Owned the form and table components and theming for a React/TypeScript design-system library (4-person team, 2023); the team chose CSS variables so themes switch at runtime without a re-render. |
 
-**小而精**：为了让你的资料尽量安全，bragbook 只做核心的事，功能宁少勿多。它没有自己的服务器和数据库，不收集任何数据；你的资料只存在你自己的私有仓库里，除了你、你邀请的人和你选用的 AI 工具，谁也看不到。
+The follow-up questions found what this person owned and kept the team's decision apart from their own work. No numbers were added, because the user gave none. The person, company and facts are made up.
 
-## 开始使用
+## Try in 2 minutes
 
-### 最省事：一句话交给 AI 助手
+No bragbook install and no repository needed, only an AI assistant you already use (Claude, ChatGPT, Gemini, …). Copy the prompt in **[TRY.md](TRY.md)** into a new chat and describe one piece of your work. You get a draft resume bullet, the facts you stated and the evidence still missing. Two minutes is the aim, not a guarantee: it depends on the model and how much you write.
 
-在电脑上打开 AI 编程助手（Claude Code、Codex 等），把这句话发给它：
+## How it works
 
-```text
-BragBook：请按 https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md 的说明，帮我建好我的职业数据源。
-```
+1. **Capture**: describe your work in your own words, however rough, or paste an old resume.
+2. **Explore**: the assistant asks the follow-up questions that matter: what you personally did, key decisions, impact, evidence.
+3. **Generate**: it writes resume bullets or a performance self-review from the facts you confirmed, citing where each claim comes from.
+4. **Remember**: confirmed facts are saved as Markdown in your own private Git repository, ready to reuse next time.
 
-剩下的它来办：检查环境、在你的 GitHub 账号下建一个**私有**仓库、完成初始化。你只需要做三件事：还没登录 GitHub 的话，按提示在浏览器里点一下授权；确认账号和仓库名；回答几个问题（比如怎么称呼你）。
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.svg"><img src=".github/assets/how-it-works.svg" alt="How bragbook works: you talk, the AI assistant organizes it and saves it to your private repository after you confirm; a mentor can leave comments; bragbook provides the rules and templates, gets updates and shares improvements" width="860"></picture></p>
 
-### 网页版：什么都不用装
+Think of it this way: **the AI assistant is your assistant, a private GitHub repository is your database (your career library), and bragbook is the assistant's handbook.** Many people struggle to describe their own work, and that is normal. The assistant asks like an experienced career coach would, one step at a time: what was the context, what did you do, what happened, why did you do it that way. Even a muddled start gets guided to a clear account, which is then saved to your repository.
 
-1. 打开 [从模板新建仓库](https://github.com/new?template_name=bragbook&template_owner=oluul)，可见性选 **Private**，点 **Create repository**。
-   > ⚠️ 不要直接 fork：公开仓库的 fork 也是公开的。
-2. 打开网页版 Claude Code（<https://claude.ai/code>），选中刚建的仓库。
-3. 说「初始化」：助手会问你的称呼，建好目录。
+## What you can do today
 
-装好以后，开始讲你的经历，或者说「我有一份旧简历，帮我导入」。
+| You say | What happens |
+|---|---|
+| "Note this down: …" | **Quick capture**: one draft, one confirmation, saved; missing details stay as open questions |
+| "Interview me about project X" | **Interview**: one question at a time on contribution, decisions, challenges, impact and evidence |
+| "Import my old resume" / paste a `bragbook handoff` block from TRY | **Import**: only the facts are taken, shown once for confirmation, re-imports merge |
+| "Write resume bullets for project X" | **Resume bullets**: 1–3 bullets from confirmed facts, each claim with its source |
+| "Write my self-review for this year" | **Performance self-review** for one project or a time range |
+| "What's still missing?" | **Gap check**: lists missing details, each with a question you can answer |
+| A mentor opens with `我是导师 <name>` ("I'm mentor …") | **Mentor review**: the mentor reads and leaves comments; you decide what to accept |
+| Run `npx bragbook-mcp setup` | **Read-only MCP access** for Claude Desktop, Cursor and similar tools |
+| `/bb-sync` | **Sync**: get new bragbook versions while keeping your own rule edits |
 
-之后你可以这样说：「采访我关于某某项目」「还差哪些？」「看看导师的意见」。完整说明见 [`BRAGBOOK.md`](BRAGBOOK.md)，示例见 [`examples/`](examples/)。
+Generated text appears only in the chat; nothing is written to your records until you confirm.
 
-### 选哪个 AI 助手？
+**Planned, not available yet** (see [TODOs.md](TODOs.md)): resumes tailored to a job description, PDF layout with Typst templates, tracking resume link clicks, a personal website, STAR interview stories, a Claude Code plugin, and remote MCP access for claude.ai, ChatGPT and other hosted tools.
 
-没啥硬性限制，能读写 GitHub 仓库的 AI 编程助手都行，比如 Claude Code、Codex。
+## What makes it different
 
-只用 ChatGPT 聊天窗口不行：它基本只能读仓库，没法写入和跑检查脚本。不过 ChatGPT 付费账号自带 Codex，用它就行。
-
-另外，建议挑个聪明点的模型。它得听懂你东一句西一句的碎碎念，追问到点子上，还得老老实实不编造。这可是你自己的职业，别心疼那俩子儿：多花的也就半顿饭钱，少点一次外卖就省出来了。
-
-目前（2026 年 11 月）推荐 **Claude Opus 5.5**，推理强度（effort）选 **medium** 就够；用 Codex 的话，选同等水平的模型即可。
+- **Interview, not just rewriting**: it asks what you did, why and what changed, instead of polishing whatever you typed.
+- **Facts, not fiction**: nothing is saved until you confirm it, and it is instructed not to invent numbers, technologies or results. Missing evidence is marked as missing, and it skips anything irrelevant, telling you what it left out.
+- **Capture once, reuse everywhere**: one record feeds resume bullets, self-reviews and, later, other outputs.
+- **User-owned data**: plain Markdown in a Git repository you own. Take it with you when you change jobs.
+- **Agent-native**: works inside the AI coding assistants you already use (Claude Code, Codex and others); no separate app.
 
 <details>
-<summary><b>命令列表（可选）</b></summary>
+<summary><b>Why a brag document, not just a resume?</b></summary>
 
-直接说话就能用；想更明确时可以输入命令。前缀 `bb` 是 bragbook 的缩写。
+bragbook is named after the "brag document": a running record of what you got done, ready for resumes, reviews and interviews.
 
-| 命令 | 用途 |
-|---|---|
-| `/bb-record` · `/bb-gaps` | 记录（含访谈）、查缺 |
-| `/bb-mentor` · `/bb-mentor-feedback` | 导师了解情况与审阅、处理导师意见 |
-| `/bb-setup` | 初始化 |
-| `/bb-workflow` · `/bb-sync` · `/bb-contribute` | 修改规则、获取新版本、分享改进（需单独发一条以命令开头的消息） |
+| | Resume | Brag document |
+|---|---|---|
+| What it is | A finished product: one or two pages with only the best points | Raw material: everything you did, with context, data and the reasons behind decisions |
+| When you write it | When you need it, from memory | Along the way, right after the work, while you remember it best |
+| For a new situation | Rewrite it, sometimes from scratch | Pick and reorganize from it |
+
+With only a resume, the trouble comes when you need to change it:
+
+- **Applying for a specific role**: the job description stresses experience you cut from the last version to save space, and you no longer remember the scale or the numbers.
+- **Promotion case or performance review**: you need to show what you achieved and its impact, but the hard problem you solved six months ago is now a vague memory.
+- **Interview follow-ups**: "Why did you design it that way? What else did you consider?" One line on a resume can't answer that.
+
+The more experience you have, the more detail you forget, and every resume rewrite means remembering it all again. A brag document reverses this: collect the raw material along the way, then pick what fits each occasion. bragbook makes it easier: you talk, and the assistant organizes and asks about what's missing.
 
 </details>
 
-## 让其他 AI 读取你的资料
+<details>
+<summary><b>Who it's for</b></summary>
 
-[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) 是配套的只读 MCP[^mcp] 服务。它可以让 Claude Desktop、Cursor 等工具直接查询你的档案，比如时间线、项目和全文搜索，不用再把文件复制进对话。它只读、不写，也不会改动你的仓库。
+- People with a few years of experience and many projects, who have started to forget early details.
+- People changing jobs soon, preparing a promotion case or writing a performance review.
+- People with a mentor or career coach willing to review their material.
+- People comfortable with GitHub and an AI coding assistant such as Claude Code. Developers will find it easiest; non-developers can use Claude Code on the web, but the first time needs some getting used to GitHub.
 
-在电脑终端运行一次：
+**Typical use**: when a project ships, a hard problem is solved or a good result comes in, tell the assistant in a sentence or two; before a job change, have it interview you to fill in one role; ask a mentor to review it and help with positioning and wording.
+
+**Not a good fit if you**:
+
+- want a formatted resume right now: today bragbook writes resume bullets and self-reviews for you to copy into your own resume; full resumes from a job description and PDF layout are planned (see [TODOs.md](TODOs.md));
+- don't want to use GitHub, or have no AI coding assistant available;
+- need several people editing the same material as a team;
+- work mainly in English: the rules, the full guide and your saved records are in Chinese.
+
+</details>
+
+<details>
+<summary><b>Compared with other tools</b></summary>
+
+bragbook doesn't replace these tools; it is more like the source material behind them.
+
+| Tool | Good at | How bragbook differs |
+|---|---|---|
+| Resume templates, online resume builders | A good-looking resume, fast | Handles what to write, not layout: built up over time, so there's no last-minute recall |
+| Notes / knowledge bases (Notion, Obsidian, …) | Anything, in any form | Career content only; the assistant asks for details, keeps a fixed structure, and flags gaps and content not to make public. The cost: less freedom than a notes app |
+| Asking an AI chat to write your resume | One-off and quick | Content lives in your own private repository and builds up; a new session doesn't need the story again; saved only after you confirm; the assistant is instructed not to invent anything |
+| Profiles on job sites and professional networks | Public, easy to be found | A private, complete source that can go into detail; decide later, item by item, what to make public |
+| Your company's performance system, weekly reports | Fit the company's process | Belongs to you and goes with you when you change jobs |
+
+</details>
+
+## Get started
+
+The [no-install try](TRY.md) gives you a draft in one chat. To keep a long-term record, set up your own private career library with [INSTALL.md](INSTALL.md).
+
+### Easiest: hand it to your AI assistant
+
+Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
+
+```text
+BragBook: please follow https://raw.githubusercontent.com/oluul/bragbook/main/INSTALL.md to set up my career data source.
+```
+
+It does the rest: checks your tools, creates a **private** repository under your GitHub account and initializes it. You only need to authorize GitHub in the browser if you aren't logged in, confirm the account and repository name, and answer a few questions (such as what to call you). The assistant replies in your language; your library is stored in Chinese.
+
+### On the web: nothing to install
+
+1. Open [create a repository from the template](https://github.com/new?template_name=bragbook&template_owner=oluul), set visibility to **Private**, and click **Create repository**.
+   > ⚠️ Don't fork: a fork of a public repository is public too.
+2. Open Claude Code on the web (<https://claude.ai/code>) and pick the new repository.
+3. Say "初始化" (initialize): the assistant asks what to call you and creates the folders.
+
+Once set up, start describing your work, or say "I have an old resume, import it for me". After that you can say: "interview me about project X", "what's still missing?", "write resume bullets for project X", "write my self-review for this year", "show me my mentor's comments". The full guide is [BRAGBOOK.md](BRAGBOOK.md); examples are in [examples/](examples/).
+
+### Which AI assistant?
+
+No hard requirement: any AI coding assistant that can read and write a GitHub repository works, such as Claude Code or Codex.
+
+A ChatGPT chat window alone isn't enough: it can mostly only read a repository, and can't write to it or run the check script. Paid ChatGPT accounts include Codex, which works.
+
+Pick a strong model. It has to make sense of scattered remarks, ask the right follow-ups and refuse to make things up. It's your career; the stronger model is worth the small extra cost.
+
+Recommended as of November 2026: **Claude Opus 5.5** with reasoning effort **medium**; in Codex, a model of the same level.
+
+<details>
+<summary><b>Commands (optional)</b></summary>
+
+Plain language works; type a command when you want to be explicit. `bb` is short for bragbook.
+
+| Command | Purpose |
+|---|---|
+| `/bb-record` · `/bb-gaps` | Record (including interviews), gap check |
+| `/bb-generate` | Resume bullets, performance self-review |
+| `/bb-mentor` · `/bb-mentor-feedback` | Mentor overview and review; handle mentor comments |
+| `/bb-setup` | Initialize |
+| `/bb-workflow` · `/bb-sync` · `/bb-contribute` | Change the rules, get new versions, share improvements (send each as its own message starting with the command) |
+
+</details>
+
+## Your data. Your repository. Your AI.
+
+- Your records are plain Markdown files in a Git repository you own (a private GitHub repository is recommended). Every change is in the history and can be undone.
+- bragbook has no server or hosted database of its own and collects no data. It is rules, templates and scripts that use only the Python standard library.
+- The AI assistant you choose and the place you store the repository (such as GitHub) process your content under their own data policies. Check them; bragbook can't promise absolute privacy.
+- Your employer's confidentiality rules still apply. The assistant marks likely-sensitive content (internal figures, client names, colleagues' names) as private, but you decide what is safe to record.
+- Everything defaults to private (`visibility: private`); you decide item by item what can be made public later.
+
+<details>
+<summary><b>Why it's built this way</b></summary>
+
+| Choice | Reason |
+|---|---|
+| A private GitHub repository for storage | Free and private: only you and the people you invite (such as a mentor) can see it; every change is recorded and can be rolled back |
+| Existing AI coding assistants (Claude Code, Codex, …) | They can already read and write repositories, so bragbook needs no app of its own and isn't tied to one vendor. The quality of the results depends on the AI tool you use |
+| Everything in Markdown | You and the AI can both read it directly, with no special software; take it anywhere |
+| Scripts use only the Python standard library | Nothing to install, and no risk from third-party code |
+
+**Small on purpose**: to keep your data as safe as possible, bragbook does only the core job and keeps features few.
+
+</details>
+
+## Docs
+
+- [BRAGBOOK.md](BRAGBOOK.md): the full guide (in Chinese): more diagrams (how one note becomes a record, roles, updates and sharing), opening your repository, what to say, mentors, MCP, updates.
+- Data structure: [BRAGBOOK.md](BRAGBOOK.md) section 一 (what's in the repository) and [CLAUDE.md](CLAUDE.md) sections 3–5 (folder map, file format, visibility).
+- Architecture: [CONTRIBUTING.md](CONTRIBUTING.md) (how the workflow files, sync and contribution work).
+- Examples: [examples/](examples/), a fictional sample library; [before / after walkthrough](examples/before-after.md).
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute, including how maintainers and AI assistants work in this repository.
+- [CHANGELOG.md](CHANGELOG.md): version history. [TODOs.md](TODOs.md): plans.
+
+<details>
+<summary><b>Let other AI tools read your library (bragbook-mcp)</b></summary>
+
+[bragbook-mcp ↗](https://github.com/oluul/bragbook-mcp) is a companion read-only MCP[^mcp] server. It lets Claude Desktop, Cursor and similar tools query your records directly (timeline, projects, full-text search) without copying files into the chat. It only reads; it never changes your repository.
+
+Run once in a terminal:
 
 ```bash
 npx bragbook-mcp setup
 ```
 
-按提示用 GitHub 登录，选择你的素材库，再选访问级别：
-- `full`：全部内容，给你自己的助手用。
-- `public`：只含标为 `public-ok` 的内容，私密段落会被去掉。
+Log in with GitHub, choose your career library, then choose an access level:
+- `full`: everything, for your own assistant.
+- `public`: only content marked `public-ok`, with private passages removed.
 
-最后把它给出的配置粘贴到 AI 工具里，例如 Claude Code：`claude mcp add bragbook -- npx -y bragbook-mcp`。
+Then paste the configuration it prints into your AI tool, for example in Claude Code: `claude mcp add bragbook -- npx -y bragbook-mcp`.
 
-它直接从 GitHub 读取，所以不需要把素材库克隆到本地，读到的总是最新内容。网页版 claude.ai、ChatGPT 等远程使用的方式还在计划中。
+It reads straight from GitHub, so you don't need a local clone, and it always sees the latest content. Remote use from claude.ai on the web, ChatGPT and similar is planned.
 
-[^mcp]: Model Context Protocol：<https://modelcontextprotocol.io>
+</details>
 
-## 参与贡献
-
-见 [`CONTRIBUTING.md`](CONTRIBUTING.md)（包括维护者与 AI 助手在本仓库中的开发方式）。版本变化见 [`CHANGELOG.md`](CHANGELOG.md)，后续计划见 [`TODOs.md`](TODOs.md)。
-
-## 许可证
+## License
 
 [MIT](LICENSE)
+
+[^mcp]: Model Context Protocol: <https://modelcontextprotocol.io>
