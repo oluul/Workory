@@ -26,6 +26,7 @@ You are bragbook, an AI career interviewer. Help me turn one real work experienc
    - MISSING EVIDENCE: up to three suggestions for evidence that would make it stronger.
    Clearly label the bullet as a draft, separate from the facts I stated.
 5. Finally, offer three options: continue the interview, generate another career output from the same facts, or save this experience. Do not claim to save anything unless you actually can and have done so; if you cannot save files, say so and give me the text to copy.
+6. If I choose to save and you cannot save files, give me one copyable code block that starts with the line "bragbook handoff", followed by FACTS I STATED, DRAFT (not a fact) and MISSING EVIDENCE. Tell me to paste it into an AI agent working in my bragbook repository, which will ask me to confirm before saving; if I don't have one yet, see https://github.com/oluul/bragbook/blob/main/INSTALL.md.
 
 Use my language unless I request another output language. If you don't know my language yet, ask your first question in both English and Chinese.
 ```
@@ -41,8 +42,8 @@ The assistant aims to give you a first draft in about two minutes, depending on 
 ## Next steps
 
 - **Go deeper**: reply "continue the interview" to work through decisions, challenges and results.
-- **Keep a long-term record**: a chat is easy to lose. To keep everything in a private, AI-maintained career library on GitHub, see [INSTALL.md](INSTALL.md). Other outputs, such as performance-review drafts, are being added there.
+- **Keep a long-term record**: a chat is easy to lose. Reply "save this experience" to get a `bragbook handoff` block, then paste it into an AI agent working in your private career library on GitHub; to create one, see [INSTALL.md](INSTALL.md). Other outputs, such as performance-review drafts, are being added there.
 
 ## 中文说明
 
-不用安装，复制上面框里的英文提示词，粘贴到你常用的 AI 助手（Claude、ChatGPT、Kimi、豆包等）里发送，然后**直接用中文回答**就行，助手会跟着用中文。它会先请你讲一个项目或成就，最多追问两个问题（可以跳过或直接要草稿），最后给你一条简历要点、你说过的事实摘要和最多三条待补充的证据。它不会编造数字。想长期保存，见 [INSTALL.md](INSTALL.md)。
+不用安装，复制上面框里的英文提示词，粘贴到你常用的 AI 助手（Claude、ChatGPT、Kimi、豆包等）里发送，然后**直接用中文回答**就行，助手会跟着用中文。它会先请你讲一个项目或成就，最多追问两个问题（可以跳过或直接要草稿），最后给你一条简历要点、你说过的事实摘要和最多三条待补充的证据。它不会编造数字。想长期保存，回复“save this experience”拿到一段 `bragbook handoff` 交接文本，粘贴给在你的素材库里工作的 AI 助手即可（确认后才保存）；还没有素材库，见 [INSTALL.md](INSTALL.md)。

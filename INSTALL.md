@@ -80,6 +80,7 @@ Tell the user, briefly:
 - the repository URL (`https://github.com/<account>/<name>`) and the local folder;
 - how to use it from now on: open the AI assistant in this folder (for example `cd ~/career-library && claude`), or pick this repository in Claude Code on the web (<https://claude.ai/code>), then just talk;
 - 2–3 things they can send right away, such as「我有一份旧简历，帮我导入」(“I have an old résumé, import it for me”) or「先帮我把所有工作经历按时间列一遍」(“First list all my jobs in order”).
+- if they tried bragbook first ([TRY.md](TRY.md)), they can paste the `bragbook handoff` block here; the assistant restates the facts and saves them once they confirm.
 
 ## Troubleshooting
 
