@@ -11,7 +11,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 ## Steps
 
-1. **Confirm identity and sync**: make sure this is user mode (CLAUDE.md §0); `git pull origin main`.
+1. **Confirm identity and sync**: make sure this is user mode (CLAUDE.md §0); get the latest `main` as in CLAUDE.md §12.
 2. **Build the list**: using the scan rules of CLAUDE.md §6.3 (scan only `data/` and `mentor/`, skip comments and code blocks, count only real IDs), find comment headers and `###` headings in `mentor/` whose status is `pending`. List them grouped by file: ID, type, one-line summary. Give the total first, plus a short summary of the "Summary" in the mentor's most recent review.
 3. **Handle them one at a time** (the user can skip or stop at any time):
    - Show the full comment and the passage it comments on.

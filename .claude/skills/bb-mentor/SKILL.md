@@ -11,7 +11,7 @@ Fixed strings are shown in English; write them into files in the library's langu
 
 ## 1. Start
 
-1. **Confirm identity**: make sure this is mentor mode and you know what to call the mentor (if they have not said, ask politely; the name signs their comments). First `git pull origin main`.
+1. **Confirm identity**: make sure this is mentor mode and you know what to call the mentor (if they have not said, ask politely; the name signs their comments). Reading needs no pull; before writing comments, get the latest `main` as in CLAUDE.md §12.
 2. **Ask what the mentor wants to do**: see an overview first, or go straight to reviewing a part. On a mentor's first visit, or after a long gap, suggest the overview first.
 
 ## 2. Overview (read-only; change no files)

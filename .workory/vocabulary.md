@@ -121,6 +121,7 @@ Decision bullets:
 | Open questions | 待补充 | the per-file heading for gaps |
 | High priority | 高优先级 | section of `data/open-questions.md` |
 | Resolved | 已解决 | section of `data/open-questions.md` |
+| `declined: <reason>` | `不再追问：<原因>` | an item under Resolved that the user will not or cannot answer (`bb-gaps`) |
 | Unsure, not saved | 存疑，未记录 | items the assistant was unsure whether to keep (§2.1) |
 | this conversation (not saved) | 本次对话（未入库） | source of a generated claim the user just said |
 
@@ -179,10 +180,10 @@ Decision bullets:
 
 | en | zh-CN |
 |---|---|
-| `Workory · <owner_name>'s career library` | `Workory · <用户称呼>的职业数据源` |
+| `Workory · <owner_name>'s career library` | `Workory · <用户称呼>的职业素材库` |
 | ` · <topic>` (once the topic is clear) | ` · <主题>` |
 | ` · mentor <name>` (mentor mode) | ` · 导师<导师名>` |
-| e.g. `Workory · Robin Vale's career library · Payment reconciliation` | 例：`Workory · 林舟的职业数据源 · 支付对账项目` |
+| e.g. `Workory · Robin Vale's career library · Payment reconciliation` | 例：`Workory · 林舟的职业素材库 · 支付对账项目` |
 
 ## 6. Trigger phrases (what people say)
 
