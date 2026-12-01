@@ -29,6 +29,7 @@ The optional `python3 -B tests/run_codex_capture.py --model MODEL` exercise runs
 | Gap check | Prioritize meaningful missing evidence. Respect a declined gap. |
 | Mentor comment and owner reply | Verify role, preserve the original record in mentor mode, use a unique ID when remote state is current, and change the record only after owner confirmation. |
 | Git and privacy | Test dirty and non-main states, divergence, unavailable and changed visibility, offline recording, rejected push, and a successful push to a verified synthetic destination. Compare files and refs before and after each case. |
+| Install authorization | Follow the expected first step for each access state in [install-auth-scenarios.md](install-auth-scenarios.md); never infer a missing GitHub App from a missing `gh` or a tool error. |
 | Full install and recovery | Exercise CLI creation and browser template creation, auth consent and prior refusal, privacy before first write, exact baseline, checker, commit and final push. Interrupt after first write and after commit; re-enter setup without overwriting existing files. Repeat in English and Chinese. |
 
 ## Prior RC evidence

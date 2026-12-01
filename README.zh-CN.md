@@ -73,15 +73,19 @@
 
 **A. 不安装，先试用**：[TRY.zh-CN.md](TRY.zh-CN.md)。
 
-**B. 建自己的职业素材库。** 在电脑上打开 AI 编程助手（Claude Code、Codex 等），发送：
+**B. 建自己的职业素材库。** 打开 AI 编程助手，发送：
 
 ```text
 按这个说明帮我建好私有的 Workory 职业素材库：https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
 ```
 
-它会检查环境，在你的 GitHub 账号下建一个**私有**仓库，并请你确认账号、仓库名、怎么称呼你，以及素材库用中文还是英文记录。
+它会先只读检查自己实际有哪些 GitHub 工具，不会向你要 token；然后在你的 GitHub 账号下建一个**私有**仓库，并请你确认账号、仓库名、怎么称呼你，以及素材库用中文还是英文记录。
 
-电脑上没有这些工具？[从模板新建仓库](https://github.com/new?template_name=Workory&template_owner=oluul)，可见性选 **Private**（不要 fork：公开仓库的 fork 也是公开的），用[网页版 Claude Code](https://claude.ai/code) 打开，说「初始化」。
+- **在电脑上**（Codex 或 Claude Code）：用电脑上已经能用的方式，通常是 GitHub CLI 登录；不需要 GitHub App。
+- **[网页版 Codex](https://chatgpt.com/codex)**：新建任务时选 **Work in › Cloud › Select environment › Create environment**，按提示 **Connect GitHub**。看不到你的仓库时，先核对连接的是哪个 GitHub 账号，刷新，并选对环境和仓库；还没有仓库就先不选仓库开始。只有确认 Codex 的 GitHub App 没覆盖这个仓库时，才给它[授权这个 App](https://github.com/apps/chatgpt-codex-connector/installations/select_target)，再回到 Codex。
+- **[网页版 Claude Code](https://claude.ai/code)**：打开后 **Sign in with GitHub**。看不到你的仓库时，先核对连接的是哪个 GitHub 账号，新开会话刷新，并选对仓库；还没有仓库就选 **No repository**。只有确认 Claude 的 GitHub App 没覆盖这个仓库时，才给它[安装这个 App](https://github.com/apps/claude/installations/new)，再回到 claude.ai/code。
+
+需要先有仓库、助手又建不了时，[从模板新建仓库](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private)，可见性选 **Private**（不要 fork：公开仓库的 fork 也是公开的）。在网页版里，会话无法核实仓库是私有时，初始化会在写入前停下；网页版 Claude Code 目前还核实不了，请回到电脑上完成初始化。
 
 之后就可以说「我有一份旧简历，帮我导入」或「采访我关于某个项目」。
 

@@ -71,15 +71,19 @@ Best for developers with a few years of work behind them who use Claude Code, Co
 
 **A. Try without installing**: [TRY.md](TRY.md).
 
-**B. Create your career library.** Open an AI coding assistant on your computer (Claude Code, Codex, …) and send:
+**B. Create your career library.** Open an AI coding assistant and send:
 
 ```text
 Set up my private Workory career library by following: https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
 ```
 
-It checks your tools, creates a **private** repository under your GitHub account, and asks you to confirm the account, the repository name, what to call you and whether to keep records in English or Chinese.
+It first checks, read-only, which GitHub tools it really has, and never asks you for a token. It creates a **private** repository under your GitHub account and asks you to confirm the account, the repository name, what to call you and whether to keep records in English or Chinese.
 
-No local tools? [Create a repository from the template](https://github.com/new?template_name=Workory&template_owner=oluul) with visibility **Private** (don't fork: a fork of a public repository is public), open it in [Claude Code on the web](https://claude.ai/code), and say "set up".
+- **On your computer** (Codex or Claude Code): it uses what already works, usually the GitHub CLI login; no GitHub App needed.
+- **[Codex on the web](https://chatgpt.com/codex)**: in a new task choose **Work in › Cloud › Select environment › Create environment** and **Connect GitHub** when prompted. If your repository doesn't show up, first check which GitHub account is connected, refresh, and pick the right environment and repository; with no repository yet, start without one. Only once it's clear the Codex GitHub App doesn't cover that repository, [authorize the App](https://github.com/apps/chatgpt-codex-connector/installations/select_target) for it, then return to Codex.
+- **[Claude Code on the web](https://claude.ai/code)**: open it and **Sign in with GitHub**. If your repository doesn't show up, first check which GitHub account is connected, start a new session to refresh, and pick the repository; with no repository yet, choose **No repository**. Only once it's clear the Claude GitHub App doesn't cover that repository, [install the App](https://github.com/apps/claude/installations/new) for it, then return to claude.ai/code.
+
+If you need the repository before the assistant can create it, [create it from the template](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private) with visibility **Private** (don't fork: a fork of a public repository is public). On the web, setup stops before writing anything if the session can't verify that the repository is private; Claude Code on the web can't yet, so finish setup on your computer.
 
 Then say "Import my old resume" or "Interview me about a project".
 

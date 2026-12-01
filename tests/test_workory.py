@@ -125,6 +125,46 @@ class CareerGitTests(Fixture):
         with mock:
             self.execute("private")
 
+    def test_unverifiable_privacy_stops_before_writes(self):
+        # Install scenarios: no gh while Git works, Claude's proxy refusing GraphQL, a cloud task branch.
+        actual = subprocess.run
+        graphql = "GitHub GraphQL is not available from Claude Code sessions"
+
+        def missing_gh(args, **kwargs):
+            if args[0] == "gh":
+                raise FileNotFoundError("gh")
+            return actual(args, **kwargs)
+
+        def refused_graphql(args, **kwargs):
+            if args[0] == "gh":
+                return subprocess.CompletedProcess(args, 1, "", graphql)
+            return actual(args, **kwargs)
+
+        cases = (("no gh", missing_gh, "main", "unavailable"),
+                 ("GraphQL refused", refused_graphql, "main", "could not be verified"),
+                 ("task branch", refused_graphql, "claude/task", "require main"))
+        for name, fake, branch, message in cases:
+            with self.subTest(name):
+                git(self.repo, "switch", "-C", branch)
+                with patch.object(career_git.subprocess, "run", side_effect=fake) as run:
+                    for action in ("private", "push"):
+                        with self.assertRaisesRegex(SystemExit, message):
+                            self.execute(action)
+                self.assertNotIn(("git", "push"), [tuple(call.args[0][:2]) for call in run.call_args_list])
+                self.assertEqual(git(self.repo, "branch", "--show-current"), branch)
+                self.assertFalse((self.repo / ".workory/config.md").exists())
+                git(self.repo, "switch", "main")
+
+    def test_install_links_stay_published(self):
+        # Link guard only; routing is covered by tests/install-auth-scenarios.md.
+        codex = "https://github.com/apps/chatgpt-codex-connector/installations/select_target"
+        for name in ("INSTALL.md", "README.md", "README.zh-CN.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(codex, text, name)
+            if name != "INSTALL.md":
+                for start in ("(https://chatgpt.com/codex)", "(https://claude.ai/code)"):
+                    self.assertIn(start, text, name)
+
     def test_changed_visibility_blocks_next_push(self):
         mock, calls = self.mock_network((0, "fictional-owner/library\tPRIVATE\tfalse"),
                                         (0, "fictional-owner/library\tPUBLIC\tfalse"))
