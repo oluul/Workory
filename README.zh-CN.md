@@ -73,16 +73,19 @@
 
 **A. 不安装，先试用**：[TRY.zh-CN.md](TRY.zh-CN.md)。
 
-**B. 建自己的职业素材库。** 打开 AI 编程助手（Claude Code 或 Codex，电脑上或网页版均可），发送：
+**B. 建自己的职业素材库。** 打开 AI 编程助手，发送：
 
 ```text
 按这个说明帮我建好私有的 Workory 职业素材库：https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
-先只读检查你是本地还是云端的 Codex / Claude Code、GitHub 实际能做什么；不要向我要 token。缺 GitHub 授权或无法核实时，先在这里给我本平台的 GitHub App 链接并等我回复「好了」：Codex 云端 https://github.com/apps/chatgpt-codex-connector/installations/select_target ；网页版 Claude Code https://github.com/apps/claude/installations/new 。只有 GitHub 已连接但你不能建私有仓库时，才给我 https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private 。
 ```
 
-它会检查环境，在你的 GitHub 账号下建一个**私有**仓库，并请你确认账号、仓库名、怎么称呼你，以及素材库用中文还是英文记录。
+它会先只读检查自己实际有哪些 GitHub 工具，不会向你要 token；然后在你的 GitHub 账号下建一个**私有**仓库，并请你确认账号、仓库名、怎么称呼你，以及素材库用中文还是英文记录。
 
-在网页版（Codex 云端或网页版 Claude Code）里，先给 [Codex](https://github.com/apps/chatgpt-codex-connector/installations/select_target) 或 [Claude](https://github.com/apps/claude/installations/new) 的 GitHub App 授权，只选需要的仓库。助手仍不能建仓库时，再[从模板新建仓库](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private)，可见性选 **Private**（不要 fork：公开仓库的 fork 也是公开的），把它加进 App 的授权，在新会话里打开它，发送上面这段话。会话无法核实仓库是私有时，初始化仍会停下。
+- **在电脑上**（Codex 或 Claude Code）：用电脑上已经能用的方式，通常是 GitHub CLI 登录；不需要 GitHub App。
+- **网页版 Codex**：新建任务时选 **Work in › Cloud › Select environment › Create environment**，按提示 **Connect GitHub**。只有看不到你的仓库时，才给这个仓库[授权 Codex 的 GitHub App](https://github.com/apps/chatgpt-codex-connector/installations/select_target)，再回到 Codex。
+- **网页版 Claude Code**：打开 [claude.ai/code](https://claude.ai/code)，**Sign in with GitHub**。只有看不到你的仓库时，才给这个仓库[安装 Claude 的 GitHub App](https://github.com/apps/claude/installations/new)，再回到 claude.ai/code。
+
+需要先有仓库、助手又建不了时，[从模板新建仓库](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private)，可见性选 **Private**（不要 fork：公开仓库的 fork 也是公开的）。在网页版里，会话无法核实仓库是私有时，初始化会在写入前停下；网页版 Claude Code 目前还核实不了，请回到电脑上完成初始化。
 
 之后就可以说「我有一份旧简历，帮我导入」或「采访我关于某个项目」。
 

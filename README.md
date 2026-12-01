@@ -71,16 +71,19 @@ Best for developers with a few years of work behind them who use Claude Code, Co
 
 **A. Try without installing**: [TRY.md](TRY.md).
 
-**B. Create your career library.** Open an AI coding assistant (Claude Code or Codex, on your computer or on the web) and send:
+**B. Create your career library.** Open an AI coding assistant and send:
 
 ```text
 Set up my private Workory career library by following: https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
-First check read-only whether you are local or cloud Codex / Claude Code and what GitHub access really works; never ask me for a token. If GitHub access is missing or unverified, first show me this platform's GitHub App link here and wait for "done": Codex cloud https://github.com/apps/chatgpt-codex-connector/installations/select_target ; Claude Code on the web https://github.com/apps/claude/installations/new . Only if GitHub is connected and you cannot create a private repository, show me https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private .
 ```
 
-It checks your tools, creates a **private** repository under your GitHub account, and asks you to confirm the account, the repository name, what to call you and whether to keep records in English or Chinese.
+It first checks, read-only, which GitHub tools it really has, and never asks you for a token. It creates a **private** repository under your GitHub account and asks you to confirm the account, the repository name, what to call you and whether to keep records in English or Chinese.
 
-On the web (Codex cloud or Claude Code on the web), first authorize the [Codex](https://github.com/apps/chatgpt-codex-connector/installations/select_target) or [Claude](https://github.com/apps/claude/installations/new) GitHub App for only the repositories you need. If the assistant then can't create the repository, [create it from the template](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private) with visibility **Private** (don't fork: a fork of a public repository is public), add it to the App, open it in a new session, and send the sentence above. Setup still stops if the session can't verify that the repository is private.
+- **On your computer** (Codex or Claude Code): it uses what already works, usually the GitHub CLI login; no GitHub App needed.
+- **Codex on the web**: in a new task choose **Work in › Cloud › Select environment › Create environment** and **Connect GitHub** when prompted. Only if your repository doesn't show up, [authorize the Codex GitHub App](https://github.com/apps/chatgpt-codex-connector/installations/select_target) for that repository, then return to Codex.
+- **Claude Code on the web**: open [claude.ai/code](https://claude.ai/code) and **Sign in with GitHub**. Only if your repository doesn't show up, [install the Claude GitHub App](https://github.com/apps/claude/installations/new) for that repository, then return to claude.ai/code.
+
+If you need the repository before the assistant can create it, [create it from the template](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private) with visibility **Private** (don't fork: a fork of a public repository is public). On the web, setup stops before writing anything if the session can't verify that the repository is private; Claude Code on the web can't yet, so finish setup on your computer.
 
 Then say "Import my old resume" or "Interview me about a project".
 
