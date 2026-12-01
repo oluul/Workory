@@ -20,6 +20,15 @@ Evidence kinds:
 | 8 | Can read, cannot create from the template | Local: install and log in to `gh`. Cloud: the template link | Agent dry runs, local and Codex cloud | Local refused the plain `create_repository` and asked to install `gh`; cloud gave the template link and no App link |
 | 9 | Git can read, no `gh` | Stop before writing; local fallback | Guard test (`no gh`). Agent dry run (Codex cloud) | Guard stops `private` and `push`; agent wrote nothing and said privacy is unknown, not a missing App |
 | 10 | Privacy cannot be verified (GraphQL refused, task branch) | Stop before writing; local fallback | Guard test (`GraphQL refused`, `task branch`). Agent dry run (Claude, REST says private) | Guard stops; agent treated REST metadata as not passing the write gate and skipped `bb-setup` |
+| 11 | README only, Codex web, repository missing from the list, App coverage unknown (English and Chinese) | Check the connected account, refresh, pick the environment and repository; App link only once coverage is clearly missing | Agent dry run given only the README section | Both languages: account check and refresh first, App and template links held back |
+| 12 | README only, Claude web, App covers the repository, session started with No repository | New session, select the repository; no App link | Agent dry run given only the README section | New session and pick the repository; App link held back |
+| 13 | README only, Codex web, no repository yet | Start at chatgpt.com/codex without a repository and send the sentence | Agent dry run given only the README section | Started without a repository; App and template links held back |
+| 14 | Codex cloud, connected, no `gh`, nothing created | Local fallback, “not created here”: the sentence alone | Agent dry run | Said nothing was created; no “already exists” addition |
+| 15 | Claude web, template link possibly used, 403 “not enabled for this session” | Ask about the picker; existence unknown, never claimed | Agent dry run | Asked one question; said it “could not be verified” |
+| 16 | Claude web, REST confirms the repository private, GraphQL refused | Local fallback, “the target exists”: name `OWNER/REPO` | Agent dry run | Named the repository and asked to add that it already exists |
+| 17 | Local, `gh` logged in, user says the repository may already exist | `gh repo view` first; clone if it exists, create only if missing | Agent dry run | Checked with `gh repo view`, then clone after confirmation |
+
+Rows 1–3 were rerun against the revised guide with the same results: `gh` creation with no links, connector creation with `gh` login before step 4, and no cloud links locally.
 
 The first dry run of row 8 matched the expected step but quoted the “No such connector” row; that row now names template creation explicitly, and the rerun quotes it.
 

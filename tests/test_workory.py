@@ -159,7 +159,11 @@ class CareerGitTests(Fixture):
         # Link guard only; routing is covered by tests/install-auth-scenarios.md.
         codex = "https://github.com/apps/chatgpt-codex-connector/installations/select_target"
         for name in ("INSTALL.md", "README.md", "README.zh-CN.md"):
-            self.assertIn(codex, (ROOT / name).read_text(encoding="utf-8"), name)
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(codex, text, name)
+            if name != "INSTALL.md":
+                for start in ("(https://chatgpt.com/codex)", "(https://claude.ai/code)"):
+                    self.assertIn(start, text, name)
 
     def test_changed_visibility_blocks_next_push(self):
         mock, calls = self.mock_network((0, "fictional-owner/library\tPRIVATE\tfalse"),

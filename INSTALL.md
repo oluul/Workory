@@ -37,7 +37,8 @@ Do this before step 0 and before creating anything. Run only read-only checks, a
 | Target repository: exact `OWNER/REPO`, private, not a fork | Authenticated metadata from a connector's repository tool, `gh repo view OWNER/REPO --json nameWithOwner,visibility,isFork`, or the GitHub REST API through the session's authorized proxy (`gh api repos/OWNER/REPO`) | An anonymous 404, a public `git ls-remote`, the user's description of a page |
 | Create a private repository from the Workory template | A tool whose declaration says it generates from a template, or `gh repo create --template` with a working `gh` login | A plain “create repository” tool: it makes an empty repository, not one from the template. Never create a repository just to test |
 | Check out and run scripts | The repository is checked out here; `git ls-remote origin HEAD`; `python3 --version` | |
-| Persistent save | `python3 .workory/scripts/career_git.py private OWNER/REPO` passes (step 4) | Connector metadata, or a successful clone |
+| Write gate (precondition to write) | `python3 .workory/scripts/career_git.py private OWNER/REPO` passes (step 4) | Connector metadata, or a successful clone |
+| Persistent save | A guarded `career_git.py push OWNER/REPO` that succeeded in this session. Until then, report it as not yet saved | A passing write gate alone: it does not prove push access |
 
    - When a tool cannot do one operation, use the normal authorized `gh` or Git path for it where that applies. Do not ask the user to install another connector because it would be “preferred”, and do not widen any permission.
    - A missing `gh`, a tool error, a GraphQL refusal or a network failure leaves the item **unknown**, with the reason. It never proves that the GitHub App or the product connection is missing.
@@ -78,7 +79,11 @@ Only when access works and no tool here can create a private repository from the
 
 ### Local fallback
 
-When privacy cannot be verified here, write nothing. Tell the user the repository is ready, and to finish on their computer: open Codex or Claude Code in an empty folder and send the same sentence, adding that the repository `OWNER/REPO` already exists. The local assistant clones it in step 3 and runs step 4. This guide only improves authorization guidance; it does not make cloud setup complete.
+When privacy cannot be verified here, write nothing. Tell the user to finish on their computer: open Codex or Claude Code in an empty folder and send the same sentence. What to add depends on the evidence you have:
+
+- **The target exists**, confirmed by authenticated metadata (the target-repository row) or by the creation you just made: name it in the reply, and have the user add that the repository `OWNER/REPO` already exists. The local assistant confirms it, clones it in step 3 and runs step 4.
+- **Not created here**: say so plainly. The user sends the sentence alone and the local assistant follows steps 1–5 as usual.
+- **Existence unknown** (for example the user may have used the template link, but no trusted metadata confirms it): say it could not be verified, never that it is ready or exists. The user adds that `OWNER/REPO` may already exist; the local assistant checks it in step 3 before creating anything. This guide only improves authorization guidance; it does not make cloud setup complete.
 
 ## Step 0: figure out where to start
 
@@ -120,7 +125,7 @@ You may run the install command for the user once they agree. If it needs an adm
    - account: the one found in step 2;
    - repository name: default `career-library`;
    - local folder: default a folder with the same name in the user's home directory (such as `~/career-library`).
-2. Check: if the user says they already created the library repository (for example on the web), confirm it is that repository, clone it with `gh repo clone <account>/<name>` instead of creating one, and go to sub-step 5. Otherwise, if `gh repo view <account>/<name>` finds a repository, the name is taken; pick another and ask again. If the local folder exists and is not empty, pick another. Do not create it inside another git repository.
+2. Check: if the user says they already created, or may have created, the library repository (for example on the web), check it with `gh repo view <account>/<name>`. If it does not exist, create it in sub-step 3. If it exists, confirm with the user that it is that repository, clone it with `gh repo clone <account>/<name>` instead of creating one, and go to sub-step 5. Otherwise, if `gh repo view <account>/<name>` finds a repository, the name is taken; pick another and ask again. If the local folder exists and is not empty, pick another. Do not create it inside another git repository.
 3. From the parent directory of the local folder, run:
 
    ```bash
