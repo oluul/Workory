@@ -17,6 +17,7 @@ Workory was previously named Bragbook. The 0.1.0–0.3.0 entries below were upda
 
 ### Fixed
 
+- Installation in Codex cloud and Claude Code on the web: `INSTALL.md` starts with a read-only preflight of the host and real GitHub access. Missing access now gets the product's clickable GitHub App link in the conversation, scoped to the library repository only, and a prefilled private-template link when the session cannot create repositories. The README install prompt carries these links on a second line for hosts that cannot open `INSTALL.md`.
 - Template setup now stops before writing personal information unless the intended GitHub origin is verified private. Every career-library push rechecks visibility and the destination.
 - The installer honors Git credential-helper consent in recovery. Career-library writes stay on a clean main branch, update only by fast-forward, and preserve local commits after a rejected push.
 - Legacy Bragbook libraries stop with backup guidance. Fixed behavior differences between the English and Chinese guidance.

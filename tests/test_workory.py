@@ -125,6 +125,17 @@ class CareerGitTests(Fixture):
         with mock:
             self.execute("private")
 
+    def test_install_prompt_carries_cloud_auth_links(self):
+        install = (ROOT / "INSTALL.md").read_text(encoding="utf-8")
+        self.assertLess(install.index("## Preflight"), install.index("## Step 1"))
+        links = ("github.com/apps/chatgpt-codex-connector/installations/select_target",
+                 "github.com/apps/claude/installations/new", "visibility=private")
+        for name in ("README.md", "README.zh-CN.md"):
+            block = (ROOT / name).read_text(encoding="utf-8").split("main/INSTALL.md\n", 1)[1].split("```", 1)[0]
+            for link in links:
+                self.assertIn(link, block, name)
+                self.assertIn(link, install)
+
     def test_changed_visibility_blocks_next_push(self):
         mock, calls = self.mock_network((0, "fictional-owner/library\tPRIVATE\tfalse"),
                                         (0, "fictional-owner/library\tPUBLIC\tfalse"))

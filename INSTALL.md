@@ -4,7 +4,9 @@ The user sent you a sentence like this one, possibly in another language:
 
 > Set up my private Workory career library by following: https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
 
-Your job: create a **private** repository under the user's own GitHub account to serve as their career library, and initialize it. **Do everything you can yourself.** Ask the user to act only for these three things: logging in to GitHub, answering setup questions (such as what to call them), and confirming the account and repository name.
+It may carry a second line with the links from the preflight below, for hosts that cannot open this URL. If you cannot fetch this URL but the checked-out repository contains `INSTALL.md`, read that copy.
+
+Your job: create a **private** repository under the user's own GitHub account to serve as their career library, and initialize it. **Do everything you can yourself.** Ask the user to act only for these things: logging in to or authorizing GitHub (in a cloud session, also creating the repository from the template link), answering setup questions (such as what to call them), and confirming the account and repository name.
 
 Talk to the user in the language they used. This file lives only in the Workory upstream repository; it is deleted from the user's repository during setup.
 
@@ -15,13 +17,47 @@ Talk to the user in the language they used. This file lives only in the Workory 
 - **Check before you act** at every step. If a command fails, do not keep retrying it: stop, explain in plain words what happened and what the user needs to do (see “Troubleshooting” at the end).
 - The user may be on macOS, Windows or Linux; adapt commands to the actual system (on Windows, `python3` may be `py -3`).
 
+## Preflight: where you run and what GitHub access really works (read-only)
+
+Do this before step 0 and before creating anything. Run only read-only checks.
+
+1. **Name the host**, from what you can observe:
+   - **Codex cloud**: a Codex task on the web (chatgpt.com/codex, “Work in > Cloud”) running in a cloud environment;
+   - **local Codex**: the Codex CLI, IDE extension or desktop app with a shell on the user's computer;
+   - **Claude Code on the web**: a cloud session from claude.ai/code, the Claude app's Code tab or `claude --cloud`;
+   - **local Claude Code**: the Claude Code CLI, IDE extension or desktop app on the user's computer.
+
+   If you cannot tell, ask the user this one question: “Are you using Codex or Claude Code, on the web or on your computer?”
+2. **Probe GitHub access**, and report only what you saw: `git remote -v` and `git ls-remote origin HEAD` for a checked-out repository; `gh auth status --hostname github.com` (never `--show-token`); `gh repo view OWNER/REPO --json nameWithOwner,visibility` for the intended repository. Do not treat a session's GitHub tools, or a connector you have heard of, as installed until a probe succeeds; installing a GitHub App does not mean you can create or push to repositories. When a probe cannot run, say “not verified” for that item.
+3. **Classify** the access and act on it:
+
+| State | What you see | What to do |
+|---|---|---|
+| Ready to create | Local host, `gh` logged in | Step 0, then steps 1–5 |
+| Not connected | No GitHub login, no checked-out GitHub repository | Local: steps 1–2. Cloud: “Cloud sessions” below |
+| Connected, target missing | GitHub works, but the intended repository is not checked out or `gh repo view` cannot see it | Cloud: grant the GitHub App access to that one repository (“Cloud sessions”). Local: check the account with `gh auth status` |
+| Can read, cannot create | The repository or GitHub can be read, but this session has no `gh` login able to create repositories (every cloud session unless proven otherwise) | Give the template link in “Cloud sessions” step 1; never try to create the repository another way |
+
+## Cloud sessions (Codex cloud, Claude Code on the web)
+
+Assume a cloud session cannot create repositories. Show every link below **as a clickable link in this conversation**. Then wait for the user to reply “done” before probing again.
+
+1. **No library repository yet**: give the user <https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private>. Tell them to check the Owner (their account, or an organization whose admins may see it) and the name. They must make sure **Private** is selected, then click **Create repository**. Never fork. On the new repository page, they should check that it shows the **Private** label.
+2. **Give the product access to that one repository**, only when the preflight found it missing. Ask the user to choose the right account or organization and **Only select repositories** with just the library repository. They do not need to grant access to all repositories.
+   - **Codex cloud**: <https://github.com/apps/chatgpt-codex-connector/installations/select_target>. This is the GitHub App “ChatGPT Codex Connector”, published by OpenAI. OpenAI's Codex docs only say to connect GitHub when you create an environment ([Codex settings › Environments](https://chatgpt.com/codex/settings/environments)). Then create or edit an environment for the library repository there. The ChatGPT apps or connectors list in chat settings is not where Codex cloud gets repository access.
+   - **Claude Code on the web**: <https://github.com/apps/claude/installations/new>, the Claude GitHub App ([Anthropic: GitHub authentication options](https://code.claude.com/docs/en/claude-code-on-the-web#github-authentication-options)). If the user already connected GitHub, they may not need anything new. With the browser connection, a private repository appears only once the App is installed on its owner with access to it. With `/web-setup`, it appears when their local `gh` login can see it. Judge by whether the repository now appears in the repository selector.
+3. **Continue in the right session**: after “done”, probe again. If the repository is still not checked out here, tell the user to start a new session or task with it. In Codex cloud, select the environment for the library repository and refresh it if needed. In Claude Code on the web, use <https://claude.ai/code?repositories=OWNER/REPO>. Ask them to send the same sentence again there.
+4. **In the session with the library repository**: if `.workory/templates/init/` exists, follow the step 0 route for a freshly created repository, skipping the tool and login steps you cannot run. Step 4's privacy check is mandatory. If `gh` is unavailable or cannot confirm **Private**, stop: the user's own view of the GitHub page does not replace it. Explain this, and suggest finishing setup with a local assistant in a clone of the repository.
+
+Local Codex and local Claude Code keep using whatever already works on the computer, usually the GitHub CLI login from step 2. They need no cloud GitHub App.
+
 ## Step 0: figure out where to start
 
 - **The current directory contains `.bragbook/`**: stop. Automatic migration is unsupported. Keep the existing library and workflow intact. Back up the entire folder, including hidden files and Git history, before starting a separate private Workory library.
 - **The current directory contains personal setup files**: follow the existing-files check in `bb-setup`. Inspect the setup state, including the baseline, checker, commit and final push. Preserve the files and use the recovery instructions if setup was interrupted.
 - **The current directory is the Workory upstream repository itself** (`git remote get-url origin` points to `oluul/Workory`): do not initialize here. Start from step 1 and create a separate repository.
-- **The current directory is a repository freshly created from the template and not yet initialized** (`.workory/templates/init/` exists and `origin` points to the user's own repository): check tools and GitHub access (steps 1–2), confirm the intended account and repository, then go to step 4. The same privacy check applies.
-- **You run in a cloud or web environment and cannot create repositories under the user's GitHub account** (for example, Claude Code on the web): ask the user to open <https://github.com/new?template_name=Workory&template_owner=oluul>, choose themselves as Owner, set visibility to **Private**, and click **Create repository**; then start a new session with that repository and send the same sentence again. Stop here.
+- **The current directory is a repository freshly created from the template and not yet initialized** (`.workory/templates/init/` exists and `origin` points to the user's own repository): check tools and GitHub access (steps 1–2; in a cloud session, the preflight instead), confirm the intended account and repository, then go to step 4. The same privacy check applies.
+- **You run in Codex cloud or Claude Code on the web**: follow “Cloud sessions” above instead of steps 1–3.
 - Otherwise (usually the user opened you in some directory on their own computer): start from step 1.
 
 ## Step 1: check the tools
@@ -84,7 +120,8 @@ Tell the user, briefly (if the check, commit or push did not finish, say exactly
 | Symptom | What to do |
 |---|---|
 | `gh repo create` says the name already exists | Pick another name and confirm with the user |
-| Template not found, or network timeout | Check the network; a company network or proxy may block GitHub. Ask the user to switch networks, or use the web flow in step 0 |
+| Template not found, or network timeout | Check the network; a company network or proxy may block GitHub. Ask the user to switch networks, or use the template link in “Cloud sessions” |
+| A cloud session cannot see GitHub or the library repository | Follow “Cloud sessions”: give the product's App link, ask for only that repository, then probe again. Never ask for a token |
 | Push returns 403 or asks for a password | Check the account and repository access. Use step 2's consent rule before any `gh auth setup-git`, honor a previous refusal, and summarize the outcome without raw diagnostics or credentials. Before retrying, recheck Git state and use the guarded push from `CLAUDE.md` §12. |
 | Privacy verification is unavailable or fails | Stop initialization. Check the intended repository, GitHub access and connectivity. Ask the user to correct visibility themselves if needed, then rerun the verification. |
 | Setup has partially written or committed files | Follow the recovery instructions in `bb-setup`. Preserve the existing files, including uncommitted changes. A filled-in owner name alone does not mean setup finished. |
