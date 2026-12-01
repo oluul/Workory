@@ -77,12 +77,12 @@
 
 ```text
 按这个说明帮我建好私有的 Workory 职业素材库：https://raw.githubusercontent.com/oluul/Workory/main/INSTALL.md
-先只读检查你是本地还是云端的 Codex / Claude Code、GitHub 实际能做什么；不要向我要 token。你不能建私有仓库时，给我 https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private 。缺这个仓库的 GitHub 授权时，直接在这里给我链接（只授权这一个仓库）并等我回复「好了」：Codex 云端 https://github.com/apps/chatgpt-codex-connector/installations/select_target ；网页版 Claude Code https://github.com/apps/claude/installations/new 。
+先只读检查你是本地还是云端的 Codex / Claude Code、GitHub 实际能做什么；不要向我要 token。缺 GitHub 授权或无法核实时，先在这里给我本平台的 GitHub App 链接并等我回复「好了」：Codex 云端 https://github.com/apps/chatgpt-codex-connector/installations/select_target ；网页版 Claude Code https://github.com/apps/claude/installations/new 。只有 GitHub 已连接但你不能建私有仓库时，才给我 https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private 。
 ```
 
 它会检查环境，在你的 GitHub 账号下建一个**私有**仓库，并请你确认账号、仓库名、怎么称呼你，以及素材库用中文还是英文记录。
 
-在网页版（Codex 云端或网页版 Claude Code）里，助手没法替你建仓库：[从模板新建仓库](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private)，可见性选 **Private**（不要 fork：公开仓库的 fork 也是公开的），给 [Codex](https://github.com/apps/chatgpt-codex-connector/installations/select_target) 或 [Claude](https://github.com/apps/claude/installations/new) 的 GitHub App 只授权这一个仓库，再在新会话里打开它，发送上面这段话。会话无法核实仓库是私有时，初始化仍会停下。
+在网页版（Codex 云端或网页版 Claude Code）里，先给 [Codex](https://github.com/apps/chatgpt-codex-connector/installations/select_target) 或 [Claude](https://github.com/apps/claude/installations/new) 的 GitHub App 授权，只选需要的仓库。助手仍不能建仓库时，再[从模板新建仓库](https://github.com/new?template_owner=oluul&template_name=Workory&owner=@me&name=career-library&visibility=private)，可见性选 **Private**（不要 fork：公开仓库的 fork 也是公开的），把它加进 App 的授权，在新会话里打开它，发送上面这段话。会话无法核实仓库是私有时，初始化仍会停下。
 
 之后就可以说「我有一份旧简历，帮我导入」或「采访我关于某个项目」。
 

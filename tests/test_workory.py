@@ -135,6 +135,10 @@ class CareerGitTests(Fixture):
             for link in links:
                 self.assertIn(link, block, name)
                 self.assertIn(link, install)
+            # Authorization comes first; the template link only after access is proven.
+            for text in (block, install.split("## Cloud sessions", 1)[1]):
+                self.assertLess(text.index(links[0]), text.index(links[2]), name)
+                self.assertLess(text.index(links[1]), text.index(links[2]), name)
 
     def test_changed_visibility_blocks_next_push(self):
         mock, calls = self.mock_network((0, "fictional-owner/library\tPRIVATE\tfalse"),
